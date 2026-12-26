@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>老師操作手冊｜品格互動學習樂園 4.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5e9;color:#203d38;font:17px/1.7 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}header{background:#154b40;color:white}header div,main{width:min(94%,880px);margin:auto}header div,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:15px 0}header b{margin-right:auto}button,a{font:inherit;font-weight:700;color:#116252}header a,button,nav a{background:white;border-radius:12px;text-decoration:none;padding:7px 13px;border:0;cursor:pointer}button{background:#ffda72;color:#413313}nav{justify-content:center}a:hover,button:hover{text-decoration:underline}section{padding:clamp(16px,4vw,40px);background:white;border:1px solid #d6e3d9;box-shadow:0 4px #e1e7da;border-radius:23px;margin:0 0 25px;scroll-margin-top:10px}h1,h2{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:6px 0 18px}h3{font-size:20px;color:#155949;margin:18px 0 5px}p,ul,ol{margin:6px 0 13px}ul,ol{padding-left:1.5em}li{margin:5px 0}aside{padding:12px 17px;border-left:5px solid #e4a836;background:#fff5ce;margin:16px 0;border-radius:5px 14px 14px 5px}.tag{color:#287459;font-weight:800;font-size:15px;letter-spacing:.06em}table{border-collapse:collapse;width:100%}th,td{padding:10px 8px;border-bottom:1px solid #dae8e1;text-align:left;vertical-align:top}th{background:#e4f3eb}td:first-child{width:25%;font-weight:700;color:#135947}code{font-size:.95em;background:#e9f2ee;padding:2px 4px}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}summary{cursor:pointer;font-weight:bold}details{padding:8px 0;border-bottom:1px solid #dae8e1}details p{margin-bottom:4px}
+@media(max-width:520px){body{font-size:16px}nav a{padding:6px 9px}header b{width:100%}td:first-child{width:30%}th,td{padding:8px 5px}}
+@page{size:A4;margin:16mm}
+@media print{header,nav,footer,.screen{display:none}body{font-size:11pt;color:#111;background:white;line-height:1.55}main{width:100%}section{break-before:page;border:none;box-shadow:none;padding:0;margin:0}section:first-of-type{break-before:auto}h1,h2{font-size:21pt}h3{font-size:14pt;margin:12px 0 4px}aside{margin:12px 0}a{color:inherit;text-decoration:none}tr,li,aside,details{break-inside:avoid}summary{list-style:none}details{padding:5px 0}th,td{padding:7px}footer{display:none}}
+</style></head><body id=top>
+<header><div><b>品格互動學習樂園 4.0　／　老師操作手冊</b><a href="index.html">開啟遊戲</a><button onclick="window.print()">列印／另存 PDF</button></div></header>
+<main><nav aria-label="手冊目錄"><a href="#start">快速上手</a><a href="#modes">八種模式</a><a href="#tools">轉盤與語音</a><a href="#studio">AI 工作室</a><a href="#help">儲存與排解</a></nav>
+<section id=start><div class=tag>01　課前準備　／　國小三至六年級</div>
+<h1>第一次上課，先帶學生玩一關</h1>
+<p>老師用一台電腦投影，全班以舉手、討論或輪流操作參與。基本教學不用登入，也不用 API 金鑰。誠實、勤勞各有 16 關。</p>
+<aside><b>正在上課？</b>從遊戲開啟手冊會另開分頁。查完請切回原分頁，保留本次進度。計時與語音不會自動暫停，請先在遊戲裡暫停。</aside>
+<h3>課前 3 項檢查</h3>
+<ol><li>開啟<a href="https://johnson2623.github.io/game01/">線上遊戲</a>，或解壓縮 ZIP 後開啟 <code>index.html</code>。請把檔案留在同一資料夾。</li>
+<li>點「語音中心」→「試聽」，確認投影音量。希望自己講故事時，可按「安靜」。</li>
+<li>需要分組或抽籤時，先打開「老師面板」設定組數、組名或座號，再按「儲存設定」。建議用座號保護學生隱私。</li></ol>
+<h3>示範課｜誠實篇・打破了花盆</h3>
+<table><tr><th>時間</th><th>老師怎麼操作</th></tr>
+<tr><td>第 1 分鐘</td><td>上方主題選「誠實品格教育遊戲」，模式選「老師引導」，關卡選第 1 關。</td></tr>
+<tr><td>第 2 分鐘</td><td>按「讀題」聽本題，或按「開始主持」開啟後續自動引導。請孩子留意朋友說了什麼。</td></tr>
+<tr><td>第 3 分鐘</td><td>按計時按鈕，給 30 秒思考。問學生「朋友催你快走，你可以怎麼回答？」必要時按「提示卡」。</td></tr>
+<tr><td>第 4 分鐘</td><td>先選 A、B 或 C，再按「公布」看後果。用「看 A 結果」等按鈕比較其他結局，不會重複加星。</td></tr>
+<tr><td>第 5 分鐘</td><td>請同學演練如何告知老師。按「重新討論」再試，或按「下一關」。若有其他做法，回到選項畫面按 D。</td></tr></table>
+<h3>下課前先做一件事</h3>
+<p>按「成果」→「匯出 CSV」，確認下載成功後再重新整理、關閉遊戲或開「新課堂」。個人闖關進度與課堂統計分開。</p>
+<footer><a href="#top">回目錄 ↑</a><a href="#modes">下一頁 · 選擇模式 →</a></footer></section>
+<section id=modes><div class=tag>02　教學活動</div><h2>八種模式怎麼選？</h2>
+<p>上方第一個選單切換品格主題，第二個選單切換教學模式。課堂模式可用關卡選單或左右箭頭跳題。換題或切換模式前，請先完成當下的投票、作答或討論。</p>
+<table><tr><th>教學模式</th><th>操作順序</th></tr>
+<tr><td>老師引導</td><td>讀題 → 提示卡 → 學生發表 → 選答案 → 公布結果。適合一開始示範。</td></tr>
+<tr><td>個人闖關</td><td>在遊戲內展開「設定關卡」，選起始與結束關卡並套用。學生逐題作答，依回饋再試或前進。音量、音效與朗讀在遊戲內另設。</td></tr>
+<tr><td>全班投票</td><td>學生舉手，老師輸入 A、B、C 票數，按「結束投票並顯示比例」。討論後再輸入第二輪，最後選擇要公布的結果。</td></tr>
+<tr><td>雙人合作</td><td>第一位先選，再交給第二位獨立選擇。畫面顯示兩人答案後，互相說明理由，選共同答案並公布。</td></tr>
+<tr><td>分組競賽</td><td>確認目前亮起的組名，需要時點選另一組。選答案並公布，答對加星。按「下一關」輪到下一組。</td></tr>
+<tr><td>角色扮演</td><td>三人分別扮演主角、同伴、觀察員。按「讀任務」或「下一幕」，也可「交換角色」。完成第三幕後一起選結局。</td></tr>
+<tr><td>經文挑戰</td><td>依序點選詞卡拼成經文。「聽經文」可開啟朗讀室。完成後討論經文和故事的關係，再回到故事作答。</td></tr>
+<tr><td>全班合作</td><td>第一組找出困難，按「交給下一組」。第二組預測後果，第三組彙整意見，再代表全班選擇。</td></tr></table>
+<aside><b>兩輪投票示例</b>　25 人班級，第一輪輸入 5、15、5，第二輪輸入 2、21、2。選 B 的比例會從 60% 變為 84%。兩輪人數請自行核對。若想比較，請在第二輪完成後再公布答案。</aside>
+<h3>學生有自己的答案時</h3><p>在老師引導、雙人共同決定或全班合作最後階段，按「D 我有其他想法」。輸入做法後按「和全班討論」。這會顯示本機討論提示，不會代替老師評分。</p>
+<footer><a href="#top">回目錄 ↑</a><a href="#tools">下一頁 · 課堂工具 →</a></footer></section>
+<section id=tools><div class=tag>03　課堂工具</div><h2>抽籤、語音與計分</h2>
+<h3>分享轉盤｜30 人改成 25 人</h3>
+<ol><li>點「抽籤」，勾選「自動產生座號」。按一次「－5」，或直接輸入 25 再按「套用」。轉盤會改為 1～25 號。支援 1～100 人。</li>
+<li>「抽出」選每輪 1～6 位。預設不重複，勾選「允許再次抽中」就能重複參加。可在此單獨開關轉盤自動朗讀、調整語速。</li>
+<li>按「開始抽籤」。轉盤停下後會顯示邀請語和本關討論題。按「重新朗讀」「謝謝分享」或「跳過」，再按「下一位」回到轉盤。要清空已抽紀錄，按「重抽全部」或「重新抽籤」。</li></ol>
+<aside><b>中間有人請假怎麼辦？</b>　若 8 號請假，直接減 1 人會移除最後一號。請到「老師面板」的抽籤名單，只刪除 8 號，其他座號以空格或換行分隔，再儲存。變更名單會重設已抽紀錄。要用原名單，取消勾選自動產生座號。</aside>
+<h3>朗讀與錄音</h3>
+<ul><li>「語音中心」可選聲線、語速、音量、語調、停頓和各種朗讀項目。優先使用 Microsoft Yating，實際聲線依裝置而定。內建音檔不能改語調。</li>
+<li>「開始主持」開啟課堂引導，「讀題」只讀本題。字幕列可暫停、繼續、重播或停止。「安靜」可立即中止主持播報。點「角色對話」聽角色輪流發言。</li>
+<li>「經文朗讀室」選完整、慢速、反覆、逐句跟讀、填空或背誦，按「開始朗讀」。跟讀時等反白，再請全班念出來。</li>
+<li>「語音中心」→「老師錄音」→「開始錄音」，允許麥克風後錄製。按「結束錄音」再播放或下載。請先下載再錄下一段。</li></ul>
+<h3>計時、頒獎與品格樹</h3>
+<p>點秒數設定 1～3600 秒，再按「開始計時」。再點計時按鈕可暫停、繼續或重設。「老師面板」可設 2～8 組。「頒獎」選全班或組別，個人座號可留空。勇氣、分享、鼓勵、進步各加 2 星，合作加 3 星。點星數查看品格樹。</p>
+<footer><a href="#top">回目錄 ↑</a><a href="#studio">下一頁 · AI 工作室 →</a></footer></section>
+<section id=studio><div class=tag>04　老師備課</div><h2>AI 工作室｜先試做，再決定是否連線</h2>
+<h3>不用金鑰也能自編一關</h3>
+<ol><li>在遊戲上方開啟「AI 工作室」→「編寫關卡」。按「從本關改編」或「空白新關」。</li>
+<li>填寫標題、故事、三個選項與後果、討論題，選擇建議答案，按「確認並試玩」。逐一點選檢查結果。</li>
+<li>按「儲存教材」，下次在同一瀏覽器的「教材庫」開啟。按「下載」可備份 JSON 檔，換電腦後從「編寫關卡」→「匯入關卡」載入。自編題獨立試玩，不改動內建 32 關。</li></ol>
+<h3>啟用 OpenAI 或 Gemini（選用）</h3>
+<p>公開版提供本機練習。付費 AI 功能由老師電腦執行，請先關閉投影。至少需一組有使用額度的 API 金鑰。</p>
+<ol><li>下載<a href="https://github.com/Johnson2623/game01/archive/refs/heads/main.zip">完整 ZIP</a> 並解壓縮，安裝 <a href="https://nodejs.org/">Node.js 22 或更新版</a>。在有 <code>teacher.mjs</code> 的資料夾開啟終端機。</li>
+<li>執行 <code>node teacher.mjs</code>。依序在終端機輸入金鑰，輸入時不顯示，未使用的引擎按 Enter 略過。不要把金鑰貼入網頁或教材。</li>
+<li>保持終端機開啟。在同一台電腦前往 <code>http://127.0.0.1:4317</code>，點「AI 工作室」→「連線與用量」，輸入終端機顯示的 12 碼臨時通行碼。</li>
+<li>選任務與引擎，先檢查送出內容，再按「確認內容並送出」。確認後可能計費。檢查產出後才向學生展示。</li></ol>
+<aside><b>保護學生資料</b>　優先用虛構情境或由老師代述。D 選項的「錄下回答」最長 30 秒。「送出語音辨識」會上傳整段錄音，請先確認已取得所需同意並符合服務規定。辨識與追問分開確認。</aside>
+<h3>素材怎麼帶回遊戲？</h3>
+<p>在「插畫」或「配音」產生並確認素材，按「套用到目前場景」。如要保留，先按「儲存教材」。動畫分鏡提供逐幕文字與角色預覽，沒有輸出影片。教案與經文應用請老師先核對。</p>
+<footer><a href="#top">回目錄 ↑</a><a href="#help">下一頁 · 儲存與排解 →</a></footer></section>
+<section id=help><div class=tag>05　下課檢查</div><h2>哪些資料要先存？</h2>
+<table><tr><th>資料</th><th>離開前怎麼做</th></tr>
+<tr><td>課堂紀錄</td><td>「成果」→「匯出 CSV」。可用試算表開啟。重新整理或開始新課堂前先確認已下載。</td></tr>
+<tr><td>老師錄音</td><td>「老師錄音」→「下載錄音」。錄音不會自動加入教材庫。</td></tr>
+<tr><td>關卡與素材</td><td>儲存到教材庫後，重要檔案再按「下載」備份。切換電腦、瀏覽器、公開版與本機版不會自動同步。清除網站資料會移除教材庫。</td></tr>
+<tr><td>AI 服務</td><td>「連線與用量」→「鎖定工作室」。下課後在終端機按 Ctrl+C 關閉。不要把已解鎖的電腦交給學生。</td></tr></table>
+<h3>常見問題</h3>
+<details open><summary>沒有聲音，或只看到字幕？</summary><p>先按「讀題」測試，確認分頁未靜音、投影喇叭輸出正確。到「語音中心」試聽，選可用的中文聲線。抽籤和個人闖關各有朗讀開關。裝置沒有中文聲線時，自訂姓名等內容可能只有字幕。</p></details>
+<details open><summary>找不到抽籤、投票或成果？</summary><p>確認目前是否在「個人闖關」。切回「老師引導」可見課堂工具。投票需切到「全班投票」，由老師輸入全班舉手人數。</p></details>
+<details open><summary>錄音或音檔在離線版無法使用？</summary><p>檢查麥克風權限。若直接開啟 HTML 受到限制，依第 4 頁啟動本機服務，兩組金鑰都按 Enter 略過即可使用基本功能。</p></details>
+<details open><summary>工作室顯示未連線，或 AI 沒有回應？</summary><p>先確認用的是本機網址、終端機仍在執行。10 分鐘未送出會自動鎖定。通行碼只解鎖本機介面。檢查金鑰、模型權限與額度，詳見 ZIP 中的 <code>START-HERE.md</code>。失敗請求也可能計點，用量點數不等於帳單金額。</p></details>
+<aside>列印時可在目的地選「另存為 PDF」。如要放在講桌上，建議先印第 1、3 頁。</aside>
+<footer><a href="#top">回目錄 ↑</a><button onclick="window.print()">列印／另存 PDF</button></footer></section></main>
+<script>let folded=[];window.addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('details:not([open])')];folded.forEach(e=>e.open=true)});window.addEventListener('afterprint',()=>folded.forEach(e=>e.open=false))</script></body></html>
