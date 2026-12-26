@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>品格互動學習樂園 3.0 — 智慧語音主持版</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>品格互動學習樂園 4.0 — AI 雙引擎智慧版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6e9;color:#203f3d;font:600 17px/1.55 system-ui,sans-serif;--pine:#185846;--sun:#ffdb72}header{background:#154b40;color:white}nav,main{width:min(1240px,95%);margin:auto}nav,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{padding:12px 0}strong{margin-right:auto;font-size:21px}strong span{color:var(--sun)}button,input,select,textarea{font:inherit;color:inherit;padding:8px 13px;border:1.5px solid #bad2c8;border-radius:13px;background:white;max-width:100%;min-width:0}button,select{cursor:pointer}button{font-weight:750;box-shadow:0 3px #d7e3d9;transition:.17s}button:hover:not(:disabled){transform:translateY(-2px);border-color:#14876a}button:disabled{opacity:.5;cursor:default}nav>*:not(strong){color:#163f38;font-size:16px;box-shadow:none}button.primary,.on{background:var(--pine);color:white;border-color:transparent}button.sun{background:var(--sun);color:#463817;border-color:#e0b453}main{padding:16px 0}.spread{justify-content:space-between}.tools{margin-bottom:16px}section,dialog{background:white;border:1px solid #d6e1d7;box-shadow:0 5px 0 #dce5d9;border-radius:24px;padding:20px;min-width:0}article{display:grid;grid-template-columns:1.13fr 1fr;gap:18px;align-items:start}h1,h2,h3,p{margin:0 0 12px}h1{font-size:29px}h2{font-size:24px}p{font-size:21px}small,.muted{color:#50756d;font-size:16px}.chip{border-radius:14px;background:#dcf3e6;padding:5px 12px;color:#18604b}.task{background:#fff4ca;padding:13px 16px;border-radius:16px;margin:13px 0;font-size:19px}.pick{display:flex;align-items:center;gap:11px;text-align:left;width:100%;margin:12px 0;font-size:19px;padding:12px}.pick b{flex:none;border-radius:12px;background:#ffda77;color:#4d3927;padding:4px 12px}.pick:nth-child(2) b{background:#9be1c7}.pick:nth-child(3) b{background:#b9dafa}#film{position:relative;overflow:hidden;border-radius:18px;margin:12px 0}#film svg{display:block;width:100%}#film text{font-family:inherit;font-weight:900;fill:#253f49}#film button{position:absolute;left:2%;top:4%;font-size:13px;padding:3px 7px}.fx{transform-box:fill-box;transform-origin:center;animation-fill-mode:both!important}@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.88)}}@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes blink{50%{transform:scaleY(.08)}}@keyframes throwBall{0%{transform:translate(-172px,-60px) rotate(-210deg)}35%{transform:translate(-97px,-105px) rotate(-90deg)}58%{transform:translate(0,-24px)}74%{transform:translate(-28px,22px)}86%{transform:translate(-45px,-2px)}100%{transform:translate(-64px,22px) rotate(-90deg)}}@keyframes crash{to{transform:translate(42px,30px) rotate(74deg)}}@keyframes hide{to{opacity:0}}@keyframes kick{from{transform:translate(-176px,-35px) rotate(-280deg)}45%{transform:translate(-87px,-83px) rotate(-170deg)}}@keyframes flip{from{transform:scaleX(-1)}}@keyframes rip{to{transform:translate(18px,31px) rotate(22deg)}}@keyframes coin{from{transform:translate(130px,-95px) rotate(270deg)}70%{transform:translate(0,-12px)}}@keyframes returnCoin{to{transform:translate(148px,-55px) rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:400}}@keyframes wave{50%{transform:rotate(-35deg)}}@keyframes rain{from{transform:translateY(-310px) rotate(-280deg)}to{transform:translateY(330px) rotate(230deg)}}@keyframes breathe{0%,100%{transform:scale(.6)}45%{transform:scale(1)}}@keyframes topple{from{transform:translateY(-38px) rotate(38deg)}to{transform:rotate(-8deg)}}@keyframes drip{from{transform:translateY(-12px)}to{transform:translateY(90px);opacity:0}}@keyframes skip{50%{transform:scaleY(-.65)}}
 footer{padding-top:16px}dialog{color:inherit;width:min(570px,94%);max-height:90dvh}dialog::backdrop{background:#11373199}input[type=number]{width:95px}textarea{width:100%}dialog label{display:block;margin:10px 0}#clock{font-variant-numeric:tabular-nums}#clock.done{background:#ffce99}#games{flex:1;min-height:0}iframe{display:block;border:none;width:100%;height:100%}body.single{height:100dvh;display:flex;flex-direction:column}body.single main{display:none}body:not(.single) #games,[hidden]{display:none!important}
@@ -7,15 +7,18 @@ footer{padding-top:16px}dialog{color:inherit;width:min(570px,94%);max-height:90d
 @media(max-width:900px){article{grid-template-columns:1fr}strong{width:100%}nav{gap:6px}nav>*:not(strong),button,select{font-size:15px;padding:7px}section{padding:14px}p,.pick{font-size:18px}.tools{gap:7px}.pick{padding:9px}h1{font-size:23px}nav select{flex:1}nav .sun{width:auto}}
 .seats{margin:7px 0;gap:5px}.seats button,.seats input{padding:6px 9px}.seats input[type=number]{width:74px;text-align:center}.seats button{min-width:38px}@media(max-width:480px){.seats input[type=number]{width:54px;padding:5px 1px}.seats button{padding:6px 4px;min-width:32px}.seats{gap:3px}.wheel{max-width:100%;height:auto;aspect-ratio:1}}.slider{display:grid!important;grid-template-columns:102px 1fr 48px;gap:10px}.slider input{padding:0;width:100%;accent-color:#158460}.checks{display:grid;grid-template-columns:1fr 1fr;background:#edf8ed;border-radius:16px;margin-top:16px;padding:12px}.checks label{margin:4px 0;font-size:16px}input{accent-color:#176751}.caption{position:sticky;top:0;z-index:6;background:#153f39;color:#fff8d8;font-size:clamp(17px,1.7vw,23px);padding:8px max(12px,calc((100vw - 1190px)/2));border-bottom:4px solid #ffd568}.caption button{font-size:14px;padding:3px 9px;color:#184939;box-shadow:none}.caption small{color:#b9f3d6;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.caption .row{margin-bottom:5px}#sub2{padding:9px;border-radius:12px;top:-20px}.reading3{background:#fff0a9!important;color:#154b40!important;outline:3px solid #eab744;border-radius:8px}#verse3 p{padding:5px}#actual{overflow-wrap:anywhere}.caption>div:last-child{animation:enter .22s}nav{gap:6px}nav button,nav select{padding:7px 9px}#sub1{flex:none}@media(max-width:600px){.checks label{font-size:14px}nav strong{font-size:18px}nav select{min-width:40%}nav button{flex:1;white-space:nowrap}.caption{max-height:36vh;overflow:auto}}
 body{overflow-x:clip}.face3{float:left;width:68px;margin-right:10px;animation:face3 1.2s ease-in-out infinite alternate}.eyes3,.mouth3{transform-box:fill-box;transform-origin:center;animation:mouth3 .24s ease infinite alternate}.eyes3{animation:eyes3 3.1s infinite}.caption{display:flow-root}.caption[hidden]{display:none}.caption.holding *{animation-play-state:paused!important}@keyframes face3{to{transform:rotate(6deg)}}@keyframes mouth3{to{transform:scaleY(.18)}}@keyframes eyes3{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@media(max-width:600px){.face3{width:46px}.caption button{padding:4px 5px}.caption .row{gap:3px}.tools{justify-content:center}#start3{flex:1}.tools>.row{max-width:100%}}
-@media(max-width:650px){nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}nav strong{grid-column:span 6}nav select{grid-column:span 3;width:100%}nav button{grid-column:span 2;font-size:14px;padding:7px 2px}#start3{flex:1 0 100%;white-space:nowrap}.tools>.row{width:100%;justify-content:center;gap:5px}.tools>.row button{padding:6px;font-size:14px}.tools>.row select{width:65%}.caption small{max-width:45vw}body,html{overflow-x:clip;max-width:100%}#games[hidden]{display:none!important}}#film{contain:paint}nav button{white-space:nowrap}button{overflow-wrap:anywhere}</style>
-<header><nav><strong>🌱 品格互動學習樂園 <span>3.0</span></strong>
+@media(max-width:650px){nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}nav strong{grid-column:span 6}nav select{grid-column:span 3;width:100%}nav button{grid-column:span 2;font-size:14px;padding:7px 2px}#start3{flex:1 0 100%;white-space:nowrap}.tools>.row{width:100%;justify-content:center;gap:5px}.tools>.row button{padding:6px;font-size:14px}.tools>.row select{width:65%}.caption small{max-width:45vw}body,html{overflow-x:clip;max-width:100%}#games[hidden]{display:none!important}}#film{contain:paint}nav button{white-space:nowrap}button{overflow-wrap:anywhere}#attached4 img{width:100%;max-height:350px;object-fit:contain;border-radius:16px}#desk4{background:#ffdb72;color:#433419;border-color:#ffdb72}.ai4{width:min(790px,96%);overflow-wrap:anywhere}.ai4 h3{margin-top:15px}.ai4 textarea{display:block;width:100%;font-weight:500;line-height:1.5;resize:vertical}.ai4 img,.ai4 audio,.ai4 svg{max-width:100%;display:block;margin:10px auto}.ai4 .row{margin:12px 0}.ai4 .tabs4{padding:7px;border-radius:17px;background:#eaf4ed;gap:6px}.tabs4 button{box-shadow:none;font-size:16px;padding:7px 12px}.pair4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.remote4{padding:12px 16px;border-radius:14px;background:#fff4cd;margin:15px 0}.remote4 summary{cursor:pointer}.alt4{background:#ecf5ff;border:2px dashed #749bc4}.alt4 b{background:#d2dcff}#notice4:not(:empty){color:#804126;background:#fff2db;padding:10px;border-radius:12px}#result4{padding:6px 0}.ai4 .stage{margin-top:14px}.ai4 code{background:#eaf4ed;padding:2px}#body4 .stage .actor{animation:arrive .6s ease-out}.ai4 a{color:#0f6659}
+@media(max-width:1060px){nav strong{width:100%}nav{justify-content:center}}
+@media(max-width:650px){nav{grid-template-columns:repeat(12,minmax(0,1fr))}nav strong{grid-column:span 12}nav select{grid-column:span 6}nav button{grid-column:span 3;font-size:13px;padding:7px 0}nav button#desk4{font-size:12px}.ai4{padding:13px}.tabs4 button{font-size:14px;flex:auto}.pair4{grid-template-columns:1fr;gap:0}.ai4 .pick{white-space:normal}}
+html{overflow-anchor:none}.caption button,#start3{transform:none!important;transition:none}</style>
+<header><nav><strong>🌱 品格互動學習樂園 <span>4.0</span></strong>
 <select id=subject aria-label=品格主題><option value=diligence>勤勞品格教育遊戲</option><option value=honesty>誠實品格教育遊戲</option></select>
 <select id=mode aria-label=教學模式><option>老師引導</option><option>個人闖關</option><option>全班投票</option><option>雙人合作</option><option>分組競賽</option><option>角色扮演</option><option>經文挑戰</option><option>全班合作</option></select>
-<button class=sun onclick="settings()">⚙ 老師面板</button><button onclick="studio()">🎙 語音中心</button><button onclick="hush()">🔇 安靜</button></nav></header><div id=sub1 hidden class=caption></div>
+<button class=sun onclick="settings()">⚙ 老師面板</button><button onclick="studio()">🎙 語音中心</button><button onclick="hush()">🔇 安靜</button><button id=desk4 onclick="open4()">✦ AI 工作室</button></nav></header><div id=sub1 hidden class=caption></div>
 <div id=games></div>
 <main><div class="row spread tools"><button class=primary onclick="switchVoice()" id=start3 title="智慧語音主持">▶ 開始主持</button><div class=row><button onclick="jump(k-1)" id=prev>←</button><select id=level aria-label=選擇關卡></select><button id=next onclick="jump(k+1)">→</button></div>
 <div class=row><button id=clock onclick="timerPanel()">⏳ 30 秒</button><button onclick="wheel()">🎡 抽籤</button><button onclick="prize()">🏅 頒獎</button><button onclick="tree()" id=total></button><button onclick="stats()">📊 成果</button></div></div>
-<article><section><div class="row spread"><h1 id=title></h1><button onclick="readStory()">🔊 讀題</button></div><div id=film></div><p id=story></p><div class=chip id=prompt></div></section><section id=panel></section></article>
+<article><section><div class="row spread"><h1 id=title></h1><button onclick="readStory()">🔊 讀題</button></div><div id=film></div><div id=attached4></div><p id=story></p><div class=chip id=prompt></div></section><section id=panel></section></article>
 <footer><button onclick="dialogue()">🎭 角色對話</button><button onclick="versePanel()">📖 經文朗讀室</button><button onclick="replay3()">↻ 重播語音</button><button hidden id=audio onclick="switchVoice()">朗讀</button><button id=motion onclick="still=!still;sync();illustrate()">動畫</button><span class=muted>單機投影 · 課堂紀錄只留在本機，請於下課前匯出。</span></footer></main>
 <dialog id=modal><div class="row spread"><h2 id=heading></h2><button onclick="modal.close()">關閉 ×</button></div><div id=sub2 hidden class=caption></div><div id=content></div></dialog><div role=status id=notice></div>
 <script>
@@ -1035,7 +1038,7 @@ async function record3(){
 function sync(){$('start3').textContent=voice?'停止主持':'▶ 開始主持';document.body.classList.toggle('still',still);$('audio').textContent='自動朗讀 '+(voice?'開':'關');$('motion').textContent='動畫 '+(still?'關':'開');$('total').textContent='🌳 '+sum()+' 星'}
 function record(event,detail,points=0,id=-1){rows.push({time:new Date().toLocaleTimeString('zh-TW'),topic:topic(),level:k+1,title:d[1],mode:mode.value,event,detail,team:id,name:id<0?'全班':names[id],points});sync()}
 function credit(event,detail,pts,id=-1){let key=[round,i,k,m,event,id].join('/'),earned=!claimed.has(key);record(event,detail,earned?pts:0,id);claimed.add(key);return earned}
-function illustrate(){library[subject.value].draw(k,j,still)}
+function illustrate(){library[subject.value].draw(k,j,still);decorate4()}
 function activate(){shutdown();previous=[];
  m=mode.selectedIndex;i=subject.selectedIndex;document.body.classList.toggle('single',m===1)
  for(let f of Object.values(frames)){f.hidden=true;f.contentWindow.postMessage('character:pause','*')}
@@ -1063,7 +1066,7 @@ function panel(){
  if(m===7)html+=task(['第一組找出問題，說出主角的困難。','第二組預測每種選擇的後果。','第三組整理意見，帶全班選出答案。'][phase])+(phase<2?btn('交給下一組','step()','primary'):'')
  html+=choices('choose',a)+(m===7&&phase<2?'':go)
  }
- $('panel').innerHTML=html}
+ $('panel').innerHTML=html+((m===0||m===3&&phase===2||m===7&&phase===2)&&j<0?btn('<b>D</b>我有其他想法　🎙',"open4('reply')",'pick alt4'):'')}
 function advance(){if(m===4)team=(team+1)%count;jump(k+1)}
 function preview(h){j=h;illustrate();panel();answer3(false,false,true)}
 function poll(){return (votes.length?chart():'')+(votes.length<2?'<p>請老師輸入討論'+(votes.length?'後':'前')+'的舉手票數</p>'+[0,1,2].map(h=>'<label class=pick><b>'+abc[h]+'</b><span style="flex:1">'+d[4+h*2]+'</span><input id=v'+h+' type=number min=0 max=999 value=0></label>').join('')+btn('結束投票並顯示比例','submitPoll()','primary'):'')+(votes.length?task('討論後，請老師選擇要公布的結果。')+row([0,1,2].map(h=>btn('公布 '+abc[h],'reveal('+h+')')).join('')):'')}
@@ -1079,7 +1082,7 @@ function startTime(left){if(!left){if(!$('sec').reportValidity()||!+$('sec').val
 function settings(){dialog('老師控制面板','<small>請在投影前設定。以空格或換行分隔座號，略過請假者。重新整理會清空本次課堂。</small><label>抽籤名單<textarea id=people>'+esc(roster)+'</textarea></label><label>組數 <select id=groups onchange="groupFields()">'+opts([2,3,4,5,6,7,8],count-2)+'</select></label><div id=fields></div><hr>'+row(btn('儲存設定','save()','primary')+btn('查看成果','stats()')+btn('新課堂','newClass()'))+'<p class=muted>個人闖關使用遊戲內的朗讀與計分設定。其餘模式共用課堂紀錄。</p>');$('fields').innerHTML=names.map((x,h)=>'<label>第 '+(h+1)+' 組 <input maxlength=16 id=n'+h+' value="'+esc(x)+'"></label>').join('');groupFields()}
 function groupFields(){[...$('fields').children].forEach((e,h)=>e.hidden=h>=+$('groups').value+2)}
 function save(){count=+$('groups').value+2;team=Math.min(team,count-1);names=names.map((x,h)=>$('n'+h).value.trim()||teams[h]);if(roster!==$('people').value){used=[];roster=$('people').value;customRoster=null;customHistory=[];seatCount=Math.max(1,Math.min(100,new Set(roster.split(/[\s,，、]+/).filter(Boolean)).size))}modal.close();if(m===4)panel()}
-function newClass(){if(confirm('清空課堂紀錄、得星及已抽名單？請先匯出成果。')){rows=[];claimed.clear();used=[];customHistory=[];team=0;round++;modal.close();jump(0)}}
+function newClass(){if(confirm('清空課堂紀錄、得星及已抽名單？請先匯出成果。')){classroomMedia4.clear();rows=[];claimed.clear();used=[];customHistory=[];team=0;round++;modal.close();jump(0)}}
 let seatCount=30,customRoster=roster,customHistory=[]
 function useSeats(value){
  if(customRoster===null){
@@ -1126,7 +1129,7 @@ function announce(){
 function wheel(){haltHost();announcement=null;window.speechSynthesis?.getVoices();clearTimeout(spin);let pool=[...new Set(roster.split(/[\s,，、]+/).filter(x=>x&&(repeat||!used.includes(x))))],n=pool.length,deg=360/n
  dialog('🎡 分享轉盤 · 剩 '+n+' 位',seatPanel()+hostControls()+(n?'<label>抽出 <select id=amount onchange="drawCount=this.selectedIndex+1">'+opts([1,2,3,4,5,6],drawCount-1)+'</select> 位　<input type=checkbox '+(repeat?'checked':'')+' onchange="repeat=this.checked;wheel()"> 允許再次抽中</label><div class=pointer>▼</div><div id=disc class=wheel style="background:conic-gradient('+pool.map((x,h)=>['#ffda77','#9ddbd2','#ffb693','#b9dafa'][h%4]+' '+h*deg+'deg '+(h+1)*deg+'deg').join(',')+')">'+pool.map((x,h)=>'<b style="transform:translate(-50%,-50%) rotate('+(h+.5)*deg+'deg) translateY(-97px) rotate(90deg)">'+esc(n>36?'·':x.slice(0,4))+'</b>').join('')+'</div><div id=draw>'+row(btn('開始抽籤','roll()','primary')+btn('重抽全部','used=[];wheel()'))+'</div>':'已無可抽座號。'+btn('允許重複','repeat=true;wheel()')+btn('重新抽籤','used=[];wheel()')+btn('設定名單','settings()')))
  if(hostEnabled)play3([clip(n?38:42)],true);window.roll=()=>{if(hostEnabled)play3([clip(39)],true);let h=Math.floor(Math.random()*n);$('draw').textContent='抽籤中…';$('disc').style.transform='rotate('+(1440-(h+.5)*deg)+'deg)';spin=setTimeout(()=>{if(!$('draw')||!modal.open)return;let rest=pool.filter((_,a)=>a!==h),chosen=[pool[h]];while(rest.length&&chosen.length<drawCount)chosen.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);used.push(...chosen);$('draw').innerHTML=task(esc(chosen.join('、'))+'，請分享你的想法，也可以找同伴或跳過。<br>'+questions[i][k])+row(btn('下一位','wheel()','primary')+btn('🔊 重新朗讀','announce()')+btn('停止朗讀','haltHost()')+btn('謝謝分享','play3([clip(40)],true)')+btn('跳過','play3([clip(41)],true)'))+'<small id=hostStatus role=status></small>';announcement={chosen,question:questions[i][k],key:'q'+(16*i+k)};$('draw').scrollIntoView({block:'nearest'});if(hostEnabled)announce()},still?0:2650)}}
-modal.onclose=()=>{finish3();clearTimeout(spin);if(!$('sub2').hidden)shutdown();if(announcement)previous=[];announcement=null}
+modal.onclose=()=>{leave4();finish3();clearTimeout(spin);if(!$('sub2').hidden)shutdown();if(announcement)previous=[];announcement=null}
 const badges=['勇氣','分享','鼓勵','進步','合作']
 function prize(){dialog('🏅 鼓勵與頒獎','<label>得獎者 <select id=winner>'+opts(['全班',...names.slice(0,count)],m===4?team+1:0)+'</select></label><label>個人座號（選填） <input id=seat maxlength=15></label>'+row(badges.map((s,h)=>btn(s+' ＋'+(h===4?3:2),'award('+h+')')).join('')))}
 function award(h){let id=+$('winner').value-1,who=(id<0?'全班':names[id])+' '+$('seat').value,pts=h===4?3:2;record('頒獎',who+' '+badges[h],pts,id);dialog('恭喜你！','<div style="text-align:center"><span class=actor>🏅</span><h2>'+esc(who)+'</h2>'+task(badges[h]+'徽章 ＋'+pts+' 星')+btn('看看品格樹','tree()')+'</div>');guide3(9,'恭喜'+who+'獲得'+badges[h]+'徽章！',clip(63+h))}
@@ -1142,5 +1145,226 @@ document.addEventListener('pointerdown',e=>{
 },{capture:true})
 document.addEventListener('keydown',()=>unlocked=true,{once:true})
 if(location.hash==='#honesty')subject.value='honesty'
+// Teacher workbench. Only the bundled loopback server accepts API requests.
+const here4=location.origin==='http://127.0.0.1:4317'
+const actions4={reply:'D · 我的想法',level:'編寫關卡',lesson:'教案',bible:'經文應用',board:'動畫分鏡',image:'插畫',voice:'配音',library:'教材庫',setup:'連線與用量'}
+let permit4='',usage4=null,tab4='',draft4=null,cache4=[],media4=null,busy4=false,audio4=null,timer4,role4=0,engine4='openai',capture4,clip4=null,epoch4=0
+const names4=['活潑小狐狸','溫柔兔子','沉穩老師','親切旁白']
+const styles4=['溫暖水彩繪本','立體黏土公仔','彩色鉛筆手繪','紙雕舞台','像素冒險','立體卡通']
+function clean4(){
+ epoch4++;clearTimeout(timer4);clearTimeout(autoStop4);if(audio4)audio4.pause()
+ if(capture4?.state==='recording')capture4.stop()
+ capture4?.stream.getTracks().forEach(t=>t.stop());clip4=null;media4=null
+}
+function leave4(){if(tab4){$('content').querySelectorAll('audio').forEach(x=>x.pause());$('content').innerHTML='';cache4=[]}clean4();modal.classList.remove('ai4');tab4='';draft4=null}
+function notice4(s){if($('notice4'))$('notice4').textContent=s}
+function text4(){return $('input4')?.value.trim()||''}
+function make4(){
+ return {title:d[1],story:d[3],choices:[d[4],d[6],d[8]],effects:[d[5],d[7],d[9]],best:d[10]+1,question:questions[i][k]}
+}
+function open4(t='level'){
+ if(busy4&&modal.open)return notice4('正在處理，請稍候。')
+ if(m===1)frames[subject.value]?.contentWindow.postMessage('character:pause','*')
+ clean4();tab4=t;draft4=null;modal.classList.add('ai4')
+ let nav=Object.entries(actions4).map(([id,label])=>btn(label,"open4('"+id+"')",id===t?'on':'')).join('')
+ dialog('✦ AI 雙引擎工作室','<div class="row tabs4">'+nav+'</div><div class="row spread line4"><small>'+esc(topic()+' · '+d[1])+'</small><small>'+(permit4?'老師已解鎖 · 10 分鐘未送出會鎖定':'本機練習 · 未連線')+'</small></div><div id=notice4 role=status></div><div id=body4></div>')
+ modal.scrollTop=0
+ if(t==='setup')return setup4()
+ if(t==='library')return list4()
+ const defaults={
+  reply:'',level:topic()+'，國小三至六年級。參考「'+d[1]+'」，改寫為新的生活情境。',
+  lesson:'請為 25 人、5 組安排 40 分鐘課程，包含討論、實踐與回顧。',bible:'箴言 '+(i?'12:19':'6:'+(k<4?6:k<9?7:8))+'　'+passage().join('，')+'。',
+  board:d[3]+'\n'+(j<0?questions[i][k]:d[4+2*j]+' '+d[5+2*j]),
+  image:(i?'小狐狸和小兔子。':'勤勞的小螞蟻。')+d[3]+(j<0?'':d[5+j*2]),voice:j<0?d[3]:d[5+j*2]
+ }
+ let custom=t==='reply'?'<div class=task>'+esc(d[3])+'<br>'+esc(questions[i][k])+'</div>':t==='image'?'<label>畫風 <select id=style4>'+opts(styles4,0)+'</select></label><label>選填 · 加入要修改的插畫（PNG、JPG、WebP）<input type=file accept="image/png,image/jpeg,image/webp" id=file4 onchange="loadArt4(this)"></label><div id=source4></div>':t==='voice'?'<label>角色 <select onchange="role4=this.selectedIndex">'+opts(names4,role4)+'</select></label>':''
+ let label={reply:'說說你想怎麼做，請勿填姓名',level:'品格主題、年級和情境',lesson:'上課人數、時間和需求',bible:'請老師先核對經文',board:'故事與角色動作',image:'描述想畫或修改的內容',voice:'朗讀台詞'}[t]
+ const local={reply:'和全班討論',level:'從本關改編',lesson:'套用教案範本',bible:'生活練習卡',board:'預覽三幕',image:'預覽原關插圖',voice:'試聽裝置語音'}
+ $('body4').innerHTML=custom+'<label>'+label+'<textarea id=input4 rows=3 maxlength="'+(t==='voice'?650:3000)+'">'+esc(defaults[t])+'</textarea></label>'+
+ (t==='reply'?row(btn('🎙 錄下回答','mic4()')+btn('停止錄音','stopMic4()'))+'<div id=record4></div>':'')+
+ row(btn(local[t],'offline4()','primary')+(t==='level'?btn('空白新關','edit4({})')+'<label>匯入關卡 <input type=file accept=".json" onchange="import4(this.files[0])"></label>':'')+btn('清除文字',"$('input4').value=''"))+
+ '<details class=remote4 '+(permit4?'open':'')+'><summary>✦ 使用 AI 產生'+actions4[t].replace('D · 我的想法','回饋與追問')+'</summary>'+
+ (permit4?row('<select id=provider4 aria-label="AI 引擎" onchange="engine4=this.value">'+usage4.providers.map(p=>'<option value="'+p+'" '+(p===engine4?'selected':'')+'>'+(p==='openai'?'OpenAI':'Gemini')+'</option>').join('')+'</select>'+btn('確認內容並送出','request4()','sun'))+'<small>請先移除個資，費用依供應商計算。送出前請關閉投影，避免展示學生回答。</small>':'<p>需由老師在電腦啟動本機服務。上方功能可直接使用。</p>'+btn('查看啟用方式',"open4('setup')"))+'</details><div id=result4></div>'
+}
+function setup4(){
+ $('body4').innerHTML='<h2>老師專用 · 金鑰留在電腦</h2>'+(here4?permit4?btn('鎖定工作室','lock4()','primary')+'<div id=usage4></div>':'<label>輸入啟動視窗顯示的通行碼<input type=password autocomplete=off id=pin4 maxlength=12></label>'+btn('解鎖','connect4()','primary'):'<ol><li>下載完整 ZIP 並解壓縮，安裝 Node.js 22 或更新版本。</li><li>在解壓資料夾開啟終端機，執行 <code>node teacher.mjs</code>。</li><li>在終端機輸入金鑰，不使用的引擎按 Enter 略過。</li><li>使用同一台電腦開啟 <code>http://127.0.0.1:4317</code>，輸入臨時通行碼。</li></ol><a href="https://github.com/Johnson2623/game01/archive/refs/heads/main.zip">下載完整 ZIP</a>')+
+ '<div class=task>請勿把 API 金鑰貼進網頁。公開版不呼叫付費服務。請在送出兒童聲音前確認已取得所需同意，並遵守供應商的未成年人及資料處理規定。</div><small>教材庫只在目前瀏覽器與網站內共用。請在關閉前下載要帶走的素材。離開老師電腦前請鎖定。</small>'
+ if(permit4){
+ let {ledger:l,limits:b,providers,models}=usage4
+ $('usage4').innerHTML=task('今日請求 '+l.requests+' / '+b.daily+'　圖片 '+l.images+' / '+b.images+'<br>本月點數 '+l.points+' / '+b.month)+'<small>UTC 計算。文字 1 點、圖片 10 點、配音 3 點、辨識 2 點。送出即計點，非實際金額。費用依供應商帳單。</small>'+providers.map(p=>'<h3>'+p+'</h3>'+esc(Object.values(models[p]).join(' · '))).join('')
+ }
+}
+function lock4(){clearTimeout(expire4);permit4='';usage4=null;open4('setup')}
+async function api4(route,pin,body){
+ if(!here4)throw Error('請由本機服務開啟。')
+ const res=await fetch('/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Teacher':pin},body:JSON.stringify(body),redirect:'error'})
+ const out=await res.json()
+ if(out.ledger)usage4=out
+ if(!res.ok)throw Error(out.error||'請確認服務是否啟動。')
+ return out
+}
+async function connect4(){
+ const pin=$('pin4').value.trim();$('pin4').value=''
+ try{const out=await api4('usage',pin,{});if(!out.providers.length)return notice4('沒有設定金鑰。請重啟本機服務。')
+ if(tab4!=='setup'||!modal.open)return
+ permit4=pin;timeout4();engine4=out.providers[0];open4('setup')}catch(e){notice4(e.message)}
+}
+function read4(file){
+ return new Promise((resolve,reject)=>{let f=new FileReader();f.onload=()=>resolve({data:f.result.split(',')[1],mime:file.type.split(';')[0]});f.onerror=reject;f.readAsDataURL(file)})
+}
+function uri4(a){return 'data:'+a.mime+';base64,'+a.data}
+async function loadArt4(el){
+ const file=el.files[0];media4=null;$('source4').innerHTML=''
+ if(!file)return
+ if(file.size>4000000||!['image/png','image/jpeg','image/webp'].includes(file.type))return notice4('請使用 4 MB 以內的 PNG、JPEG 或 WebP。')
+ const a=await read4(file);if($('file4')!==el||el.files[0]!==file)return
+ media4=a;$('source4').innerHTML='<img alt="選取的素材" style="max-height:140px" src="'+uri4(a)+'">'
+}
+let autoStop4
+function stopMic4(){if(capture4?.state==='recording')capture4.stop();capture4?.stream.getTracks().forEach(t=>t.stop());clearTimeout(autoStop4)}
+async function mic4(){
+ if(capture4?.state==='recording')return
+ const id=epoch4;let stream
+ try{
+ shutdown();stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(id!==epoch4||capture4?.state==='recording'){stream.getTracks().forEach(t=>t.stop());return}
+ let rec=capture4=new MediaRecorder(stream),chunks=[]
+ rec.ondataavailable=e=>chunks.push(e.data)
+ rec.onstop=async()=>{
+ const blob=new Blob(chunks,{type:rec.mimeType}),a=await read4(blob)
+ if(epoch4!==id||capture4!==rec)return
+ clip4=a;notice4('錄音尚未上傳。可直接播放或手動輸入。')
+ $('record4').innerHTML='<audio controls src="'+uri4(a)+'"></audio>'+row((permit4?btn('送出語音辨識',"request4('mic')"):'')+btn('刪除錄音',"clip4=null;$('record4').innerHTML='';notice4('錄音已刪除')"))
+ }
+ clip4=null;$('record4').innerHTML='';rec.start();notice4('錄音中，最長 30 秒。');autoStop4=setTimeout(stopMic4,30000)
+ }catch{stream?.getTracks().forEach(t=>t.stop());notice4('無法錄音，請檢查麥克風權限或直接輸入。')}
+}
+async function request4(t=tab4){
+ if(!permit4||busy4)return notice4('請先解鎖，或等候上一個請求完成。')
+ if(t==='image'&&$('file4').files.length&&!media4)return notice4('請先確認插圖格式及大小。')
+ let input=text4(),media=t==='mic'?clip4:t==='image'?media4:null
+ if(t==='mic')input=''
+ else if(!input)return notice4('請先輸入內容。')
+ if(t==='reply'||t==='lesson')input=d[3]+'\n'+questions[i][k]+'\n'+input
+ if(t==='image')input=styles4[$('style4').selectedIndex]+'。'+input
+ let p=$('provider4').value,points=usage4.price[['image','mic','voice'].includes(t)?t:'text']
+ if(!confirm('將送至 '+p+'，計 '+points+' 點，可能產生費用。'+(media?t==='mic'?'包含錄音。請確認已取得授權。':'包含所選圖片。':'')+'\n'+input+'\n確定送出？'))return
+ timeout4();busy4=true;let id=epoch4;notice4('產生中，請勿關閉此視窗。')
+ try{
+ let {result}=await api4('generate',permit4,{provider:p,task:t,input,media,role:role4})
+ if(epoch4!==id)return
+ notice4('AI 草稿 · 請老師確認後再使用。')
+ if(t==='mic'){$('input4').value=result.text;return}
+ if(t==='level'){let level=JSON.parse(result.text.replace(/^```(?:json)?|```$/gi,''));if(!valid4(level))throw Error('請重新檢查題目格式。');edit4(level);return}
+ render4({kind:t,script:t==='voice'?input:undefined,title:actions4[t]+' · '+d[1],...result})
+ }catch(e){if(id===epoch4)notice4(e instanceof SyntaxError?'回傳格式不符，請改用手動編輯。':e.message)}finally{busy4=false}
+}
+function offline4(){
+ shutdown();notice4('本機練習 · 未送出任何資料。')
+ let text=text4()
+ if(tab4==='level')return edit4(make4())
+ if(tab4==='reply'&&!text)return notice4('請輸入你的做法。')
+ if(tab4==='voice')return say(text,true)
+ if(tab4==='image'){$('result4').innerHTML=$('film').querySelector('svg').outerHTML;return}
+ const local={
+ reply:'我的想法：'+text+'\n\n如果真的這麼做，誰會受到影響？\n請找一位同學，說出另一種可能的結果。',
+ lesson:text+'\n目標：練習'+topic()+'。\n5 分鐘｜看動畫，找出主角的難題。\n10 分鐘｜'+d[3]+'\n10 分鐘｜分組演出三種選擇。\n10 分鐘｜'+questions[i][k]+'\n5 分鐘｜說一件今天可以實踐的事。',
+ bible:text+'\n找出一句最有感受的話。\n把它用在「'+d[1]+'」的故事，你會怎麼做？\n和同伴約定今天要練習的一件事。',
+ board:'① 全景 · 角色入場。'+text+'\n② 近景 · 主角停下腳步，望向同伴。'+questions[i][k]+'\n③ 雙人鏡頭 · 點頭並回應。'+d[11]}
+ render4({kind:tab4,title:actions4[tab4]+' · '+d[1],text:local[tab4]})
+}
+function valid4(v){return v&&[v.title,v.story,v.question].every(s=>typeof s==='string'&&s.trim())&&[v.choices,v.effects].every(a=>Array.isArray(a)&&a.length===3&&a.every(s=>typeof s==='string'&&s.trim()))&&[1,2,3].includes(v.best)}
+function edit4(v){
+ const field=(h,s='')=>'<textarea id="f4'+h+'" rows="2">'+esc(s)+'</textarea>'
+ $('result4').innerHTML='<h3>關卡編輯器</h3>標題'+field(0,v.title)+'故事'+field(1,v.story)+[0,1,2].map(h=>'<div class=pair4><label>選項 '+abc[h]+field(2+h,v.choices?.[h])+'</label><label>後果 '+abc[h]+field(5+h,v.effects?.[h])+'</label></div>').join('')+'討論題'+field(8,v.question)+'建議選擇 <select id=best4>'+opts(['A','B','C'],(v.best||1)-1)+'</select>'+btn('確認並試玩','review4()','primary')
+ $('result4').scrollIntoView({block:'nearest'})
+}
+function review4(){
+ const [title,story,a,b,c,x,y,z,question]=Array.from({length:9},(_,h)=>$('f4'+h).value.trim())
+ const v={title,story,question,choices:[a,b,c],effects:[x,y,z],best:$('best4').selectedIndex+1}
+ if(!valid4(v))return alert('請填妥標題、故事、三個選項與後果，以及討論題。')
+ render4({kind:'level',title,level:v})
+}
+function try4(h){
+ let a=draft4.level
+ $('outcome4').innerHTML=task((h+1===a.best?'⭐ ':'💭 ')+esc(a.effects[h]))+esc(a.question)
+ guide3(2,a.effects[h])
+}
+function render4(asset){clearTimeout(timer4);
+ draft4=structuredClone(asset);const a=asset,v=a.level
+ let body=v?'<p>'+esc(v.story)+'</p>'+v.choices.map((s,h)=>btn(abc[h]+'　'+esc(s),'try4('+h+')','pick')).join('')+'<div id=outcome4></div>'+btn('編輯關卡','edit4(draft4.level)'):
+ a.mime?a.mime.startsWith('image/')?'<img alt="教材插畫" src="'+uri4(a)+'">':'<audio controls src="'+uri4(a)+'"></audio>':
+ '<textarea id=output4 rows=7 oninput="draft4.text=this.value">'+esc(a.text)+'</textarea>'+row(btn('朗讀內容','say(draft4.text,true)')+(a.kind==='board'?btn('播放分鏡','showBoard4()'):'')+(a.kind==='reply'?btn('帶入我的下一個回答',"$('input4').value=draft4.text+'\\n我的回應：';$('input4').focus()"):''))
+ $('result4').innerHTML='<h3>'+esc(a.title)+'</h3>'+body+'<div id=show4></div>'+row((a.mime&&m!==1?btn('套用到目前場景','attach4()','sun'):'')+(a.kind==='reply'?'':btn('儲存教材','store4()','primary'))+btn('下載','download4()'))
+ $('result4').scrollIntoView({block:'nearest'})
+}
+function showBoard4(){
+ clearTimeout(timer4)
+ let scenes=draft4.text.split(/\n+/).filter(x=>x.trim()),pos=0
+ function show(){
+ if(!$('show4')||pos>=scenes.length)return
+ $('show4').innerHTML='<div class=stage><span class=actor>'+(i?'🦊　🐰':'🐜　🐜')+'</span><div>'+esc(scenes[pos++])+'</div></div>'+btn('停止分鏡','clearTimeout(timer4)')
+ timer4=setTimeout(show,4500)
+ }
+ show()
+}
+function download4(){
+ const a=draft4,link=document.createElement('a')
+ link.download=a.title+'.'+(a.mime?a.mime.split('/')[1].replace('mpeg','mp3'):a.level?'json':'txt')
+ link.href=a.mime?uri4(a):URL.createObjectURL(new Blob([a.text||JSON.stringify(a.level,null,2)],{type:'text/plain'}))
+ link.click();if(!a.mime)setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function db4(fn){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('character-teacher-v4',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('assets',{autoIncrement:true,keyPath:'id'})
+ req.onerror=()=>reject(req.error)
+ req.onsuccess=()=>{let db=req.result,tx=db.transaction('assets','readwrite'),op=fn(tx.objectStore('assets'));tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>reject(tx.error)}
+ })
+}
+async function store4(){
+ try{let a={...draft4};delete a.id;await db4(s=>s.add(a));notice4('已儲存在這個瀏覽器的教材庫。');modal.scrollTop=0}catch{alert('無法儲存，請改用下載。')}
+}
+async function list4(){
+ try{cache4=(await db4(s=>s.getAll())).reverse();if(tab4!=='library')return
+ $('body4').innerHTML='<small>僅保存在本機。開啟已存的教材不會再次呼叫 API。</small>'+(cache4.map((a,h)=>row(btn(esc(a.title),'render4(cache4['+h+'])')+btn('刪除','delete4('+a.id+')'))).join('')||task('目前沒有教材。先試試「編寫關卡」→「從本關改編」。'))+'<div id=result4></div>'
+ }catch{notice4('此瀏覽器不支援儲存，請使用下載。')}
+}
+async function delete4(id){if(confirm('刪除這份本機教材？')){await db4(s=>s.delete(id));list4()}}
+var classroomMedia4=new Map(),expire4
+function timeout4(){
+ clearTimeout(expire4);expire4=setTimeout(()=>{permit4='';usage4=null;if(tab4)open4('setup')},600000)
+}
+function sceneKey4(){return [subject.value,k,j].join('-')}
+function attach4(){
+ if(m===1)return notice4('請先切換到課堂模式。')
+ let key=sceneKey4(),asset=classroomMedia4.get(key)||{}
+ asset[draft4.mime.startsWith('image/')?'picture':'track']=draft4
+ classroomMedia4.set(key,asset);modal.close();illustrate()
+}
+function decorate4(){if(!classroomMedia4)return;
+ const box=$('attached4'),asset=classroomMedia4.get(sceneKey4())
+ box.innerHTML=''
+ if(!asset)return
+ if(asset.picture){
+ const img=document.createElement('img');img.alt=asset.picture.title;img.src=uri4(asset.picture)
+ box.append(img)
+ }
+ box.insertAdjacentHTML('beforeend',row((asset.track?btn('▶ 播放關卡配音','track4()','primary'):'')+btn('移除此場景素材','detach4()')))
+}
+function track4(){
+ const a=classroomMedia4.get(sceneKey4())?.track
+ if(a)play3([{text:a.script||a.title,role:'AI 配音',url:uri4(a),src:true}],true)
+}
+function detach4(){shutdown();classroomMedia4.delete(sceneKey4());decorate4()}
+async function import4(f){
+ if(!f||f.size>40000)return notice4('請選擇 40 KB 以內的關卡 JSON。')
+ try{
+ const v=JSON.parse(await f.text())
+ if(!valid4(v))throw Error()
+ if(tab4==='level')edit4(v)
+ }catch{notice4('關卡格式不符，請使用工作室下載的 JSON。')}
+}
+
 activate()
 </script></html>
