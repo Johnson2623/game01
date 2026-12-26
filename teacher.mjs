@@ -111,7 +111,8 @@ http.createServer(async(req,res)=>{
  function reply(code,obj){res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(obj))}
  if(req.headers.host!=='127.0.0.1:4317')return reply(403,{})
  let route=req.url.split('?')[0]
- if(req.method==='GET'&&['/','/index.html','/honesty.html','/diligence.html'].includes(route)){
+ if(route===encodeURI('/操作手冊.html'))route='/操作手冊.html'
+ if(req.method==='GET'&&['/操作手冊.html','/','/index.html','/honesty.html','/diligence.html'].includes(route)){
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});fs.createReadStream(path.join(root,route==='/'?'index.html':route.slice(1))).pipe(res);return
  }
  if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-teacher']!==pin||req.headers['content-type']!=='application/json')return reply(403,{error:'請確認老師通行碼'})
