@@ -479,8 +479,100 @@ function object(i,ok){
  if(ok&&![1,2,5,8,13,16].includes(i))s+=check
  return g(400,173,s)
 }
+function drawOutcome(i,j,ok){
+ const red='#ff866e',blue='#79ccf3',green='#72d9ac',gold='#ffd456',white='#fffef7',brown='#bf8052',L=(d,c=ink,w=4)=>p(d,'none',c,w)
+ function motion(s,v,d=1.25,b=0,type='translate'){
+ if(quiet)return s
+ return '<g'+(b?' opacity="0"':'')+'><animateTransform attributeName="transform" type="'+type+'" values="'+v+'" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'+(b?'<animate attributeName="opacity" values="0;1" begin="'+b+'s" dur=".12s" fill="freeze"/>':'')+s+'</g>'
+ }
+ const paths={drop:'0 -75;0 0;0 -14;0 0',hop:'-106 22;-55 -34;0 0',pass:'-150 0;-70 -12;0 0',back:'137 0;70 12;0 0',fall:'-55 -85;-15 -60;0 0',rise:'0 70;0 -6;0 0',shake:'0 0;-12 0;11 0;-7 0;6 0;0 0',fly:'-130 56;-65 -18;0 0',sink:'0 -100;10 -60;0 0',wind:'-190 14;-120 -25;-48 9;0 0',drag:'-12 0;7 0;-9 0;3 0;0 0'}
+ function at(x,y,s,a='',k=1,b=0,d=1.3){
+ let z=a==='pop'?motion(s,'0;1.14;1',.48,b,'scale'):a==='tilt'?motion(s,'-28;21;-14;8;0',d,b,'rotate'):a?motion(s,paths[a]||a,d,b):s
+ return g(x,y,z,k)}
+ const tag=(s,c=white,w=Math.max(56,s.length*25+22))=>outlined(r(-w/2,-20,w,40,c,16))+t(0,9,s,24)
+ const dot=(s,c=gold)=>outlined(o(0,0,24,24,c))+t(0,10,s,29),q=dot('？'),alert=dot('！',red),yes=outlined(o(0,0,24,24,green))+L('M-11 0l8 9 15-19',ink,6)
+ const paper=(s,c=white)=>outlined(r(-46,-59,92,118,c,9))+r(-33,-45,66,11,blue)+t(0,7,s,29)+L('M-29 26h58M-29 40h37','#b6b7ac',6)
+ const book=outlined(r(-55,-38,110,85,blue)+r(-51,-44,51,82,white)+r(0,-44,51,82,white))+many(3,h=>L('M-41 '+(-23+h*17)+'h29m23 0h29','#b4c5ce'))
+ const box=(s,c=gold)=>outlined(r(-65,-28,130,68,c,9)+r(-70,-35,140,14,c))+t(0,20,s,25)
+ const clock=outlined(o(0,0,46,46,white))+many(4,h=>g(36*Math.sin(h*1.571),36*Math.cos(h*1.571),o(0,0,3,3,ink)))+L('M0 0l18 12',ink,6)+motion(L('M0 0v-30',red,6),'0;270',2,0,'rotate')
+ const bits=(s,x,y,a,k=1,n=3)=>many(n,h=>at(x+h*37*k,y+h%2*10,s,a,k,.26*h))
+ const star=outlined(p('M0-33L10-11 34-9 17 8 22 32 0 20-22 32-17 8-34-9-10-11Z',gold,ink))
+ const shine=(x,y)=>many(3,h=>at(x+h*40,y-(h%2)*18,star,'pop',.38,.82+h*.15))
+ const streak=L('M-42-12h64q21 0 12-15M-55 4h104M-28 20h54q18 0 12 12','#568fb1',6)
+ const [caption,scene]=(()=>{
+ const seed=outlined(o(0,0,16,22,gold))+L('M-5-10l5 14',brown,3)
+ const bug=outlined(o(-17,0,14,12,brown)+o(2,0,9,9,red)+o(18,-7,13,14,brown))+o(22,-9,3,4,ink)+L('M-11 9l-8 10M1 6v12M10 4l10 12M16-20l-3-8M22-20l6-8',ink,3)
+ const pool=o(0,0,125,22,blue)+L('M-93 0h36m77 3h48',white)
+ const rain=many(13,h=>at(-142+h*23,-36+h%4*29,L('M0 0l-6 18',blue,6),'sink',1,h*.09))
+ const pot=outlined(r(-44,11,88,55,brown)+r(-49,0,98,19,red)),sprout=L('M0 0v-46','#318564',7)+p('M0-35Q-43-28-46-63Q-8-66 0-35M0-26Q46-23 43-57Q2-58 0-26',green,ink)
+ const check=paper('清單'),bag=outlined(r(-23,-65,46,34,blue)+r(-52,-53,104,118,blue,23)+r(-39,6,78,47,gold,12))+L('M-26 19h52')
+ const boardArt=outlined(r(-101,-56,202,112,'#377966'))+r(-111,54,222,11,brown)
+ const chalk=L('M-73-26h75M-71 0h123M-73 26h39',white,7),eraser=outlined(r(-27,-15,54,30,gold))
+ const table=outlined(r(-109,4,16,71,brown)+r(93,4,16,71,brown)+r(-126,-10,252,22,gold)),cup=outlined(r(6,-14,26,28,blue)+r(-21,-25,42,50,blue))
+ const rope=L('M-71-34C-80 96 80 96 71-34','#369084',7)+L('M-71-51v32M71-51v32',red,13)
+ const fruit=c=>outlined(o(0,0,25,24,c))+p('M-18-22l15 1 5-10 4 10 14 1-17 8z','#388455')
+ const vine=L('M-90-52q90 30 180 0M-55-43v32M55-43v32','#40794c',7)
+ const store=box('糧倉',green),rock=outlined(o(0,0,37,28,'#b5b1a2')),list=paper('標題')
+ switch(i*3+j){
+ case 0:return ['小隊伍卡在樹枝前',at(31,0,L('M-14-63l30 126M-4-26l29-29',brown,14),'drop')+at(-22,19,bug,'-99 0;0 0;-11 0;0 0')+at(-95,19,bug,'pass',.88)+at(-46,-47,alert,'pop',.85,1.1)]
+ case 1:return ['看見了！牠們在搬米',many(3,h=>at(-89+h*89,18,bug+g(-9,-30,seed,.85),'pass',1,h*.25))+shine(-40,-58)]
+ case 2:return ['只看一眼，漏掉了米粒',at(68,24,bug+g(-7,-33,seed),'pass',1.25)+at(-64,-23,tag('在玩？'),'tilt')]
+ case 3:return ['原地用力，種子沒前進',at(-47,0,seed,'drag',2.55)+at(40,8,bug,'shake',1.37)+L('M83-15l23-16M92 2h27',red,6)]
+ case 4:return ['時間過去，種子還在原地',at(-71,14,seed,'tilt',2.12)+at(66,0,clock)]
+ case 5:return ['合力抬，繞過大石頭',at(0,49,rock)+at(89,25,g(-28,0,bug,.8)+g(27,0,bug,.8)+g(0,-40,seed,1.5),'-184 0;-119 -54;-65 -54;0 0',1,0,2)]
+ case 6:return ['下雨前，米已經進倉',rain+at(62,34,store)+bits(seed,34,-15,'hop',.79)]
+ case 7:return ['雨水淹過了搬米的小路',bits(seed,-41,34,'drag')+at(0,52,pool,'rise')+rain]
+ case 8:return ['跑去找糖，米還留著',bits(seed,-118,36,'drop',.8)+at(93,-40,tag('糖',red),'pop')+at(83,28,bug,'wind',1,.28)]
+ case 9:return ['拖到週末，堆成一大堆',at(-84,0,tag('週末'),'drop')+many(5,h=>at(63,55-h*27,book,'drop',.56,h*.27))]
+ case 10:return ['一小把一小把，收好了',at(56,32,box('收好',green))+many(3,h=>at(55,-14-h*22,book,'hop',.49,h*.48))]
+ case 11:return ['抱得太多，掉了好幾本',at(-80,-15,book,'tilt')+at(36,42,book,'fall',.78,.26)+at(113,49,book,'fall',.68,.59)]
+ case 12:return ['照清單準備，準時出發',at(-71,0,check,'rise')+at(56,0,bag,'back')+at(93,40,yes,'pop',1,1.18)]
+ case 13:return ['叫了三次，時間更少了',at(-73,0,clock)+many(3,h=>at(31+h*29,-51+h*50,dot(h+1,red),'pop',.91,h*.57))]
+ case 14:return ['影片播完，書包還沒整理',at(-68,-2,box('▶',blue),'tilt',.93)+at(74,7,bag,'shake',.95,.8)+at(-14,-54,clock,'pop',.57,.44)]
+ case 15:return ['老師來了，板書還在',boardArt+chalk+at(84,30,clock,'rise',.83)]
+ case 16:return ['板擦換了手，黑板還沒擦',boardArt+chalk+at(111,16,eraser,'pass',1.25)]
+ case 17:return ['黑板擦乾淨，可以去玩了',boardArt+at(0,0,quiet?'':'<g>'+chalk+'<animate attributeName="opacity" values="1;0" dur="1.1s" fill="freeze"/></g>')+at(75,32,eraser,'-147 -60;0 -60;-147 -30;0 -30;-147 0;0 0')+shine(-48,-13)]
+ case 18:return ['水漫出花盆了',at(0,61,pool,'rise',1,.45)+pot+sprout+at(-90,-33,cup,'tilt')+bits(o(0,0,7,12,blue),-81,32,'sink',.64)]
+ case 19:return ['土乾才澆，嫩芽挺起來',pot+at(0,0,sprout,'pop',1,.92)+at(-81,-3,o(0,0,10,16,blue),'drop')+shine(41,-29)]
+ case 20:return ['等得太久，葉子垂下來',pot+at(0,0,L('M0 0q0-80 43-35',green,8)+o(47,-23,13,22,brown),'tilt',1)+at(-83,-27,clock,'rise',.75)]
+ case 21:return ['餐具收走，桌面亮晶晶',table+at(125,45,cup,'-170 -80;-74 -103;0 0',.84)+at(79,-23,eraser,'-161 0;0 0;-142 0;0 0')+shine(-72,-51)]
+ case 22:return ['離開後，杯子還在桌上',table+at(-51,-36,cup,'tilt')+at(87,-41,bug,'pass')]
+ case 23:return ['藏到桌下，杯子還沒洗',at(42,45,cup,'-92 -81;0 0')+table+at(-44,42,q,'pop',.8,1)]
+ case 24:return ['繩子收起來，練習停了',at(0,-21,rope,'drop',.84)+at(0,37,box('收納'))+at(101,-26,dot('Ⅱ'),'pop',1,1)]
+ case 25:return ['腳在痛，身體需要休息',at(0,0,rope,'shake')+at(0,7,alert,'drop',1.24)+L('M-40 12l-11-14M40 12l11-14',red)]
+ case 26:return ['休息後，舒服了再跳',at(-95,0,clock,'pop',.8)+at(49,0,rope,'tilt',1,.72)+at(49,3,bug,'0 0;0 -35;0 0;0 -27;0 0',1,.76)]
+ case 27:return ['只剩一晚，還有好多頁',at(-80,-6,clock)+many(3,h=>at(53,43-h*45,book,'drop',.76,h*.29))]
+ case 28:return ['每天一點，讀完三段',at(0,24,book,'rise',1.28)+many(3,h=>at(-66+h*66,-55,yes,'pop',.85,.5+h*.47))]
+ case 29:return ['書在桌上，還沒翻開',table+at(0,-34,box('書',blue),'drop',.57)+at(93,-45,q,'pop',.9,1)]
+ case 30:return ['穀粒進了乾燥的糧倉',at(0,34,store)+bits(seed,-36,-24,'fly',.99)+shine(-43,-58)]
+ case 31:return ['穀粒在水邊受潮了',at(0,38,pool)+bits(seed,-42,21,'fall',1.12)+bits(o(0,0,6,10,blue),-34,-21,'drop')]
+ case 32:return ['冬天到了，糧倉還空著',at(0,31,box('空空的'))+many(8,h=>at(-136+h*38,-46+h%2*40,t(0,0,'＊',31),'sink',1,.16*h))]
+ case 33:return ['出門前才找，時間好趕',at(-74,0,clock)+at(56,27,cup,'shake')+at(77,-38,q,'tilt')]
+ case 34:return ['裝了零食，忘了水壺',at(54,0,bag)+at(54,27,tag('零食',red),'hop',.88)+at(-80,25,cup,'tilt')+at(-79,-40,alert,'pop',.8,.96)]
+ case 35:return ['帽子、水壺都帶齊了',at(62,0,bag)+at(-86,26,cup,'drop')+at(-69,-32,outlined(o(0,0,36,24,gold)+r(-48,8,96,12,gold)),'back')+at(94,33,yes,'pop',1,1.2)]
+ case 36:return ['照片拍好了，果子還在枝上',vine+at(-55,4,fruit(red),'tilt')+at(55,4,fruit(red),'tilt')+at(0,49,box('◉',blue),'pop',.61,.92)]
+ case 37:return ['紅的採下，綠的繼續長',vine+at(-55,4,fruit(green))+at(68,38,fruit(red),'-13 -35;0 0')+at(60,60,box('成熟'),'rise',.65)]
+ case 38:return ['還沒熟的也被摘下來了',vine+at(-38,32,fruit(green),'-17 -42;0 0',1,.44)+at(38,32,fruit(red),'17 -42;0 0')+at(0,63,box('混在一起'),'rise',.75)]
+ case 39:return ['最後幾粒也收進倉了',at(64,33,store)+many(3,h=>at(38+28*h,-14,seed,'-168 74;-95 13;0 0',.79,h*.47))]
+ case 40:return ['穀粒藏進草裡，難找了',bits(seed,22,35,'pass',.84)+many(6,h=>at(11+h*22,64,p('M0 0l-17-63 23 40 14-66 2 89',green,ink),'tilt'))]
+ case 41:return ['風一吹，穀粒散得更遠',at(-84,-18,streak,'shake')+many(3,h=>at(-21+72*h,48-h*41,seed,'wind',.89,.22*h))]
+ case 42:return ['到了睡前，標題還空著',at(-60,0,paper('　'))+at(69,-5,clock)+at(-60,1,q,'pop',1,1.55)]
+ case 43:return ['組員臨時多了一件工作',at(71,-10,list,'pass')+at(-63,0,tag('請幫忙'),'tilt')+at(74,50,tag('組員',gold),'pop',1,1)]
+ case 44:return ['標題寫好，大家核對過了',at(0,0,list,'rise')+at(-87,0,yes,'hop',1,.65)+at(87,0,yes,'back',1,1)]
+ case 45:return ['等著被提醒，計畫還空白',at(-74,0,clock)+at(56,0,paper('　'),'shake')+at(56,0,q,'pop',1,.81)]
+ case 46:return ['訂好時間，今天完成一件事',at(-71,0,clock)+at(54,0,paper('今天'),'rise')+at(80,34,yes,'pop',1.21,1.36)]
+ case 47:return ['十件事擠在一起，先做哪件',many(10,h=>at(-112+h%5*56,h<5?-35:35,dot(h+1,h%2?gold:blue),'drop',.93,h*.14))]
+ }
+ })()
+ const actors=g(157,211,ant(false,ok,false),.87)+g(643,211,ant(true,ok,false),.86)
+ const board=r(234,82,332,195,'#44343124',32)+r(234,75,332,195,'#fff9e9',32)+o(400,238,136,12,'#eadfc8')
+ const title=outlined(r(198,10,404,55,ok?'#c6f6da':'#fff1be',25))+t(400,47,caption,27)
+ film.innerHTML='<svg viewBox="0 0 800 300" role="img" aria-label="'+caption+'" stroke-linecap="round" stroke-linejoin="round">'+habitat(i)
+ +actors+board+'<g transform="translate(400 172)"><clipPath id="panel"><rect x="-164" y="-95" width="328" height="190" rx="30"/></clipPath><g clip-path="url(#panel)">'+scene+'</g></g>'+title+'</svg>'+(!quiet?'<button onclick="render()">↻ 重播</button>':'')
+}
 function render(){
  cueGame()
+ if(stage<data.length && state!=='ask')return drawOutcome(stage,choice,state==='win')
  const i=stage,ok=state==='win'||i===16,d=data[i]
  const words=i===16?'勤勞小螞蟻！':state==='retry'?'再想一想！':d[ok?13:12]
  let bubble=g(400,43,outlined(r(-143,-30,286,59,milk,23))+p(ok?'M-100 26l-35 19 65 -19':'M100 26l35 19 -65 -19',milk)+t(0,10,words,28))
