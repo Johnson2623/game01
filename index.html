@@ -1,60 +1,900 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<title>品格教育遊戲</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>品格互動學習樂園 2.0</title>
 <style>
-*{box-sizing:border-box}
-body{--dark:#204d39;--paper:#faf7e8;--light:#ffe5a0;margin:0;background:var(--paper);height:100vh;height:100dvh;display:flex;flex-direction:column;color:white;font-family:"Noto Sans TC",system-ui,sans-serif}
-body[data-theme=honesty]{--dark:#1e4a50;--paper:#f0f9f5;--light:#baefe0}
-header{background:var(--dark);flex:none;border-bottom:3px solid var(--light)}
-nav{width:min(94%,880px);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 0;gap:8px}
-label{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}
-svg{width:37px;height:37px;color:var(--light)}
-select{cursor:pointer;color:var(--dark);background:white;border:2px solid var(--light);border-radius:12px;padding:7px 14px;line-height:1.5;font-family:inherit;font-size:17px;font-weight:bold;min-width:270px}
-select:focus-visible{outline:3px solid var(--light);outline-offset:3px}
-main{flex:1;min-height:0}
-iframe{width:100%;height:100%;border:0;display:block}
-[hidden]{display:none}
-@media(max-width:560px){nav{padding:8px 0}label{font-size:14px;gap:5px}select{font-size:15px;min-width:0;padding:6px 4px;flex:1;max-width:220px}svg{width:26px;height:26px}}
-@media(max-width:345px){svg{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#f8f6e9;color:#203f3d;font:600 17px/1.55 system-ui,sans-serif;--pine:#185846;--sun:#ffdb72}header{background:#154b40;color:white}nav,main{width:min(1240px,95%);margin:auto}nav,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{padding:12px 0}strong{margin-right:auto;font-size:21px}strong span{color:var(--sun)}button,input,select,textarea{font:inherit;color:inherit;padding:8px 13px;border:1.5px solid #bad2c8;border-radius:13px;background:white;max-width:100%;min-width:0}button,select{cursor:pointer}button{font-weight:750;box-shadow:0 3px #d7e3d9;transition:.17s}button:hover:not(:disabled){transform:translateY(-2px);border-color:#14876a}button:disabled{opacity:.5;cursor:default}nav>*:not(strong){color:#163f38;font-size:16px;box-shadow:none}button.primary,.on{background:var(--pine);color:white;border-color:transparent}button.sun{background:var(--sun);color:#463817;border-color:#e0b453}main{padding:16px 0}.spread{justify-content:space-between}.tools{margin-bottom:16px}section,dialog{background:white;border:1px solid #d6e1d7;box-shadow:0 5px 0 #dce5d9;border-radius:24px;padding:20px;min-width:0}article{display:grid;grid-template-columns:1.13fr 1fr;gap:18px;align-items:start}h1,h2,h3,p{margin:0 0 12px}h1{font-size:29px}h2{font-size:24px}p{font-size:21px}small,.muted{color:#50756d;font-size:16px}.chip{border-radius:14px;background:#dcf3e6;padding:5px 12px;color:#18604b}.task{background:#fff4ca;padding:13px 16px;border-radius:16px;margin:13px 0;font-size:19px}.pick{display:flex;align-items:center;gap:11px;text-align:left;width:100%;margin:12px 0;font-size:19px;padding:12px}.pick b{flex:none;border-radius:12px;background:#ffda77;color:#4d3927;padding:4px 12px}.pick:nth-child(2) b{background:#9be1c7}.pick:nth-child(3) b{background:#b9dafa}#film{position:relative;overflow:hidden;border-radius:18px;margin:12px 0}#film svg{display:block;width:100%}#film text{font-family:inherit;font-weight:900;fill:#253f49}#film button{position:absolute;left:2%;top:4%;font-size:13px;padding:3px 7px}.fx{transform-box:fill-box;transform-origin:center;animation-fill-mode:both!important}@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.88)}}@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes blink{50%{transform:scaleY(.08)}}@keyframes throwBall{0%{transform:translate(-172px,-60px) rotate(-210deg)}35%{transform:translate(-97px,-105px) rotate(-90deg)}58%{transform:translate(0,-24px)}74%{transform:translate(-28px,22px)}86%{transform:translate(-45px,-2px)}100%{transform:translate(-64px,22px) rotate(-90deg)}}@keyframes crash{to{transform:translate(42px,30px) rotate(74deg)}}@keyframes hide{to{opacity:0}}@keyframes kick{from{transform:translate(-176px,-35px) rotate(-280deg)}45%{transform:translate(-87px,-83px) rotate(-170deg)}}@keyframes flip{from{transform:scaleX(-1)}}@keyframes rip{to{transform:translate(18px,31px) rotate(22deg)}}@keyframes coin{from{transform:translate(130px,-95px) rotate(270deg)}70%{transform:translate(0,-12px)}}@keyframes returnCoin{to{transform:translate(148px,-55px) rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:400}}@keyframes wave{50%{transform:rotate(-35deg)}}@keyframes rain{from{transform:translateY(-310px) rotate(-280deg)}to{transform:translateY(330px) rotate(230deg)}}@keyframes breathe{0%,100%{transform:scale(.6)}45%{transform:scale(1)}}@keyframes topple{from{transform:translateY(-38px) rotate(38deg)}to{transform:rotate(-8deg)}}@keyframes drip{from{transform:translateY(-12px)}to{transform:translateY(90px);opacity:0}}@keyframes skip{50%{transform:scaleY(-.65)}}
+footer{padding-top:16px}dialog{color:inherit;width:min(570px,94%);max-height:90dvh}dialog::backdrop{background:#11373199}input[type=number]{width:95px}textarea{width:100%}dialog label{display:block;margin:10px 0}#clock{font-variant-numeric:tabular-nums}#clock.done{background:#ffce99}#games{flex:1;min-height:0}iframe{display:block;border:none;width:100%;height:100%}body.single{height:100dvh;display:flex;flex-direction:column}body.single main{display:none}body:not(.single) #games,[hidden]{display:none!important}
+.bar{background:#e7eee9;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:17px;background:#47b18e;transform-origin:left;animation:grow .7s ease-out}.bar i.before{background:#e3ae44;height:9px}.wheel{position:relative;width:260px;height:260px;border:7px solid #154b40;border-radius:50%;margin:12px auto 20px;transition:transform 2.6s cubic-bezier(.12,.61,.12,1)}.wheel b{position:absolute;left:50%;top:50%;font-size:15px}.pointer{text-align:center;color:#c34c38;font-size:32px;line-height:20px}.stage{background:linear-gradient(100deg,#983941 10%,#502747 10%,#502747 90%,#983941 90%);color:white;text-align:center;padding:17px 12%;border-radius:18px}.actor{display:inline-block;font-size:48px;animation:arrive .55s ease-out}.tree{width:100%;background:#def4ff;border-radius:18px}.tree g{transform-origin:150px 174px;animation:grow .8s}.tree circle{animation:arrive .8s;transform-box:fill-box;transform-origin:center}#notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;color:white;background:#164c40;border-radius:16px;padding:12px 18px;pointer-events:none}#notice:empty{display:none}
+@keyframes grow{from{transform:scaleX(.1)}}@keyframes arrive{from{opacity:0;transform:translateY(15px) scale(.65)}}.still *{animation:none!important;transition:none!important}
+@media(max-width:900px){article{grid-template-columns:1fr}strong{width:100%}nav{gap:6px}nav>*:not(strong),button,select{font-size:15px;padding:7px}section{padding:14px}p,.pick{font-size:18px}.tools{gap:7px}.pick{padding:9px}h1{font-size:23px}nav select{flex:1}nav .sun{width:auto}}
 </style>
-</head>
-<body>
-<header><nav>
-<label for="subject"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 36Q14 30 3 32V13Q13 11 22 18Q31 11 41 13V32Q30 30 22 36Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 36V18M22 14Q7 12 10 3Q21 2 22 14M23 13Q24 2 35 3Q36 12 23 13" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>選擇品格主題</label>
-<select id="subject" aria-controls="games">
-<!-- Add a game by giving it a unique value and a relative HTML path. -->
-<option value="diligence" data-file="diligence.html">勤勞品格教育遊戲</option>
-<option value="honesty" data-file="honesty.html">誠實品格教育遊戲</option>
-</select>
-</nav></header>
-<main id="games"></main>
+<header><nav><strong>🌱 品格互動學習樂園 <span>2.0</span></strong>
+<select id=subject aria-label=品格主題><option value=diligence>勤勞品格教育遊戲</option><option value=honesty>誠實品格教育遊戲</option></select>
+<select id=mode aria-label=教學模式><option>老師引導</option><option>個人闖關</option><option>全班投票</option><option>雙人合作</option><option>分組競賽</option><option>角色扮演</option><option>經文挑戰</option><option>全班合作</option></select>
+<button class=sun onclick="settings()">⚙ 老師面板</button></nav></header>
+<div id=games></div>
+<main><div class="row spread tools"><div class=row><button onclick="jump(k-1)" id=prev>←</button><select id=level aria-label=選擇關卡></select><button id=next onclick="jump(k+1)">→</button></div>
+<div class=row><button id=clock onclick="timerPanel()">⏳ 30 秒</button><button onclick="wheel()">🎡 抽籤</button><button onclick="prize()">🏅 頒獎</button><button onclick="tree()" id=total></button><button onclick="stats()">📊 成果</button></div></div>
+<article><section><div class="row spread"><h1 id=title></h1><button onclick="readStory()">🔊 讀題</button></div><div id=film></div><p id=story></p><div class=chip id=prompt></div></section><section id=panel></section></article>
+<footer><button id=audio onclick="voice=!voice;sync();if(voice)readStory();else stopReading()">朗讀</button><button id=motion onclick="still=!still;sync();illustrate()">動畫</button><span class=muted>單機投影 · 課堂紀錄只留在本機，請於下課前匯出。</span></footer></main>
+<dialog id=modal><div class="row spread"><h2 id=heading></h2><button onclick="modal.close()">關閉 ×</button></div><div id=content></div></dialog><div role=status id=notice></div>
 <script>
-const menu=document.querySelector('#subject'), games=document.querySelector('#games')
-const frames=new Map()
-function activate(){
- const key=location.hash.slice(1)
- const item=Array.from(menu.options).find(o=>o.value===key)||menu.options[0]
- menu.value=item.value
- document.body.dataset.theme=item.value
- document.title=item.textContent+'｜品格小學堂'
- for(const [id,frame] of frames){
-  if(!frame.hidden&&id!==item.value)frame.contentWindow.postMessage('character:pause','*')
-  frame.hidden=id!==item.value
- }
- if(!frames.has(item.value)){
-  const frame=document.createElement('iframe')
-  frame.title=item.textContent
-  frame.src=item.dataset.file
-  games.append(frame)
-  frames.set(item.value,frame)
- }
+const library={diligence:(()=>{
+ const film=document.querySelector('#film'),cueGame=()=>{}
+ const data=[
+ [
+  "",
+  "螞蟻老師",
+  "仔細觀察",
+  "樹下有一隊螞蟻。你想知道牠們在忙什麼，可以怎麼做？",
+  "拿樹枝擋住去路。",
+  "路被擋住了，還能看見原來的行動嗎？",
+  "蹲在旁邊，觀察牠們搬什麼。",
+  "你發現牠們正把食物搬回家。",
+  "看一眼就說牠們在玩。",
+  "再看久一點，牠們嘴裡有什麼？",
+  1,
+  "我先看清楚，再想想能學到什麼。",
+  "牠們在做什麼？",
+  "原來在搬食物！"
+ ],
+ [
+  "",
+  "一顆大種子",
+  "想辦法",
+  "小螞蟻遇到一顆大種子，搬了兩次都搬不動。接下來呢？",
+  "繼續用同一個姿勢硬拉。",
+  "換個角度，或找夥伴一起試試。",
+  "坐著等種子自己滾回家。",
+  "誰可以一起幫忙呢？",
+  "找同伴一起抬，繞過石頭。",
+  "遇到困難，動腦合作也能前進。",
+  2,
+  "自己做不到時，我會主動求助。",
+  "好重，怎麼辦？",
+  "一起抬就行了！"
+ ],
+ [
+  "",
+  "雨前的小路",
+  "把握時機",
+  "天邊飄來烏雲，蟻巢旁還有幾粒米。小螞蟻該怎麼安排？",
+  "趁路還乾，先搬近處的米。",
+  "你注意到天氣變化，把握了合適的時間。",
+  "等大雨來了再搬。",
+  "下雨後，小路可能就被淹沒了。",
+  "先去很遠的地方找糖。",
+  "想想眼前有什麼可以先完成。",
+  0,
+  "我會先做現在能做的事。",
+  "快下雨了！",
+  "趁天晴先搬！"
+ ],
+ [
+  "",
+  "學來的智慧",
+  "學以致用",
+  "你看見螞蟻來回搬糧食。回家看到一大堆積木，你想怎麼學牠們？",
+  "等到週末再全部收。",
+  "今天走路就可能踩到積木。",
+  "每次收一小把，直到收好。",
+  "每次一小把，地板就慢慢清空了。",
+  "一次抱起全部，掉了就不管。",
+  "一次拿多少，才不容易掉呢？",
+  1,
+  "大工作可以分成小步驟。",
+  "積木好多喔！",
+  "一把一把收！"
+ ],
+ [
+  "",
+  "沒人提醒的早晨",
+  "自己開始",
+  "鬧鐘響了，家人正在忙。你還有十分鐘就要出門。",
+  "自己起床，照清單準備。",
+  "你不用等人催，就知道從哪裡開始。",
+  "等家人叫第三次再起床。",
+  "再等下去，還有時間準備嗎？",
+  "躺著先看一段影片。",
+  "影片可以晚點看，現在最急的是什麼？",
+  0,
+  "聽見鬧鐘，我就開始準備。",
+  "還要等人叫嗎？",
+  "我自己起床！"
+ ],
+ [
+  "",
+  "輪到我值日",
+  "負起責任",
+  "今天輪到你擦黑板。老師還沒到，朋友約你去玩。",
+  "等老師來了再說。",
+  "值日表已經告訴你今天的任務了。",
+  "把板擦交給別人就跑掉。",
+  "同學知道你想換班嗎？",
+  "先擦好黑板，再去玩。",
+  "你主動完成了自己的工作。",
+  2,
+  "我先做好值日工作，再去玩。",
+  "一起去玩吧！",
+  "我先擦黑板！"
+ ],
+ [
+  "",
+  "窗邊的嫩芽",
+  "主動關心",
+  "小組種的豆苗葉子垂下來了。今天沒人提醒你照顧它。",
+  "不看土，就倒一整壺水。",
+  "水太多也會傷根。先看看土吧。",
+  "檢查土壤，乾了就適量澆水。",
+  "你主動觀察，也照著需要照顧豆苗。",
+  "等葉子全枯了再說。",
+  "現在還能做什麼幫助它呢？",
+  1,
+  "我會每天看看豆苗需要什麼。",
+  "葉子垂下來了！",
+  "先看看土！"
+ ],
+ [
+  "",
+  "餐桌小幫手",
+  "主動分擔",
+  "晚餐後，家人在洗碗。桌上還有你的餐墊和空杯子。",
+  "收好自己的東西，再擦桌子。",
+  "你看見需要，主動分擔家事。",
+  "說沒人叫我，就離開。",
+  "看看桌上，有哪件事你自己能做？",
+  "把杯子藏在餐桌下。",
+  "杯子還沒回到該放的地方。",
+  0,
+  "不用等人開口，我也能幫忙。",
+  "還有誰能幫忙？",
+  "桌子我來擦！"
+ ],
+ [
+  "",
+  "練習的約定",
+  "持續練習",
+  "你想學會跳繩，今天只跳了三下就卡住。沒人盯著你練。",
+  "把繩子收起來，以後都不練。",
+  "三下也是起點。下一個小目標是什麼？",
+  "忍著腳痛一直跳。",
+  "痛了要停下休息，告訴大人。",
+  "休息一下，舒服時再練幾次。",
+  "適當休息，才能持續練習。",
+  2,
+  "我會量力而為，每天進步一點。",
+  "只跳了三下。",
+  "休息後再試！"
+ ],
+ [
+  "",
+  "暑假的書單",
+  "提早計畫",
+  "暑假要讀完一本故事書。你希望還有時間玩，怎麼安排？",
+  "開學前一晚才開始。",
+  "如果那天有別的事呢？",
+  "分成幾段，每天讀一點。",
+  "你把時間分好，讀書和玩耍都能兼顧。",
+  "只把書放在桌上就好。",
+  "書已經準備好了，第一步要做什麼？",
+  1,
+  "我今天先讀第一小段。",
+  "整本怎麼讀？",
+  "每天讀一點！"
+ ],
+ [
+  "",
+  "夏日糧倉",
+  "預備將來",
+  "夏天食物很多，小螞蟻吃飽了。冬天食物會變少，現在能做什麼？",
+  "把能保存的穀粒搬進乾燥的糧倉。",
+  "這就是箴言說的，在夏天預備食物。",
+  "把穀粒留在潮濕的水邊。",
+  "潮濕的地方容易讓食物發霉。",
+  "等冬天再開始找。",
+  "到了冬天，食物還會這麼多嗎？",
+  0,
+  "趁現在有機會，為將來做準備。",
+  "冬天吃什麼？",
+  "夏天先存糧！"
+ ],
+ [
+  "",
+  "明天的遠足",
+  "事先檢查",
+  "明天一早要遠足。今晚你發現水壺還沒洗，帽子也沒找到。",
+  "早上出門前再找。",
+  "明天早上時間夠用嗎？",
+  "只裝零食，其他都不帶。",
+  "戶外活動需要喝水和遮陽。",
+  "洗好水壺，找到帽子，照清單打包。",
+  "你預先檢查，明天就不用慌張。",
+  2,
+  "我會在睡前準備明天的用品。",
+  "明早要出發！",
+  "今晚先打包！"
+ ],
+ [
+  "",
+  "收割的時候",
+  "把握收成",
+  "菜園的番茄成熟了。老師請大家今天採收，你負責一小區。",
+  "只顧拍照，讓果子留在枝頭。",
+  "熟透的果子可能會掉下來。",
+  "依照老師教的方法，採下成熟的番茄。",
+  "你把握收成的時間，收好了成熟的果實。",
+  "把綠色和紅色的果子全部摘下。",
+  "哪些果子已經成熟了呢？",
+  1,
+  "我會在合適的時候收成果。",
+  "哪顆成熟了？",
+  "紅番茄入籃！"
+ ],
+ [
+  "",
+  "收好每一粒",
+  "珍惜成果",
+  "螞蟻搬回許多穀粒，卻有幾粒散在巢門口。",
+  "把散落的穀粒也收進去。",
+  "最後多走一步，努力的成果就保存下來了。",
+  "把穀粒推到草叢裡。",
+  "下次還找得到嗎？",
+  "等風吹進洞裡。",
+  "風也可能把穀粒吹走。",
+  0,
+  "做完後，我會再檢查一次。",
+  "還有幾粒呢！",
+  "一粒也不漏！"
+ ],
+ [
+  "",
+  "成果展前一天",
+  "有始有終",
+  "小組的海報快完成了，只差你負責的標題。大家明天要展示。",
+  "先玩到睡前再想。",
+  "太晚了，還有精神寫字嗎？",
+  "等組員發現再請他們寫。",
+  "你答應了哪一部分呢？",
+  "寫好標題，再和組員一起檢查。",
+  "你完成分工，也讓大家安心。",
+  2,
+  "我會把答應的事做完。",
+  "還少了標題！",
+  "完成後一起看！"
+ ],
+ [
+  "",
+  "我的勤勞計畫",
+  "付諸行動",
+  "讀完箴言六章六到八節，你想像螞蟻一樣有智慧。今天如何開始？",
+  "等有人規定才動手。",
+  "哪件小事你能自己開始呢？",
+  "選一件小事，訂好時間，今天就做。",
+  "你把觀察、主動和預備用在生活裡了！",
+  "一次答應十件事，卻不安排時間。",
+  "先選一件做得到的事吧。",
+  1,
+  "我今天就開始，也為明天預備。",
+  "今天學到什麼？",
+  "我會主動預備！"
+ ]
+]
+const ink='#443431',cream='#fff9e9'
+const g=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+const fx=(a,s,c='')=>'<g class="fx '+c+'" style="animation:'+a+'">'+s+'</g>'
+const r=(x,y,w,h,f,z=6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+z+'" fill="'+f+'"/>'
+const o=(x,y,w,h,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+f+'"/>'
+const p=(d,f='none',s='none',w=4)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+const t=(x,y,s,z=25)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'">'+s+'</text>'
+const many=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+const outlined=s=>'<g stroke="'+ink+'" stroke-width="3.6">'+s+'</g>'
+const spark=p('M0 -15Q2 -2 13 0Q2 2 0 15Q-2 2 -13 0Q-2 -2 0 -15','#ffcf38','#d38720',2)
+let choice=0,stage=0,state='ask',quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+const pine='#255b46',leaf='#73b745',gold='#ffcb54',peach='#f88355',milk='#fffae7',berry='#c75548',blue='#6bbde9',choc='#4b302e'
+const c=(x,y,a,f)=>o(x,y,a,a,f),box=(x,y,w,h,f,d=9)=>outlined(r(x,y,w,h,f,d))
+const line=(d,s=choc,w=4)=>p(d,'none',s,w)
+const anim=(s,steps,dur,kind='translate',loop=1)=>quiet?s:'<g><animateTransform attributeName="transform" type="'+kind+'" values="'+steps+'" dur="'+dur+'s" fill="freeze" repeatCount="'+loop+'"/>'+s+'</g>'
+const lift=(s,x,y,d=.95)=>anim(s,x+' '+y+';0 0',d)
+const sway=(s,d=1.5)=>anim(s,'-5;5;-5',d,'rotate',4)
+const enter=(s,d=0)=>fx('enter .52s '+d+'s',s)
+const pip=outlined(o(0,0,17,10,'#ffd26c'))+line('M-10 -1Q0 -6 9 -3','#fff5b0',3)
+const tick=outlined(c(0,0,22,'#58ae77'))+line('M-10 0l7 7 14-16','white',5)
+function ant(right,ok,walk){
+ let fur=right?'#a86a50':'#df7247',outfit=right?'#549bd3':'#499879'
+ const legs=many(3,j=>g(-30+j*21,2,anim(line('M0 4l-12 28 7 15h12',choc,7),walk?(j%2?'-17;17;-17':'17;-17;17'):'0;3;0',walk?.41:1.6,'rotate',walk?9:3)))
+ let body=legs+outlined(o(-51,1,38,29,fur))+line('M-60 -25Q-79 -5 -64 24M-39 -24Q-54 -3 -42 25','#713e32',5)+outlined(o(-4,-6,33,35,outfit))+g(-3,-3,spark,.78)
+ let feelers=sway(line('M-18 -32Q-31 -79 -56 -73M15 -35Q11 -74 39 -81',choc,5)+c(-56,-73,7,choc)+c(39,-81,7,choc))
+ let face=feelers+outlined(o(0,0,62,51,fur))+o(8,10,50,36,'#ffdab2')+o(-23,15,10,5,'#f59077')+o(44,15,9,5,'#f59077')
+ face+=ok?line('M-21 5q7 -14 14 0M21 5q7 -14 14 0'):fx('blink .19s 1.6s 2',o(-13,2,6,9,choc)+o(29,2,6,9,choc)+c(-12,-1,2,'white')+c(30,-1,2,'white'))
+ face+=line(ok?'M-2 19q12 15 23 -1':state==='retry'?'M2 25q8-9 17 0':'M3 21q7 5 14 -1',choc,3)
+ face+=right?g(-39,-35,p('M0 0Q-32 -33 -39 -5Q-33 24 0 0Q33 -31 37 -4Q32 24 0 0',gold,ink,3)+outlined(c(0,0,8,peach))):g(-15,-40,sway(p('M0 0Q-40 -4 -45 -26Q-5 -31 0 0Q20 -32 39 -24Q37 -4 0 0',leaf,pine,3)))
+ let arm=line('M13 -9Q37 3 49 -20',choc,7)+outlined(c(49,-20,9,fur))
+ return '<g transform="scale('+(right?-1:1)+' 1)">'+body+g(13,-60,fx('bob 1.6s 3',face))+anim(arm,ok?'0;-23;0':'0;9;0',.72,'rotate',4)+'</g>'
 }
-menu.addEventListener('change',()=>{location.hash=menu.value;activate()})
-window.addEventListener('hashchange',activate)
+function habitat(i){
+ const outdoor=[0,1,2,6,8,10,12,13,15,16].includes(i),rain=i===2
+ const skies=['#afe4ee','#ffdf98','#9bb5d1','#f9e5b4','#ffd797','#c9e9d9','#b8ebed','#ffe2c4','#96d9f6','#fadabe','#ffdc87','#c1c8eb','#cfefd8','#ffce9f','#ffe6b7','#bdeaff','#ffdf88']
+ const flower=g(0,0,line('M0 0v45',pine)+o(-9,29,12,5,leaf)+many(6,k=>c(11*Math.cos(1.047*k),11*Math.sin(1.047*k),8,milk))+c(0,0,9,gold))
+ let sky=r(0,0,800,300,skies[i],0)
+ if(outdoor){
+ sky+=c(244,58,38,rain?'#eceae3':'#fff4ab')+many(4,k=>g(k*232,40+k%2*26,lift(o(0,0,61,14,rain?'#778ba5':'#fffdf1')+c(-11,-11,24,rain?'#778ba5':'#fffdf1')+c(19,-5,18,rain?'#778ba5':'#fffdf1'),-64,0,7)))
+ sky+=p('M0 109Q140 65 276 148Q531 60 800 105V300H0Z','#91c482')+p('M0 150Q223 75 465 167Q641 96 800 138V300H0Z','#65a775')+many(22,j=>c(j*39,188,26+j%4*6,j%2?'#8ebd54':'#abd35e'))
+ sky+=p('M0 219Q210 180 490 206T800 191V300H0Z','#e4b371')+p('M0 226Q398 178 800 213V269Q395 303 0 263Z','#ffe1a4')+many(14,j=>o(j*62,266+j%3*9,7+j%4,3,'#ce945e'))
+ sky+=many(6,k=>g(k<3?18+k*35:609+k*32,158+k%3*15,sway(flower),.7+k%3*.21))
+ if([1,10,13,16].includes(i))sky+=many(12,k=>g(k<6?28*k:488+27*k,173+k%4*12,sway(line('M0 40V-70','#c38536')+many(5,j=>o((j%2?6:-6),-35-j*10,8,12,gold)),1.8),.9))
+ if(rain)sky+=many(33,j=>g(j*25,15+(j*43)%180,anim(line('M0 0l-5 17','#fff9',3),'0 -35;-20 58',.74,'translate',4)))
+ }else{
+ sky+=many(20,k=>r(k*42,0,18,210,'#ffffff30',0))+many(2,k=>g(26+554*k,20,r(0,0,192,144,milk)+r(8,8,176,128,i===11?'#545786':blue)+c(134,40,24,milk)+o(80,113,68,21,leaf)+r(94,0,7,143,milk)+r(0,72,188,6,milk)))
+ sky+=r(0,177,800,24,'#ac755a',0)+r(0,201,800,100,'#f2cb93',0)+many(11,k=>line('M'+(k*80)+' 201l'+(k-5)*13+' 100','#ce975c70',3))+line('M0 251H800','#ce975c70',2)
+ }
+ return sky
+}
+function object(i,ok){
+ let s='',label=''
+ const grainPile=many(12,j=>g(j%4*33-49+(j%3)*4,38-Math.floor(j/4)*17,pip,.92))
+ const basket=p('M-93 -5H93L75 72H-75Z','#cd7945',ink)+many(7,k=>line('M'+(k*23-69)+' 4l'+(3-k)*4+' 62','#984c2a',3))+box(-99,-11,198,19,'#ffb752')
+ const book=box(-96,-62,192,125,'#69b3be')+box(-88,-70,176,122,milk)+line('M0 -66V48')+many(5,j=>line('M-73 '+(j*17-38)+'h59m28 0h59','#b4c8bd',4))
+ const pot=p('M-52 -7H52L39 62H-39Z',peach,ink)+box(-59,-14,118,18,'#ffac6c')
+ const check=g(96,-48,enter(tick,.5),.8)
+ const mini=g(0,0,ant(false,true,true),.36)
+ switch(i){
+ case 0:
+ s=many(3,j=>g(-66+69*j,19,lift(mini+g(14,-50,pip,.72),-74,0,2.9)))+g(32,-23,anim(outlined(c(0,0,54,'#ffffff30'))+line('M38 38l38 39',choc,13)+line('M-35 -18q5 -13 21 -18','white',5),'-96 0;0 0;30 0;0 0',3.3))
+ break
+ case 1:
+ s=g(0,46,anim((ok?g(-43,0,mini)+g(39,0,mini):mini)+g(0,-63,pip,3.4),ok?'-54 0;0 -9;42 0':'0 0;0 -5;0 0',1.35,'translate',ok?1:3))+o(-95,59,31,12,'#897f79')
+ break
+ case 13:
+ s=g(0,6,box(-105,-70,210,135,'#a76a3d',35)+r(-92,-55,184,102,'#674128',27)+g(0,-26,grainPile))+many(4,j=>g(-55+j*37,ok?20:76,lift(pip,ok?38:-15,ok?59:-12,.7+j*.24),.92))
+ break
+ case 2:
+ s=p('M-116 54Q-103 -53 -38 -48Q32 -44 45 54Z','#c67b40',ink)+p('M-76 52Q-72 -29 -14 -8Q11 -1 7 52Z','#654032')+many(4,j=>g(ok?-43+j*13:35+j*23,40+j%2*14,lift(pip,ok?125:23,ok?-40:-25,.74+j*.32),.79))
+ break
+ case 3:
+ s=many(6,j=>g(ok?j%3*48-48:j*39-98,ok?-29-41*Math.floor(j/3):26-j%2*34,lift(box(-21,-21,42,42,[gold,blue,peach][j%3])+c(0,0,8,milk),ok?j*16-55:0,ok?65:-63,.5+j*.18)))+(ok?basket:box(-51,-67,102,33,milk)+t(0,-43,'收納箱',22))
+ break
+ case 4:
+ s=sway(outlined(c(0,0,66,peach)+c(0,0,55,milk)+o(-47,-51,28,15,gold)+o(47,-51,28,15,gold))+many(12,j=>g(44*Math.cos(.524*j),44*Math.sin(.524*j),c(0,0,3,choc)))+line('M0 0l-17 27',choc,7)+anim(line('M0 0V-39',choc,5),'-55;0',1.5,'rotate')+c(0,0,6,peach),.46)
+ break
+ case 5:
+ s=box(-112,-70,224,142,'#b27b4f')+r(-104,-62,208,126,'#286c54')+(ok?g(0,0,enter(tick)):many(4,j=>line('M-70 '+(j*23-35)+'h'+(138-j*16),'#fff9',4)))+lift(box(45,31,56,27,gold),-134,-70,1.8)
+ break
+ case 6:
+ s=pot+g(0,-1,anim(line('M0 0Q-10 -29 0 -70',pine,7)+p(ok?'M0 -58Q-63 -112 -67 -68Q-42 -36 0 -58Q63 -111 71 -76Q49 -37 0 -58':'M0 -58Q-67 -87 -60 -22Q-40 -18 0 -58Q69 -80 60 -22Q37 -16 0 -58',leaf,pine),ok?'.6 .6;1 1':'1 1;.96 .91;1 1',1.7,'scale'))
+ if(ok)s+=many(3,j=>g(48+j*14,-30,anim(c(0,0,6,blue),'0 -58;-17 16',.75+j*.13,'translate',3)))
+ break
+ case 7:
+ s=box(-112,-8,224,31,'#da8650')+r(-92,23,18,49,choc)+r(74,23,18,49,choc)+(ok?anim(box(-50,-23,67,19,blue),'-50 0;80 0;-32 0',1.4)+g(50,-52,spark):lift(box(-60,-69,51,61,blue)+line('M-8 -54q46 15 0 32')+r(8,-20,84,10,peach),0,-13))
+ break
+ case 8:
+ s=anim(p('M-83 18C-76 -120 76 -120 83 18','none',berry,7)+box(-91,9,17,47,gold)+box(74,9,17,47,gold),'1 1;1 -.77;1 1',1.05,'scale',ok?1:3)+g(0,12,fx('bob 1s 3',box(-51,-32,102,55,milk)+t(0,5,ok?'休息':'3 下',27)))
+ break
+ case 9:
+ s=book+anim(p('M28 -68H57V26L42 13L28 26Z',peach,ink),'0 -22;0 0',.85)
+ break
+ case 10:
+ s=g(0,3,basket)+g(0,-47,lift(grainPile,0,-70,1.4))+(ok?g(0,-57,enter(box(-105,-14,210,28,leaf),1.2)):c(97,-54,20,gold))
+ break
+ case 11:
+ s=outlined(r(-65,-64,130,137,peach,35)+r(-53,0,106,58,gold,17))+lift(box(-105,-16,42,85,blue)+r(-97,-31,27,18,leaf),ok?39:-24,-47,.9)+g(68,4,lift(p('M-29 0Q-24 -68 31 -41L45 1Z',gold,ink)+box(-39,-6,96,13,leaf),0,-37,1.38))
+ break
+ case 12:
+ s=line('M-80 -73Q-4 -20 83 -72',pine,7)+many(3,j=>g(65*j-66,-24,anim(outlined(c(0,0,29,j===1?leaf:'#ef6242'))+p('M0 -19l-24 -5 18 -6 6 -15 5 15 18 6Z',pine),ok&&j!==1?'0 0;0 52':'0 0;0 -6;0 0',1.26)))+(ok?g(0,51,basket,.64):'')
+ break
+ case 14:
+ s=box(-110,-73,220,145,milk)+r(-96,-19,192,79,blue)+c(55,5,16,gold)+p('M-96 60L-22 -9L19 34L47 20L96 60Z',leaf)+(ok?enter(t(0,-32,'我們的菜園',26)):line('M-78 -32H78','#d3bda6',3))+anim(g(0,0,'<g transform="rotate(35)">'+box(-8,-58,16,59,gold)+p('M-8 0L0 17L8 0Z',choc)+'</g>'),'-80 -40;82 -40',1.48)
+ break
+ case 15:
+ s=box(-80,-76,160,154,'#bc8550')+r(-70,-68,140,138,milk)+box(-39,-84,78,23,gold)+many(3,j=>g(-47,-33+j*39,r(-10,-10,20,20,'#c8dfc8')+line('M24 0h64',pine,4)+(ok?enter(line('M-9 0l7 9 15 -21',pine,5),j*.4):'')))
+ break
+ default:
+ s=fx('enter .84s',p('M-52 12l-15 90 40 -22 23 25 27 -27 43 23 -16 -95Z',berry,ink)+outlined(c(0,0,82,gold)+c(0,0,68,milk))+g(0,-17,pip,1.7)+t(0,31,'勤勞',29))
+ }
+ if(ok&&![1,2,5,8,13,16].includes(i))s+=check
+ return g(400,173,s)
+}
+function drawOutcome(i,j,ok){
+ const red='#ff866e',blue='#79ccf3',green='#72d9ac',gold='#ffd456',white='#fffef7',brown='#bf8052',L=(d,c=ink,w=4)=>p(d,'none',c,w)
+ function motion(s,v,d=1.25,b=0,type='translate'){
+ if(quiet)return s
+ return '<g'+(b?' opacity="0"':'')+'><animateTransform attributeName="transform" type="'+type+'" values="'+v+'" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'+(b?'<animate attributeName="opacity" values="0;1" begin="'+b+'s" dur=".12s" fill="freeze"/>':'')+s+'</g>'
+ }
+ const paths={drop:'0 -75;0 0;0 -14;0 0',hop:'-106 22;-55 -34;0 0',pass:'-150 0;-70 -12;0 0',back:'137 0;70 12;0 0',fall:'-55 -85;-15 -60;0 0',rise:'0 70;0 -6;0 0',shake:'0 0;-12 0;11 0;-7 0;6 0;0 0',fly:'-130 56;-65 -18;0 0',sink:'0 -100;10 -60;0 0',wind:'-190 14;-120 -25;-48 9;0 0',drag:'-12 0;7 0;-9 0;3 0;0 0'}
+ function at(x,y,s,a='',k=1,b=0,d=1.3){
+ let z=a==='pop'?motion(s,'0;1.14;1',.48,b,'scale'):a==='tilt'?motion(s,'-28;21;-14;8;0',d,b,'rotate'):a?motion(s,paths[a]||a,d,b):s
+ return g(x,y,z,k)}
+ const tag=(s,c=white,w=Math.max(56,s.length*25+22))=>outlined(r(-w/2,-20,w,40,c,16))+t(0,9,s,24)
+ const dot=(s,c=gold)=>outlined(o(0,0,24,24,c))+t(0,10,s,29),q=dot('？'),alert=dot('！',red),yes=outlined(o(0,0,24,24,green))+L('M-11 0l8 9 15-19',ink,6)
+ const paper=(s,c=white)=>outlined(r(-46,-59,92,118,c,9))+r(-33,-45,66,11,blue)+t(0,7,s,29)+L('M-29 26h58M-29 40h37','#b6b7ac',6)
+ const book=outlined(r(-55,-38,110,85,blue)+r(-51,-44,51,82,white)+r(0,-44,51,82,white))+many(3,h=>L('M-41 '+(-23+h*17)+'h29m23 0h29','#b4c5ce'))
+ const box=(s,c=gold)=>outlined(r(-65,-28,130,68,c,9)+r(-70,-35,140,14,c))+t(0,20,s,25)
+ const clock=outlined(o(0,0,46,46,white))+many(4,h=>g(36*Math.sin(h*1.571),36*Math.cos(h*1.571),o(0,0,3,3,ink)))+L('M0 0l18 12',ink,6)+motion(L('M0 0v-30',red,6),'0;270',2,0,'rotate')
+ const bits=(s,x,y,a,k=1,n=3)=>many(n,h=>at(x+h*37*k,y+h%2*10,s,a,k,.26*h))
+ const star=outlined(p('M0-33L10-11 34-9 17 8 22 32 0 20-22 32-17 8-34-9-10-11Z',gold,ink))
+ const shine=(x,y)=>many(3,h=>at(x+h*40,y-(h%2)*18,star,'pop',.38,.82+h*.15))
+ const streak=L('M-42-12h64q21 0 12-15M-55 4h104M-28 20h54q18 0 12 12','#568fb1',6)
+ const [caption,scene]=(()=>{
+ const seed=outlined(o(0,0,16,22,gold))+L('M-5-10l5 14',brown,3)
+ const bug=outlined(o(-17,0,14,12,brown)+o(2,0,9,9,red)+o(18,-7,13,14,brown))+o(22,-9,3,4,ink)+L('M-11 9l-8 10M1 6v12M10 4l10 12M16-20l-3-8M22-20l6-8',ink,3)
+ const pool=o(0,0,125,22,blue)+L('M-93 0h36m77 3h48',white)
+ const rain=many(13,h=>at(-142+h*23,-36+h%4*29,L('M0 0l-6 18',blue,6),'sink',1,h*.09))
+ const pot=outlined(r(-44,11,88,55,brown)+r(-49,0,98,19,red)),sprout=L('M0 0v-46','#318564',7)+p('M0-35Q-43-28-46-63Q-8-66 0-35M0-26Q46-23 43-57Q2-58 0-26',green,ink)
+ const check=paper('清單'),bag=outlined(r(-23,-65,46,34,blue)+r(-52,-53,104,118,blue,23)+r(-39,6,78,47,gold,12))+L('M-26 19h52')
+ const boardArt=outlined(r(-101,-56,202,112,'#377966'))+r(-111,54,222,11,brown)
+ const chalk=L('M-73-26h75M-71 0h123M-73 26h39',white,7),eraser=outlined(r(-27,-15,54,30,gold))
+ const table=outlined(r(-109,4,16,71,brown)+r(93,4,16,71,brown)+r(-126,-10,252,22,gold)),cup=outlined(r(6,-14,26,28,blue)+r(-21,-25,42,50,blue))
+ const rope=L('M-71-34C-80 96 80 96 71-34','#369084',7)+L('M-71-51v32M71-51v32',red,13)
+ const fruit=c=>outlined(o(0,0,25,24,c))+p('M-18-22l15 1 5-10 4 10 14 1-17 8z','#388455')
+ const vine=L('M-90-52q90 30 180 0M-55-43v32M55-43v32','#40794c',7)
+ const store=box('糧倉',green),rock=outlined(o(0,0,37,28,'#b5b1a2')),list=paper('標題')
+ switch(i*3+j){
+ case 0:return ['小隊伍卡在樹枝前',at(31,0,L('M-14-63l30 126M-4-26l29-29',brown,14),'drop')+at(-22,19,bug,'-99 0;0 0;-11 0;0 0')+at(-95,19,bug,'pass',.88)+at(-46,-47,alert,'pop',.85,1.1)]
+ case 1:return ['看見了！牠們在搬米',many(3,h=>at(-89+h*89,18,bug+g(-9,-30,seed,.85),'pass',1,h*.25))+shine(-40,-58)]
+ case 2:return ['只看一眼，漏掉了米粒',at(68,24,bug+g(-7,-33,seed),'pass',1.25)+at(-64,-23,tag('在玩？'),'tilt')]
+ case 3:return ['原地用力，種子沒前進',at(-47,0,seed,'drag',2.55)+at(40,8,bug,'shake',1.37)+L('M83-15l23-16M92 2h27',red,6)]
+ case 4:return ['時間過去，種子還在原地',at(-71,14,seed,'tilt',2.12)+at(66,0,clock)]
+ case 5:return ['合力抬，繞過大石頭',at(0,49,rock)+at(89,25,g(-28,0,bug,.8)+g(27,0,bug,.8)+g(0,-40,seed,1.5),'-184 0;-119 -54;-65 -54;0 0',1,0,2)]
+ case 6:return ['下雨前，米已經進倉',rain+at(62,34,store)+bits(seed,34,-15,'hop',.79)]
+ case 7:return ['雨水淹過了搬米的小路',bits(seed,-41,34,'drag')+at(0,52,pool,'rise')+rain]
+ case 8:return ['跑去找糖，米還留著',bits(seed,-118,36,'drop',.8)+at(93,-40,tag('糖',red),'pop')+at(83,28,bug,'wind',1,.28)]
+ case 9:return ['拖到週末，堆成一大堆',at(-84,0,tag('週末'),'drop')+many(5,h=>at(63,55-h*27,book,'drop',.56,h*.27))]
+ case 10:return ['一小把一小把，收好了',at(56,32,box('收好',green))+many(3,h=>at(55,-14-h*22,book,'hop',.49,h*.48))]
+ case 11:return ['抱得太多，掉了好幾本',at(-80,-15,book,'tilt')+at(36,42,book,'fall',.78,.26)+at(113,49,book,'fall',.68,.59)]
+ case 12:return ['照清單準備，準時出發',at(-71,0,check,'rise')+at(56,0,bag,'back')+at(93,40,yes,'pop',1,1.18)]
+ case 13:return ['叫了三次，時間更少了',at(-73,0,clock)+many(3,h=>at(31+h*29,-51+h*50,dot(h+1,red),'pop',.91,h*.57))]
+ case 14:return ['影片播完，書包還沒整理',at(-68,-2,box('▶',blue),'tilt',.93)+at(74,7,bag,'shake',.95,.8)+at(-14,-54,clock,'pop',.57,.44)]
+ case 15:return ['老師來了，板書還在',boardArt+chalk+at(84,30,clock,'rise',.83)]
+ case 16:return ['板擦換了手，黑板還沒擦',boardArt+chalk+at(111,16,eraser,'pass',1.25)]
+ case 17:return ['黑板擦乾淨，可以去玩了',boardArt+at(0,0,quiet?'':'<g>'+chalk+'<animate attributeName="opacity" values="1;0" dur="1.1s" fill="freeze"/></g>')+at(75,32,eraser,'-147 -60;0 -60;-147 -30;0 -30;-147 0;0 0')+shine(-48,-13)]
+ case 18:return ['水漫出花盆了',at(0,61,pool,'rise',1,.45)+pot+sprout+at(-90,-33,cup,'tilt')+bits(o(0,0,7,12,blue),-81,32,'sink',.64)]
+ case 19:return ['土乾才澆，嫩芽挺起來',pot+at(0,0,sprout,'pop',1,.92)+at(-81,-3,o(0,0,10,16,blue),'drop')+shine(41,-29)]
+ case 20:return ['等得太久，葉子垂下來',pot+at(0,0,L('M0 0q0-80 43-35',green,8)+o(47,-23,13,22,brown),'tilt',1)+at(-83,-27,clock,'rise',.75)]
+ case 21:return ['餐具收走，桌面亮晶晶',table+at(125,45,cup,'-170 -80;-74 -103;0 0',.84)+at(79,-23,eraser,'-161 0;0 0;-142 0;0 0')+shine(-72,-51)]
+ case 22:return ['離開後，杯子還在桌上',table+at(-51,-36,cup,'tilt')+at(87,-41,bug,'pass')]
+ case 23:return ['藏到桌下，杯子還沒洗',at(42,45,cup,'-92 -81;0 0')+table+at(-44,42,q,'pop',.8,1)]
+ case 24:return ['繩子收起來，練習停了',at(0,-21,rope,'drop',.84)+at(0,37,box('收納'))+at(101,-26,dot('Ⅱ'),'pop',1,1)]
+ case 25:return ['腳在痛，身體需要休息',at(0,0,rope,'shake')+at(0,7,alert,'drop',1.24)+L('M-40 12l-11-14M40 12l11-14',red)]
+ case 26:return ['休息後，舒服了再跳',at(-95,0,clock,'pop',.8)+at(49,0,rope,'tilt',1,.72)+at(49,3,bug,'0 0;0 -35;0 0;0 -27;0 0',1,.76)]
+ case 27:return ['只剩一晚，還有好多頁',at(-80,-6,clock)+many(3,h=>at(53,43-h*45,book,'drop',.76,h*.29))]
+ case 28:return ['每天一點，讀完三段',at(0,24,book,'rise',1.28)+many(3,h=>at(-66+h*66,-55,yes,'pop',.85,.5+h*.47))]
+ case 29:return ['書在桌上，還沒翻開',table+at(0,-34,box('書',blue),'drop',.57)+at(93,-45,q,'pop',.9,1)]
+ case 30:return ['穀粒進了乾燥的糧倉',at(0,34,store)+bits(seed,-36,-24,'fly',.99)+shine(-43,-58)]
+ case 31:return ['穀粒在水邊受潮了',at(0,38,pool)+bits(seed,-42,21,'fall',1.12)+bits(o(0,0,6,10,blue),-34,-21,'drop')]
+ case 32:return ['冬天到了，糧倉還空著',at(0,31,box('空空的'))+many(8,h=>at(-136+h*38,-46+h%2*40,t(0,0,'＊',31),'sink',1,.16*h))]
+ case 33:return ['出門前才找，時間好趕',at(-74,0,clock)+at(56,27,cup,'shake')+at(77,-38,q,'tilt')]
+ case 34:return ['裝了零食，忘了水壺',at(54,0,bag)+at(54,27,tag('零食',red),'hop',.88)+at(-80,25,cup,'tilt')+at(-79,-40,alert,'pop',.8,.96)]
+ case 35:return ['帽子、水壺都帶齊了',at(62,0,bag)+at(-86,26,cup,'drop')+at(-69,-32,outlined(o(0,0,36,24,gold)+r(-48,8,96,12,gold)),'back')+at(94,33,yes,'pop',1,1.2)]
+ case 36:return ['照片拍好了，果子還在枝上',vine+at(-55,4,fruit(red),'tilt')+at(55,4,fruit(red),'tilt')+at(0,49,box('◉',blue),'pop',.61,.92)]
+ case 37:return ['紅的採下，綠的繼續長',vine+at(-55,4,fruit(green))+at(68,38,fruit(red),'-13 -35;0 0')+at(60,60,box('成熟'),'rise',.65)]
+ case 38:return ['還沒熟的也被摘下來了',vine+at(-38,32,fruit(green),'-17 -42;0 0',1,.44)+at(38,32,fruit(red),'17 -42;0 0')+at(0,63,box('混在一起'),'rise',.75)]
+ case 39:return ['最後幾粒也收進倉了',at(64,33,store)+many(3,h=>at(38+28*h,-14,seed,'-168 74;-95 13;0 0',.79,h*.47))]
+ case 40:return ['穀粒藏進草裡，難找了',bits(seed,22,35,'pass',.84)+many(6,h=>at(11+h*22,64,p('M0 0l-17-63 23 40 14-66 2 89',green,ink),'tilt'))]
+ case 41:return ['風一吹，穀粒散得更遠',at(-84,-18,streak,'shake')+many(3,h=>at(-21+72*h,48-h*41,seed,'wind',.89,.22*h))]
+ case 42:return ['到了睡前，標題還空著',at(-60,0,paper('　'))+at(69,-5,clock)+at(-60,1,q,'pop',1,1.55)]
+ case 43:return ['組員臨時多了一件工作',at(71,-10,list,'pass')+at(-63,0,tag('請幫忙'),'tilt')+at(74,50,tag('組員',gold),'pop',1,1)]
+ case 44:return ['標題寫好，大家核對過了',at(0,0,list,'rise')+at(-87,0,yes,'hop',1,.65)+at(87,0,yes,'back',1,1)]
+ case 45:return ['等著被提醒，計畫還空白',at(-74,0,clock)+at(56,0,paper('　'),'shake')+at(56,0,q,'pop',1,.81)]
+ case 46:return ['訂好時間，今天完成一件事',at(-71,0,clock)+at(54,0,paper('今天'),'rise')+at(80,34,yes,'pop',1.21,1.36)]
+ case 47:return ['十件事擠在一起，先做哪件',many(10,h=>at(-112+h%5*56,h<5?-35:35,dot(h+1,h%2?gold:blue),'drop',.93,h*.14))]
+ }
+ })()
+ const actors=g(157,211,ant(false,ok,false),.87)+g(643,211,ant(true,ok,false),.86)
+ const board=r(234,82,332,195,'#44343124',32)+r(234,75,332,195,'#fff9e9',32)+o(400,238,136,12,'#eadfc8')
+ const title=outlined(r(198,10,404,55,ok?'#c6f6da':'#fff1be',25))+t(400,47,caption,27)
+ film.innerHTML='<svg viewBox="0 0 800 300" role="img" aria-label="'+caption+'" stroke-linecap="round" stroke-linejoin="round">'+habitat(i)
+ +actors+board+'<g transform="translate(400 172)"><clipPath id="artClip"><rect x="-164" y="-95" width="328" height="190" rx="30"/></clipPath><g clip-path="url(#artClip)">'+scene+'</g></g>'+title+'</svg>'+(!quiet?'<button onclick="illustrate()">↻ 重播</button>':'')
+}
+function render(){
+ cueGame()
+ if(stage<data.length && state!=='ask')return drawOutcome(stage,choice,state==='win')
+ const i=stage,ok=state==='win'||i===16,d=data[i]
+ const words=i===16?'勤勞小螞蟻！':state==='retry'?'再想一想！':d[ok?13:12]
+ let bubble=g(400,43,outlined(r(-143,-30,286,59,milk,23))+p(ok?'M-100 26l-35 19 65 -19':'M100 26l35 19 -65 -19',milk)+t(0,10,words,28))
+ const actors=g(175,213,ant(false,ok,false),1.05)+g(625,216,ant(true,ok,false),.98)
+ film.innerHTML='<svg viewBox="0 0 800 300" role="img" aria-label="'+words+'" stroke-linecap="round" stroke-linejoin="round">'+habitat(i)+actors+object(i,ok)+enter(bubble,.17)+(ok?many(6,j=>g(109+j*115,94+j%2*22,fx('bob 1s 4',spark)))+(!quiet?many(31,j=>g((j*137)%800,0,fx('rain '+(1.6+j%5*.25)+'s '+j%7*.11+'s',r(0,0,9,17,[peach,gold,blue,leaf][j%4],2)))):''):'')+'</svg>'+(!quiet?'<button onclick="illustrate()">↻ 重播</button>':'')
+}
+
+ return {data,draw(k,j,m){quiet=m;stage=k;choice=j;state=j<0?'ask':j===data[k][10]?'win':'retry';render()}}
+ })(),honesty:(()=>{
+ const film=document.querySelector('#film'),cueGame=()=>{}
+ const data=[
+['🪴','打破了花盆','怕被老師罵','你在走廊丟球，打破了花盆。朋友拉著你說：「快走，沒人看到！」老師正往這裡走來。','趕快跟朋友跑回教室。','碎片可能讓人受傷。誰能幫忙處理？','告訴老師是我打破的，提醒大家繞開。','你說出了經過，也保護了路過的人。讓大人處理碎片。','跟老師說花盆自己倒了。','老師會以為花盆沒放穩。想想球碰到了什麼。',1,'老師，我丟球打破了花盆，對不起。可以請您幫忙嗎？'],
+['📝','忘了寫作業','怕失去下課時間','你昨晚玩得太晚，忘了寫功課。同桌說：「就說寫好了，放在家裡。」老師來收作業了。','說明忘了寫，和老師約好補交時間。','老師知道實情，你也有機會安排時間補上。','說寫好了，明天再帶來。','明天帶來可以補交，但今天真的寫完了嗎？','說作業被弟弟弄丟了。','弟弟可能會被誤會。想想自己昨晚做了什麼。',0,'老師，我昨天忘了寫。今天放學前補交可以嗎？'],
+['⚽','最後一球','怕隊友失望','球碰到你的腳才出界。裁判沒看清楚，問你碰到了嗎？隊友小聲說：「拜託，我們快贏了！」','搖頭，讓自己的隊伍拿球。','如果換成對方這樣做，你會覺得公平嗎？','說自己沒看清楚。','你記得球碰到腳的感覺。可以怎麼告訴裁判？','說球碰到我的腳，讓裁判決定。','說出你知道的事，裁判就能公平判決。',2,'球有碰到我的腳。大家加油，我們還有機會！'],
+['📚','朋友的祕密','怕朋友生氣','好友撕破了圖書館的書，拜託你說借來時就破了。他說：「是好朋友就幫我！」','答應幫忙，說書本來就破了。','前一位借書的人可能被誤會。還能怎麼陪朋友？','說我不能這樣說，但願意陪他去說明。','你守住了事實，也讓朋友知道他有人陪。','偷偷把書塞回書架。','下一位讀者可能拿到破書。誰能幫你們修書？',1,'我不能說書本來就破了。我陪你去找圖書老師吧。'],
+['🪙','多找的零錢','很想買點心','在合作社買東西，阿姨多找了十元。朋友興奮地說：「剛好可以多買一包餅乾！」','把十元分給朋友。','分給朋友前，想想這十元是誰的。','先買餅乾，等阿姨發現再還。','阿姨可能要花時間找出少掉的錢。現在可以怎麼做？','告訴阿姨多了十元，請她一起算算。','一起確認金額，就能把多出的錢還回去。',2,'阿姨，我好像多拿了十元，可以一起算一下嗎？'],
+['🎨','海報的功勞','想得到稱讚','老師指著海報說：「你一個人畫得真好！」其實小安畫了背景。你剛剛點了頭，現在有點不安。','再跟老師說清楚，我和小安各畫了什麼。','就算剛才點了頭，現在也能改口，讓兩人的努力都被看見。','私下謝謝小安，就不跟老師提了。','小安聽到了感謝。老師知道他也參與了嗎？','說小安只幫忙拿了畫筆。','想想那片漂亮的背景是誰畫的。',0,'老師，我剛才沒說清楚。我畫人物，小安畫背景，我們一起完成的。']]
+data.push(...[
+['','多出的五分','想拿滿分','考卷上寫著一百分，你卻發現老師漏改了一題。隔壁同學說：「別說就有獎品！」','先領獎，回家再改答案。','領獎時，分數還是算錯的。','請老師再看一次那一題。','你讓老師有機會確認分數，也知道哪裡需要練習。','偷偷把答案擦掉重寫。','這樣還看得出原來的答案嗎？',1,'老師，這題我好像寫錯了，可以一起看嗎？'],
+['','撿到的手錶','很想留下來','你在操場撿到一支新手錶。朋友說：「沒寫名字，你就戴著吧！」','戴回家，等有人來問。','失主可能不知道要找誰。','送給最好的朋友。','手錶的主人同意了嗎？','告訴老師在哪裡撿到，交給老師。','說清楚地點，能幫失主找回手錶。',2,'我在操場撿到這支錶，請幫忙找主人。'],
+['','倒下的積木','怕被誤會','老師問積木是誰推倒的。你只看到小安站在旁邊，大家卻要你作證。','說我沒看到積木怎麼倒的。','你分清楚了親眼看見的事和猜測。','跟著大家說是小安。','站在旁邊就一定是他推的嗎？','說肯定是風吹倒的。','你真的看見風吹倒積木嗎？',0,'我看到小安在旁邊，但沒看到積木怎麼倒的。'],
+['','平板時間到','還想繼續玩','你答應只玩二十分鐘，卻玩了半小時。爸爸問你玩了多久。','說我才剛開始玩。','計時器顯示多久了？','說玩了半小時，現在就收起來。','你承認超時，也做到了停下來。','說平板的時鐘壞了。','你有證據說時鐘壞了嗎？',1,'我多玩了十分鐘。下次我會設鬧鐘。'],
+['','群組裡的消息','怕跟不上大家','同學傳來明天放假的消息，要你快轉傳。你還沒看到學校公告。','加上老師說的，再傳給大家。','老師真的這樣說過嗎？','先轉傳，錯了再刪。','有人可能已經照著消息安排了。','說我還不確定，先查學校公告。','說出不確定，能避免大家收到錯誤消息。',2,'我還沒確認，先一起看看學校公告吧。'],
+['','試吃小蛋糕','怕朋友傷心','朋友請你吃他做的蛋糕，問你好不好吃。你喜歡香味，卻覺得太甜了。','說很香，但對我來說有點甜。','你說出自己的感受，也肯定了朋友的努力。','說完美極了，再來三塊。','朋友可能以為你真的想再吃。','說全班一定都不喜歡。','你能替全班決定口味嗎？',0,'謝謝你請我吃！蛋糕很香，我喜歡甜味淡一點的。'],
+['','借來的雨傘','怕失去信任','你把同學借你的雨傘忘在公車上了。他現在來拿傘，外面正下著雨。','說雨傘放在家裡。','同學會以為明天就能拿回來。','說明經過，請大人幫忙聯絡公車公司。','你讓同學知道發生了什麼，也開始找回雨傘。','說是別人偷走了。','你知道有人拿走它嗎？',1,'對不起，我把傘忘在車上了。我會請家人幫忙找。'],
+['','跳繩紀錄','想替班上加分','你幫朋友數跳繩，數到九十八下。朋友拜託你寫一百下，這樣班上就能加分。','照實寫九十八下，幫他加油。','真實的紀錄能看出下次進步了多少。','湊整數寫一百下。','兩下的差距也會影響比賽結果。','說自己忘了，讓朋友填一百下。','你還記得數到幾下嗎？',0,'我數到九十八下。你快達標了，下次我陪你練！'],
+['','上臺前的心情','怕被笑膽小','你要上臺報告，緊張得手在抖。隊友問你需不需要幫忙。','說我一點都不怕，別管我。','隊友可能以為你不需要幫忙。','假裝肚子痛，請隊友代替。','隊友會以為你生病了。你真正需要什麼？','說我有點緊張，請隊友陪我練開頭。','說出感受，隊友就知道怎麼幫你了。',2,'我有點緊張，可以陪我練習第一句嗎？'],
+['','改口的勇氣','怕承認說過謊','你吃了最後一片餅乾，剛才卻說不是你。現在妹妹被誤會了。','等大家忘了這件事。','妹妹現在還被誤會著。','說出是我吃的，向妹妹道歉。','即使說過謊，你還是能改口，還妹妹清白。','明天買餅乾給妹妹，今天先不說。','送餅乾能讓大家知道真相嗎？',1,'剛才我沒說實話。餅乾是我吃的。妹妹，對不起。']
+]
+)
+const ink='#443431',cream='#fff9e9'
+const g=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+const fx=(a,s,c='')=>'<g class="fx '+c+'" style="animation:'+a+'">'+s+'</g>'
+const r=(x,y,w,h,f,z=6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+z+'" fill="'+f+'"/>'
+const o=(x,y,w,h,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+f+'"/>'
+const p=(d,f='none',s='none',w=4)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+const t=(x,y,s,z=25)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'">'+s+'</text>'
+const many=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+const outlined=s=>'<g stroke="'+ink+'" stroke-width="3.6">'+s+'</g>'
+const spark=p('M0 -15Q2 -2 13 0Q2 2 0 15Q-2 2 -13 0Q-2 -2 0 -15','#ffcf38','#d38720',2)
+function animal(rabbit,happy){
+let fur=rabbit?'#fff6dc':'#ff9948',shirt=rabbit?'#6997ec':'#22b49d'
+let ears=rabbit?o(-30,-50,17,46,fur)+o(30,-50,17,46,fur):p('M-64 -4Q-81 -96 -52 -66L-14 -33M64 -4Q81 -96 52 -66L14 -33',fur)
+let head=outlined(ears+o(0,0,70,55,fur))+(rabbit?o(-30,-64,8,23,'#ffbeaf')+o(30,-64,8,23,'#ffbeaf'):p('M-68 7Q-40 -5 0 24Q40 -5 68 7Q60 50 0 53Q-60 50 -68 7',cream)+p('M-57 -34L-60 -55L-38 -40M57 -34L60 -55L38 -40','#ffcb99'))
+head+=o(-44,16,10,5,'#ff9c89')+o(44,16,10,5,'#ff9c89')+fx('blink .19s 2.4s 2',happy?p('M-35 4q7-12 14 0M21 4q7-12 14 0','none',ink):o(-27,3,5,8,ink)+o(27,3,5,8,ink))+o(0,13,6,4,ink)+p(happy?'M-11 23q11 15 22 0':'M-8 28q8-9 16 0','none',ink,3)
+if(!happy&&!rabbit)head+=fx('bob 1s 3',p('M-57 -34q-19 25 0 26q17-1 0-26','#75d8ff','#378ba9',2))
+return o(0,104,75,10,'#44343124')+outlined(o(-22,95,18,10,fur)+o(22,95,18,10,fur)+r(-43,31,86,61,shirt,19)+o(-40,63,11,18,fur)+fx(happy?'wave .55s 4':'none',o(44,happy?43:64,12,19,fur)))+g(0,72,spark,.75)+fx('bob 2s 2',head)
+}
+function background(i){
+let sky=r(0,0,800,300,'#a5e1fa',0)+many(3,j=>g(80+j*271,43+j%2*17,o(0,0,54,16,'#fff')+o(9,-12,28,20,'#fff')))+many(15,j=>o(j*61,164,56,38+j%3*11,'#8bcf94'))+r(0,188,800,115,'#b6e48e',0)
+if(i===2)return sky+p('M0 224H800M400 224L358 300','none','white',6)+p('M300 185V85H495V185','none','white',9)
+if([7,13,data.length].includes(i))return sky
+let wall=r(0,0,800,300,'#ffe8b3',0)+many(3,j=>g(j*285-19,21,r(0,0,255,152,'#fffdf1')+r(8,8,239,134,'#abe4fa')+many(5,k=>o(34+k*46,122,26,20,'#9bd79b'))+r(0,134,255,10,'#fffdf1')+r(117,0,9,145,'#fffdf1')+p('M12 82L82 12H105L12 105Z','#ffffff66')))+r(0,177,800,28,'#80c8bc')+r(0,205,800,95,'#ffda9b',0)+many(10,j=>p('M'+(j*90)+' 205l'+(j*11-50)+' 95','none','#efbd80',2))+p('M0 262H800','none','#efbd80',2)
+if(i===3||i===4)wall+=many(2,j=>g(j*580,0,r(0,0,220,200,'#bb8151')+many(3,l=>many(10,k=>r(8+k*21,7+64*l,16,52,['#ffad83','#92d5d6','#fce8ae','#9da5ed'][(k+l)%4],3)))))
+if(i===1||i===5)wall+=r(239,10,322,166,'#cb9264')+r(247,18,306,150,'#438778')
+if(i===4)wall+=many(16,j=>r(j*50,-10,50,63,j%2?'#fff4da':'#ff816d',18))
+return wall
+}
+const ball=outlined(o(0,0,26,26,'white'))+p('M-10 -3L0 -11L10 -3L6 9H-6ZM-16 -19L-7 -24L-4 -18L-14 -14ZM22 -12L25 2L19 1ZM-22 12L-17 4L-24 1ZM6 24L15 15L19 18Z',ink)+p('M0 -8L-8 -20M9 -3L22 -6M-6 8L-20 10M6 9L13 20','none',ink,2)
+const desk=r(258,200,280,56,'#bd7946')+outlined(r(244,187,308,22,'#ffbd72'))
+const money=outlined(o(0,0,29,29,'#ffce3d'))+o(0,0,23,23,'#ffea88')+t(0,8,'10',23)
+const paper=outlined(r(-88,-58,176,116,'#fffdf6'))+many(4,j=>p('M-68 '+(-10+j*16)+'h136','none','#b9dce5',2))
+const pen=p('M0 0v-72h15V0L7 15Z','#ffd454',ink,3)+r(1,-71,13,12,'#ff847f',1)+p('M4 8L7 15L11 8Z',ink)
+function extra(i,ok){
+ const teal='#289e93',blue='#69b8ee',yellow='#ffce57',red='#fa7869',milk='#fffaf0',brown='#90512d'
+ const pop=(a,d=0)=>fx('enter .42s '+d+'s',a)
+ const circle=(x,y,size,color)=>o(x,y,size,size,color)
+ const box=(x,y,w,h,c,z=8)=>outlined(r(x,y,w,h,c,z))
+ const badge=(words)=>pop(r(-109,60,218,42,ok?'#aff3d5':milk,16)+t(0,89,words,24),.8)
+ const ticks=many(12,k=>'<g transform="rotate('+k*30+')">'+r(-2,-42,4,8,ink,1)+'</g>')
+ const device=box(-65,-70,130,143,'#335266',15)+r(-55,-60,110,114,milk)+circle(0,64,5,milk)
+ let art=''
+ switch(i){
+ case 6:
+ art=paper+fx('flip .65s',t(0,-18,ok?'95 分':'100 分',31))+many(3,k=>p('M-57 '+(k*17)+'l6 6 12 -13','none',teal,4))+pop(t(23,29,ok?'3＋4＝7':'3＋4＝8',22)+(ok?'':p('M45 3L72 32M72 3L45 32','none',red,4)),.65)+badge(ok?'一起訂正':'漏改一題')
+ break
+ case 7:
+ art=pop(box(-26,-76,52,151,blue,13)+outlined(circle(0,0,54,yellow)+circle(0,0,47,milk))+ticks+p('M0 0L-16 -14M0 0L26 -16','none',ink,5)+circle(0,0,5,red))+fx('bob .7s 4',g(74,-39,spark,1.4)+g(-77,27,spark))+badge(ok?'交給老師':'誰的手錶？')
+ break
+ case 8:
+ art=many(4,k=>g(-80+k*51,28,box(-22,-22,44,44,[blue,red,yellow,teal][k])+t(0,8,'ABCD'[k],21)))+many(3,k=>g(-73+66*k,-21,fx('topple .57s '+(.2+k*.18)+'s',box(-22,-22,44,44,[yellow,teal,blue][k])+circle(0,0,8,milk))))+badge(ok?'只說看到的事':'怎麼倒的？')
+ break
+ case 9:
+ art=box(-110,-61,220,121,'#41536d',14)+r(-99,-50,192,100,'#daf7f1')+circle(99,0,4,milk)+t(-4,-16,'約好 20 分',21)+pop(t(-4,25,'已玩 30 分',27),.45)+badge(ok?'現在收起來':'超過多久了？')
+ break
+ case 10:
+ art=device+pop(r(-49,-48,98,41,'#ffdda4',12)+t(0,-20,'放假？',25),.18)+pop(r(-43,1,90,39,'#a6ebe2',13)+t(1,28,ok?'查證':'快傳！',22),.66)+badge(ok?'查學校公告':'還沒確認')
+ break
+ case 11:
+ art=o(0,44,108,16,'#86bde4')+o(0,40,100,13,milk)+box(-78,-16,156,53,'#e59551')+r(-76,4,152,13,'#ffe5bc')+box(-80,-33,160,27,'#ffbfcb',13)+many(3,k=>g((k-1)*48,-41,pop(outlined(circle(0,0,15,red))+p('M0 -12l8-14','none',teal),k*.25)))+fx('bob 1.1s 3',g(95,-31,spark)+g(-100,-45,spark))+badge(ok?'很香，有點甜':'好吃嗎？')
+ break
+ case 12:
+ art=many(9,k=>g(k*26-108,-64+k%3*10,fx('drip .65s '+(k%4*.13)+'s 5',p('M0 0l-6 17','none','#469dd9',5))))+p('M0 -66V32q0 29 23 11q5 -4 4 -12','none',ink,7)+pop(p('M-91 -4Q-77 -66 0 -60Q77 -66 91 -4Q56 -21 32 -4Q0 -21 -32 -4Q-56 -21 -91 -4Z',red,ink)+p('M-32 -5Q-30 -40 0 -60Q30 -40 32 -5Q0 -20 -32 -5',yellow,ink))+badge(ok?'請大人幫忙找':'忘在公車上')
+ break
+ case 13:
+ art=fx('skip .68s 4',p('M-87 16C-83 -112 87 -112 87 16','none',teal,8)+box(-95,10,17,43,red)+box(78,10,17,43,red))+pop(box(-54,-30,108,78,ink)+t(0,25,'98',47).replace('<text','<text style="fill:white"'),.54)+badge(ok?'記錄 98 下':'目標 100 下')
+ break
+ case 14:
+ art=box(-8,-12,16,74,ink)+box(-22,-20,44,64,blue)+outlined(circle(0,-31,37,'#536079'))+many(3,k=>p('M-24 '+(-45+k*14)+'h48','none','#a7bed4',3))+many(2,k=>g(k?66:-66,-17,fx('bob .45s 6',p('M0 -20l9 13 -13 14 10 13','none',red,6))))+badge(ok?'一起練開頭':'輪到我了')
+ break
+ case 15:
+ art=o(0,23,104,29,'#88bde3')+o(0,18,98,24,milk)+many(9,k=>circle(k*18-70,13+k%3*6,k%4+2,brown))+fx('bob 1s 3',outlined(circle(0,-23,42,'#ffbf68'))+many(6,k=>circle(Math.sin(k*2)*23,-23+Math.cos(k*2)*23,5,brown))+circle(0,-23,5,brown))+badge(ok?'向妹妹道歉':'最後一片')
+ }
+ return g(400,167,art)
+}
+
+function eventArt(i,ok){
+if(i>=6&&i<data.length)return extra(i,ok)
+if(i===0){
+let pot=p('M-9 0Q-4 -48 -58 -42Q-57 -7 -9 0M0 0Q-36 -66 11 -73Q34 -39 0 0M5 0Q22 -56 57 -38Q56 -8 5 0','#51b673','#265e4d')+outlined(p('M-38 0L-27 65H27L38 0Z','#e47549')+r(-46,-4,92,17,'#ffab69'))
+let broken=g(438,226,p('M-61 24Q-34 -22 28 9L60 26Z','#96552f')+p('M-44 4Q-83 -15 -81 -50Q-42 -57 -44 4M-46 6Q-75 -34 -114 -8Q-98 15 -46 6','#56bb70','#285d46')+p('M-24 -20L10 -11L-3 4L9 25H-25ZM24 -5L57 10L47 28L15 24ZM-59 23L-42 9L-36 24Z','#f38653',ink,3))
+return (ok?broken:g(421,184,fx('hide .01s 1.28s',fx('crash .28s 1.02s',pot),'gone'))+fx('enter .18s 1.28s',broken)+g(344,218,fx('throwBall 1.85s ease-in-out',ball,'ball')))+ (ok?fx('enter .6s',g(310,192,p('M0 0L-28 67H28Z','#ff7144',ink)+p('M-12 29H12L18 44H-18Z','white')+r(-37,64,74,9,ink))+g(507,146,outlined(r(-48,-28,96,51,'#ffe360'))+t(0,7,'請繞路',23))):fx('enter .3s 1.15s',p('M357 145l-23 -21m46 7l-5 -26m-30 59l-25 -4','none','#ee5534',7)))
+}
+if(i===1)return desk+g(393,158,paper+t(0,-24,'作業本',24)+fx('flip .85s',r(-84,-18,168,70,'#fffdf6')+many(4,j=>p('M-68 '+(-10+j*16)+'h136','none','#b9dce5',2))))+(ok?fx('enter .7s',g(395,164,r(-72,-19,144,50,'#b3f1d3')+t(0,12,'放學前補交',23))):g(479,192,'<g transform="rotate(26)">'+pen+'</g>'))
+if(i===2)return g(399,0,p('M0 91V229','none','#594836',5)+p('M0 91L66 110L0 131Z','#ff6e4b',ink,3))+g(451,257,fx('kick 1.35s ease-out',ball))+fx('enter .3s 1.25s',g(473,167,r(-52,-26,104,48,'#fff')+t(0,7,ok?'對方球':'出界！',24)))+p('M244 227Q330 55 441 225','none','#fff',3).replace('<path','<path stroke-dasharray="7 10"')
+if(i===3)return desk+g(395,156,outlined(r(-98,-66,196,130,'#7b88cf'))+paper+p('M0 -57V57','none','#ccb8a1',3)+o(-42,-28,16,16,'#ffca48')+p('M19 58L43 29L37 14L88 -8V58Z','#7b88cf')+fx(ok?'enter .6s':'rip .8s .45s',p('M19 58L43 29L37 14L88 -8V58Z',cream,ink,2),ok?'':'torn')+(ok?fx('enter .5s .5s',r(-74,-24,148,48,'#fff2ae')+t(0,8,'請老師修書',23)):''))
+if(i===4)return desk+g(360,164,money)+g(432,164,fx(ok?'returnCoin 1.35s':'coin 1.2s',money,ok?'returned':''))+g(398,233,r(-104,-20,208,41,'#fff5da')+t(0,8,ok?'退回多的 10 元':'應找 10 元',23))
+if(i===5)return g(400,164,outlined(r(-121,-85,242,170,cream))+r(-110,-75,220,120,'#a1e6ff')+o(65,-42,21,21,'#ffdb50')+p('M-110 15Q-46 -51 12 0Q75 -29 110 4V47H-110Z','#8ed98b')+fx('enter .8s .6s',g(-13,-14,animal(false,true),.5))+fx('draw 1.5s',p('M-94 32Q-57 39 -42 20T40 27T98 13','none','#fff3a6',5).replace('<path','<path stroke-dasharray="400"'))+t(0,72,ok?'人物＋背景，合作完成':'我們的校園',20))
+return g(400,155,fx('enter .8s',p('M-55 22L-68 108L-22 88L0 117L18 87L65 108L53 18Z','#fb7655',ink)+outlined(o(0,0,83,83,'#ffbf27'))+o(0,0,70,70,'#ffed90')+p('M0 -60L18 -22L58 -16L29 12L36 52L0 33L-36 52L-29 12L-58 -16L-18 -22Z','#ffc333','#db8316')+t(0,9,'誠實',24)))
+}
+const say=['快走，沒人看到！','就說放在家裡！','拜託，我們快贏了！','好朋友就幫我！','可以多買餅乾！','你一個人畫的？','勇氣星集滿了！']
+const good=['我來提醒大家繞路！','我會補交作業！','是我碰到球的。','我陪你去找老師。','多了十元，還給您。','小安也有畫！','我敢說實話！']
+const rethink=[['碎片還在地上！','','球碰到了什麼？'],['','真的寫完了嗎？','弟弟會被誤會。'],['這樣公平嗎？','腳有碰到球嗎？',''],['誰會被誤會？','','下個人借到呢？'],['這是誰的錢？','少了十元怎麼辦？',''],['','老師知道嗎？','背景是誰畫的？']]
+say.splice(6,0,'別說就有獎品！','你就戴著吧！','你也看到了吧？','玩了多久？','快轉傳！','味道怎麼樣？','我的傘呢？','幫我湊一百！','需要幫忙嗎？','是妹妹吃的嗎？')
+good.splice(6,0,'請再看這一題。','我撿到手錶了。','我沒看到經過。','我玩了半小時。','我還不確定。','我覺得有點甜。','我把傘忘在車上。','我數到九十八。','陪我練一下好嗎？','是我吃的。')
+rethink.push(['分數算對了嗎？','','原本寫了什麼？'],['失主去哪裡找？','我能送人嗎？',''],['','站旁邊就推了嗎？','我看到風了嗎？'],['看看時間。','','時鐘真的壞了？'],['老師說過嗎？','大家會相信嗎？',''],['','還想再吃嗎？','每個人口味一樣？'],['傘在家裡嗎？','','我看見了嗎？'],['','真的有一百嗎？','我記得幾下？'],['我需要幫忙嗎？','哪裡不舒服？',''],['妹妹怎麼辦？','','誤會解開了嗎？'])
+let choice=0,stage=0,state='ask',quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+function worlds(i,ok){
+if(i===16)return [background(i),""]
+const coral='#f77560',sun='#ffcc52',leaf='#50b688',sky='#73cffa',blue='#548bd2',milk='#fff9df',plum='#916cc0',wood='#b57652',night='#355073',pink='#ffacc1'
+const colors=[coral,sun,leaf,blue,pink,plum]
+const c=(x,y,d,f)=>o(x,y,d,d,f)
+const line=(d,s,w=4)=>p(d,'none',s,w)
+const move=(values,dur,body,type='translate',repeat=1,delay=0)=>quiet?body:'<g><animateTransform attributeName="transform" type="'+type+'" values="'+values+'" dur="'+dur+'s" repeatCount="'+repeat+'" begin="'+delay+'s" fill="freeze"/>'+body+'</g>'
+const shift=(x,y,d,s)=>move(x+' '+y+';0 0',d,s)
+const turn=(deg,d,s)=>move('0;'+deg+';0',d,s,'rotate',3)
+const float=(a,d,s)=>move('0 0;0 '+a+';0 0',d,s,'translate',3)
+const wrap=(s)=>'<g stroke="#493448" stroke-width="3">'+s+'</g>'
+const stripe=(x,y,w,h,f)=>r(x,y,w,h,f,0)
+const base=(a,b,h=199)=>stripe(0,0,800,300,a)+stripe(0,h,800,300-h,b)+stripe(0,h,800,7,'#55322122')
+const floor=(y=206)=>many(11,k=>line('M'+(k*80)+' '+y+'l'+(k-5)*13+' 96','#75402320',2))+line('M0 242H800M0 288H800','#75402320',2)
+const clouds=many(4,k=>g(k*226,48+k%2*27,shift(-46,0,5,o(0,0,65,16,'#ffffffbd')+c(-18,-12,24,'white')+c(13,-9,19,'white'))))
+const hills=many(18,k=>o(k*49,174,47,38+k%3*13,k%2?'#67bc8e':'#80ce87'))
+const tree=(x,y,s=1)=>g(x,y,r(-10,-115,20,125,wood)+c(0,-128,58,leaf)+c(-34,-102,42,'#65c174')+c(31,-95,46,'#84ce66')+c(17,-147,9,sun)+c(-36,-104,8,coral),s)
+const flags=line('M0 3Q400 89 800 3',night,3)+many(19,k=>g(k*43,4+Math.sin(k*.17)*43,turn(8,1.4,p('M-16 0H16L0 32Z',colors[k%6]))))
+const pane=(x,y,w,h)=>r(x-6,y-6,w+12,h+12,milk)+r(x,y,w,h,sky)+p('M'+x+' '+(y+h)+'l'+w+' -'+h+'v25l-'+(w-35)+' '+(h-25)+'Z','#ffffff47')+stripe(x+w/2-3,y,6,h,milk)+stripe(x,y+h*.5,w,6,milk)
+const bun=(x,y,col)=>g(x,y,c(0,0,20,col)+o(-7,-7,4,7,'#fff9')+line('M0 20q12 23 1 40',wood,2))
+const bloom=(x,y,f)=>g(x,y,line('M0 0v34',leaf,6)+o(-9,21,11,6,leaf)+many(6,k=>c(10*Math.sin(k*1.047),10*Math.cos(k*1.047),8,f))+c(0,0,7,sun))
+const clock=g(0,0,wrap(c(0,0,34,milk))+many(12,k=>c(Math.sin(k*.524)*26,Math.cos(k*.524)*26,2,night))+line('M0 0l-14 -9',night)+move('0;120',3,line('M0 0V-21',coral,3),'rotate')+c(0,0,4,night))
+const shelf=(x,y,items)=>g(x,y,r(-5,0,220,11,wood)+items)
+const frame=(x,y,w,h)=>r(x-7,y-7,w+14,h+14,wood)+r(x,y,w,h,milk)
+const light=(x,y)=>g(x,y,line('M0 -80V0',night,4)+p('M-32 25Q0 -30 32 25Z',sun)+o(0,25,31,7,milk))
+const heart=p('M0 18C-52 -12 -12 -33 0 -13C12 -33 52 -12 0 18',coral,'#b24b51',2)
+const check=wrap(c(0,0,24,leaf))+line('M-12 0l8 9 16-19','white',6)
+let bg='',front='',after=''
+switch(i){
+case 0:
+ bg=base('#bde9ff','#f9d2a3')+clouds+hills+stripe(0,166,800,34,'#f9efcf')+many(5,k=>r(6+k*192,-12,24,197,'#fff9e2'))+stripe(0,0,800,18,'#fcba75')+floor()+many(5,k=>bloom(39+k*185,142,colors[k]))
+ front=many(5,k=>g(339+k*42,261,move((98-k*42)+' -54;'+(36-k*16)+' -112;0 0',.68,turn(64,1.2,p('M0 0Q-5 -25 21 -17Q19 2 0 0','#379c58')),'translate',1,1.21)))
+ after=g(394,269,shift(-156,0,1,wrap(r(-97,-10,194,20,sun))+many(6,k=>p('M'+(-90+k*31)+' 8l12 -16h14l-12 16Z',night))))
+ break
+case 1:
+ bg=base('#c3e7db','#e7b885')+floor()+many(2,k=>pane(12+606*k,27,168,135))+r(213,9,379,166,wood)+r(222,18,361,148,'#347c70')+g(267,60,clock,.9)+line('M337 46h146M340 68h113','#ffffff88',3)+r(493,157,42,8,milk)
+ front=g(290,195,move('0 0;13 -35;26 0;44 -15;59 0',1.25,turn(12,1,wrap(r(-24,-11,48,22,pink))+r(-23,-10,17,20,blue))))
+ after=g(520,135,shift(0,-110,.74,wrap(r(-36,-37,72,79,milk))+r(-36,-37,72,17,coral)+g(0,5,check)))
+ break
+case 2:
+ bg=base('#93dbff','#7ccf85',164)+clouds+stripe(0,92,800,80,blue)+many(3,k=>many(29,j=>g(j*29,97+k*26,float(-7,.64+j%4*.14,c(0,0,10,colors[(j+k)%6])))))+stripe(0,161,800,13,milk)+many(4,k=>stripe(0,178+k*35,800,18,'#fff2'))+line('M0 224H800M400 224L358 300',milk,6)+flags
+ front=g(260,220,move('0;32;-12;0',.55,wrap(p('M-30 -21H-5L1 -9L28 -5Q40 10 25 15H-31Z',blue))+r(-32,9,65,9,milk),'rotate'))
+ after=g(509,138,turn(24,.8,wrap(p('M0 0V-53L43 -39L0 -22Z',sun))))
+ break
+case 3:
+ bg=base('#eabba1','#b7d6cb')+floor()+many(3,j=>many(4,k=>shelf(k*212,60+j*63,many(10,l=>g(l*21,0,r(0,-40-l%3*6,17,41+l%3*6,colors[(l+j+k)%6],3)+stripe(0,-15,17,4,milk))))))+light(266,27)
+ front=g(276,196,move('0 -77;14 -42;-4 4;12 40;0 70',1.75,turn(23,1.4,p('M-9 -23H9V24L0 16L-9 24Z',coral)+c(0,-12,4,sun))))
+ after=g(393,257,shift(133,0,.86,wrap(r(-58,-15,116,30,'#ffdfa0',15))+many(5,k=>c(k*16-32,0,3,wood))))
+ break
+case 4:
+ bg=base('#ffe8bd','#a1ded7')+floor()+many(2,k=>shelf(14+k*562,144,many(5,j=>g(j*42,0,r(9,-64,16,23,blue)+r(2,-49,31,50,colors[j])+r(2,-36,31,20,milk)))))+many(16,k=>r(k*50,-20,50,83,k%2?coral:milk,20))+r(290,88,215,94,night)
+ front=g(289,158,shift(0,-85,.75,wrap(r(-32,-52,64,82,sun))+many(3,k=>c(k*15-17,-14+k%2*14,12,wood))))
+ after=g(274,171,move('0 0;0 19;0 62',1,wrap(r(-32,-46,64,74,milk))+t(0,3,'10元',22)))
+ break
+case 5:
+ bg=base('#ffe4b8','#efc099')+floor()+many(5,k=>g(47+k*163,36,frame(0,0,116,103)+c(37,33,21,colors[k])+p('M6 98L50 47L72 73L96 51L111 98Z',colors[(k+2)%6])))+line('M0 13H800',wood,3)+many(5,k=>r(99+k*163,8,11,39,coral))
+ front=g(476,208,move('-150 0;-118 -18;-87 0;-53 -19;0 0',1.52,'<g transform="rotate(35)">'+wrap(r(-6,-87,12,74,coral)+p('M-8 -19H8Q11 -4 0 7Q-10 1 -8 -19',leaf))+'</g>'))
+ after=g(400,260,shift(0,60,.6,r(-121,-34,242,55,milk)+t(0,2,'小狐狸 ＋ 小安',24)))
+ break
+case 6:
+ bg=base('#c8e8fa','#e2cc9a')+floor()+many(3,k=>g(k*278,23,frame(0,0,236,150)+r(0,0,236,150,'#c4946e')+many(3,j=>g(j*76+5,20,r(0,0,68,91,[pink,milk,'#bde5ec'][j])+c(33,4,6,coral)+many(4,h=>r(10,h*13+23,47,4,'#634a3466'))))))
+ front=g(498,150,move('-162 -7;-46 28;-46 28;0 0',1.6,wrap(line('M23 26l39 43',wood,14)+c(0,0,38,'#96edff33'))+line('M-27 -7q0 -13 15 -18','white',5)))
+ after=g(494,111,shift(0,-105,.55,check))
+ break
+case 7:
+ bg=base('#ade7fc','#9ad47a',159)+clouds+hills+tree(110,190)+tree(728,204,1.2)+p('M0 198Q440 150 800 205V300H0Z','#e9906f')+many(3,k=>line('M0 '+(217+k*40)+'q370 -49 800 7',milk,4))
+ front=g(301,201,move('54 15;36 2;0 0;-14 3',1.35,turn(85,.86,p('M-22 0Q0 -29 23 0Q0 22 -22 0',sun)+line('M-20 0H26',wood,2))))
+ after=g(402,187,shift(0,130,1,wrap(p('M-93 -8H93L83 79H-83Z','#ffe294'))+r(-99,-12,198,19,wood)+t(0,52,'失物招領',28)))
+ break
+case 8:
+ bg=base('#ffe4be','#bdddec')+many(15,k=>stripe(54*k,0,25,200,'#fff3'))+pane(227,13,338,133)+many(4,k=>r(k*201,172,197,38,colors[k]))+o(400,245,352,48,'#f6ae97')+o(400,245,326,41,'#ffd89a')
+ front=g(277,216,move('44 -110;44 -12;20 -29;0 0',1.56,move('0;180',1.5,wrap(p('M-22 13L0 -21L22 13Z',coral)),'rotate')))
+ after=g(282,129,float(-8,1.1,wrap(o(0,0,35,24,milk))+c(0,0,14,blue)+c(0,0,8,night)))
+ break
+case 9:
+ bg=base('#75689f','#ce91a4')+pane(59,17,267,144)+r(64,20,257,137,night)+c(237,58,29,milk)+c(247,47,27,night)+many(10,k=>g(79+k*24,34+k%3*43,spark,.44))+r(455,91,280,135,leaf)+r(447,170,298,48,'#8ae0be')+g(720,63,clock)
+ front=g(509,137,move('0 0;0 -12;0 0',.4,turn(14,.38,wrap(c(0,0,29,sun))+line('M0 -17V0L14 6',night)+c(-25,-24,10,coral)+c(25,-24,10,coral)),'translate',4))
+ after=g(400,169,shift(0,-70,.75,r(-96,-47,192,94,night)+c(0,0,29,milk)+c(10,-9,26,night)))
+ break
+case 10:
+ bg=base('#adc8ff','#ddd4ff')+many(12,k=>g(k*73,67+k%3*41,r(-32,-24,64,48,colors[k%6],15)+many(3,j=>c(j*15-15,0,4,milk))))+many(4,k=>line('M0 '+(215+24*k)+'h800','#fff7',3))
+ front=g(518,138,move('-149 65;-38 45;0 0',1.42,wrap(p('M-41 -5L27 -24L3 27L-6 7Z',milk))+line('M-6 7L23 -21',blue,3)))
+ after=g(511,145,shift(0,78,.86,wrap(r(-44,-51,88,102,milk))+r(-33,-38,66,10,blue)+g(0,11,check)))
+ break
+case 11:
+ bg=base('#ffd9df','#faedcc')+many(4,k=>g(k*208,16,r(0,0,191,111,'#fffcf4')+r(12,11,167,87,'#a5d9d6')+many(4,j=>g(j*39+21,91,r(0,-43,30,43,colors[j])+r(0,-47,30,10,milk)))))+stripe(0,145,800,49,wood)+many(16,k=>stripe(k*50,199,25,101,'#ff956d40'))+many(3,k=>stripe(0,199+40*k,800,20,'#ff956d40'))
+ front=many(3,k=>g(351+49*k,106,move('0 11;-5 -5;6 -22',1.57,line('M0 0q-10 -10 0 -17t0 -15',milk,6),'translate',2)))
+ after=g(483,159,shift(75,-72,1,turn(18,1,heart)))
+ break
+case 12:
+ bg=base('#b4d1e6','#809dab',169)+many(12,k=>r(k*72,50+k%3*24,66,137,'#91b5c7'))+stripe(0,210,800,90,'#c2d6dd')+many(7,k=>stripe(k*120,189,61,6,milk))+g(230,140,shift(-500,0,2.8,wrap(r(0,-79,333,111,sun)+c(54,35,22,night)+c(282,35,22,night))+many(5,k=>r(12+64*k,-66,54,52,blue))+r(1,4,331,9,coral)+c(54,35,10,milk)+c(282,35,10,milk)))+many(42,k=>g(k*21,k*47%198,move('0 -65;-21 75',.95,line('M0 0l-4 14','#ffffffab',3),'translate',4)))
+ after=g(504,179,shift(52,0,.75,wrap(r(-26,-49,52,98,night))+r(-19,-40,38,65,leaf)+c(0,36,5,milk)+line('M-9 -26q-8 25 17 30',milk,8)))
+ break
+case 13:
+ bg=base('#8fdbff','#ffd593')+clouds+many(4,k=>g(k*205,94,r(0,0,198,105,'#f9f1d8')+many(5,j=>r(10+37*j,14,26,60,blue))))+stripe(0,174,800,26,leaf)+flags+line('M0 255H800M285 200L243 300M515 200L557 300',milk,5)
+ front=g(276,166,wrap(r(-26,-38,52,74,milk))+many(3,k=>move('0 -9;0 0',.2,line('M'+(k*12-12)+' -14v28',blue,6),'translate',1,k*.68)))
+ after=g(515,189,shift(0,-64,1,wrap(r(-38,-49,76,98,milk))+r(-22,-55,44,14,night)+t(0,9,'98',31)+g(0,30,check,.56)))
+ break
+case 14:
+ bg=base('#615198','#e3a571')+floor()+many(5,k=>g(245+k*78,60+k%2*39,spark,.78))+many(2,k=>g(800*k,0,'<g transform="scale('+(k?-1:1)+' 1)">'+shift(105,0,1.6,p('M0 0H245Q234 81 71 136L123 222H0Z','#ac385a')+p('M0 0H193Q148 91 45 124L65 221H0Z','#e15a63'))+'</g>'))+move('-130 0;0 0',1.5,p('M358 0H442L562 245H238Z','#fff5c147'))+o(400,244,162,23,'#fff5c18c')
+ after=g(493,154,shift(91,-30,.8,wrap(r(-50,-38,99,76,milk))+t(0,9,'大家好',24)))
+ break
+case 15:
+ bg=base('#f3cc96','#f8cfb1')+many(16,k=>stripe(50*k,0,18,190,'#fff3'))+pane(26,15,237,146)+shelf(554,139,many(4,k=>g(20+k*44,-26,r(0,-4,35,30,colors[k])+line('M34 0q21 10 0 20',milk))))+light(287,19)+o(400,243,314,48,'#f19983')
+ front=g(295,170,wrap(r(-32,-46,64,100,'#d1f2fcde'))+move('0 0;-8 -33;-21 -19',1.1,wrap(r(-36,-54,72,16,coral)))+many(4,k=>c(-18+k*11,42-k%2*5,4,wood)))
+ after=g(509,147,move('0 66;0 -16;0 0',1.1,heart+g(28,-28,heart,.49)))
+ break
+}
+return [bg,ok?after:front]
+}
+
+function drawOutcome(i,j,ok){
+ const red='#ff866e',blue='#79ccf3',green='#72d9ac',gold='#ffd456',white='#fffef7',brown='#bf8052',L=(d,c=ink,w=4)=>p(d,'none',c,w)
+ function motion(s,v,d=1.25,b=0,type='translate'){
+ if(quiet)return s
+ return '<g'+(b?' opacity="0"':'')+'><animateTransform attributeName="transform" type="'+type+'" values="'+v+'" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'+(b?'<animate attributeName="opacity" values="0;1" begin="'+b+'s" dur=".12s" fill="freeze"/>':'')+s+'</g>'
+ }
+ const paths={drop:'0 -75;0 0;0 -14;0 0',hop:'-106 22;-55 -34;0 0',pass:'-150 0;-70 -12;0 0',back:'137 0;70 12;0 0',fall:'-55 -85;-15 -60;0 0',rise:'0 70;0 -6;0 0',shake:'0 0;-12 0;11 0;-7 0;6 0;0 0',fly:'-130 56;-65 -18;0 0',sink:'0 -100;10 -60;0 0',wind:'-190 14;-120 -25;-48 9;0 0',drag:'-12 0;7 0;-9 0;3 0;0 0'}
+ function at(x,y,s,a='',k=1,b=0,d=1.3){
+ let z=a==='pop'?motion(s,'0;1.14;1',.48,b,'scale'):a==='tilt'?motion(s,'-28;21;-14;8;0',d,b,'rotate'):a?motion(s,paths[a]||a,d,b):s
+ return g(x,y,z,k)}
+ const tag=(s,c=white,w=Math.max(56,s.length*25+22))=>outlined(r(-w/2,-20,w,40,c,16))+t(0,9,s,24)
+ const dot=(s,c=gold)=>outlined(o(0,0,24,24,c))+t(0,10,s,29),q=dot('？'),alert=dot('！',red),yes=outlined(o(0,0,24,24,green))+L('M-11 0l8 9 15-19',ink,6)
+ const paper=(s,c=white)=>outlined(r(-46,-59,92,118,c,9))+r(-33,-45,66,11,blue)+t(0,7,s,29)+L('M-29 26h58M-29 40h37','#b6b7ac',6)
+ const book=outlined(r(-55,-38,110,85,blue)+r(-51,-44,51,82,white)+r(0,-44,51,82,white))+many(3,h=>L('M-41 '+(-23+h*17)+'h29m23 0h29','#b4c5ce'))
+ const box=(s,c=gold)=>outlined(r(-65,-28,130,68,c,9)+r(-70,-35,140,14,c))+t(0,20,s,25)
+ const clock=outlined(o(0,0,46,46,white))+many(4,h=>g(36*Math.sin(h*1.571),36*Math.cos(h*1.571),o(0,0,3,3,ink)))+L('M0 0l18 12',ink,6)+motion(L('M0 0v-30',red,6),'0;270',2,0,'rotate')
+ const bits=(s,x,y,a,k=1,n=3)=>many(n,h=>at(x+h*37*k,y+h%2*10,s,a,k,.26*h))
+ const star=outlined(p('M0-33L10-11 34-9 17 8 22 32 0 20-22 32-17 8-34-9-10-11Z',gold,ink))
+ const shine=(x,y)=>many(3,h=>at(x+h*40,y-(h%2)*18,star,'pop',.38,.82+h*.15))
+ const streak=L('M-42-12h64q21 0 12-15M-55 4h104M-28 20h54q18 0 12 12','#568fb1',6)
+ const [caption,scene]=(()=>{
+ const shards=p('M-56 0l21-30 20 30zM-9 3l26-25 18 23zM42 2l14-18 9 17z',red,ink)
+ const torn=book+L('M18-43l15 21-14 12 11 17',red,6)
+ const ball=outlined(o(0,0,34,34,white))+p('M0-15l15 11-6 18h-18l-6-18zM-32 0l10 7-4 14zM32 0l-10 7 4 14zM-10-31h20L0-23z',ink)
+ const cookie=outlined(o(0,0,31,31,'#efb367'))+many(5,h=>o(Math.cos(h*1.26)*17,Math.sin(h*1.26)*17,5,5,'#734636'))
+ const watch=outlined(r(-18,-75,36,150,brown))+g(0,0,clock,.77)
+ const pad=outlined(r(-71,-49,142,98,'#425769',12))+r(-61,-39,122,71,blue)+o(0,40,4,4,white)
+ const cake=outlined(r(-37,-5,74,44,red))+p('M-40 0Q-52-20-22-25Q0-65 21-25Q52-20 40 0Z',white,ink)+outlined(o(0,-40,10,10,red))
+ const umbrella=L('M0-13v59q0 22 19 8')+p('M-60 0Q0-100 60 0Q30-14 0 0Q-30-14-60 0',blue,ink)
+ const mic=L('M0 54v-77M-26 54h52',ink,8)+outlined(o(0,-28,19,26,'#8197ae'))
+ const blocks=at(-43,53,tag(' ',red),'fall',.87)+at(10,55,tag(' ',blue),'drop',.84)+at(65,50,tag(' ',gold),'tilt',.9)
+ const coin=dot('10'),score=paper('98'),msg=tag('消息',blue)
+ switch(i*3+j){
+ case 0:return ['碎片還留在路中央',at(-33,45,shards,'drop')+bits(o(0,0,10,17,brown),5,-38,'hop',.92)]
+ case 1:return ['大家看見警示，繞路走',at(0,55,shards)+at(0,-5,alert,'rise',.8)+many(7,h=>at(-119+h*39,37-101*Math.sin(h*.524),o(0,0,8,10,green),'pop',1,.3+h*.21))]
+ case 2:return ['老師還不知道事情經過',at(0,40,shards)+at(-57,-30,tag('自己倒？'),'tilt')+at(90,-21,q,'pop',1.2,.86)]
+ case 3:return ['約好了補交時間',at(-73,0,paper('補交'),'pass')+at(61,0,clock,'pop',1,.55)+at(107,36,yes,'hop',.9,.85)]
+ case 4:return ['到了明天，還是空白',at(-78,0,clock)+at(53,0,paper('　'),'back')+at(91,32,q,'pop',1,1)]
+ case 5:return ['弟弟平白被懷疑',at(-74,-5,paper('？'),'shake')+at(58,0,tag('弟弟',blue),'rise')+at(83,-44,q,'drop',.8,.75)]
+ case 6:return ['拿到球，判決卻不公平',L('M0-85v170',brown)+at(-83,18,ball,'135 0;70 -62;0 0')+at(75,-16,q,'tilt',1.25,.8)]
+ case 7:return ['裁判還缺關鍵線索',at(-67,30,ball,'drag')+at(56,-26,tag('沒看清'),'tilt')+at(50,32,q,'pop',1,.65)]
+ case 8:return ['裁判知道球碰到腳了',at(51,38,outlined(r(-39,-26,81,45,red,17)))+at(-25,23,ball,'-93 -64;10 0;0 0')+at(30,-47,tag('碰到腳',green),'pop',1,1)]
+ case 9:return ['破掉的書還沒處理',at(0,25,torn,'tilt')+at(0,-53,tag('原本就破？'),'pop',1,.66)]
+ case 10:return ['兩個人一起說清楚',at(0,15,torn)+at(-97,-42,tag('我陪你',green),'pass',.83)+at(95,-42,tag('謝謝'),'back',.95,.55)]
+ case 11:return ['下一位讀者會翻到破頁',at(0,57,r(-143,0,286,16,brown))+at(0,10,torn,'sink')+at(83,-32,alert,'pop',1,.99)]
+ case 12:return ['分了錢，帳還是少十元',at(0,-40,tag('少 10 元',red),'pop',1,.89)+at(-86,29,dot('5'),'86 0;0 0')+at(86,29,dot('5'),'-86 0;0 0')]
+ case 13:return ['零錢換成了餅乾',at(90,-29,coin,'pass')+at(-72,24,cookie,'back',1.3,.34)]
+ case 14:return ['多出的十元回到錢箱',at(64,28,box('錢箱',green))+at(68,-34,coin,'fly')+at(-69,4,yes,'pop',1.25,1)]
+ case 15:return ['兩位小畫家都被看見',at(0,-15,paper('★',gold),'drop',.9)+at(-69,52,tag('我',green),'pass')+at(69,52,tag('小安',blue),'back')]
+ case 16:return ['老師只看見一個名字',at(-71,0,paper('我'),'rise')+at(70,17,tag('謝謝'),'tilt')+at(72,-35,tag('小安？'),'pop',.85,.81)]
+ case 17:return ['小安畫的部分被漏掉了',at(-68,0,paper('★'))+at(60,20,outlined(r(-52,-7,104,14,gold)),'tilt')+at(66,-35,tag('只拿筆？'),'pop',.87,.88)]
+ case 18:return ['獎牌上的分數多了五分',at(-70,0,paper('+5'),'shake')+at(64,6,star,'drop',1.55)+at(107,-42,q,'pop',.84,.92)]
+ case 19:return ['老師重新核對分數',at(-40,0,paper('+5'))+at(15,0,outlined(o(0,0,38,38,green+'66'))+L('M26 26l44 43',ink,11),'68 -49;-55 0;0 0')+at(101,-30,yes,'pop',1,1.26)]
+ case 20:return ['原來的答案看不清了',at(-25,0,paper('？'))+at(-25,-3,r(-29,-21,58,38,white),'pop',1,.64)+at(78,16,outlined(r(-29,-18,58,36,red)),'-100 -30;-129 -18;-75 -17;-130 -15;0 0')]
+ case 21:return ['失主還在找手錶',at(-81,0,watch,'back')+at(63,0,tag('在哪裡？'),'pop',1,.88)]
+ case 22:return ['手錶到了朋友手中',at(-74,-15,tag('失主？'),'tilt')+at(66,0,watch,'pass')]
+ case 23:return ['失物箱多了地點線索',at(52,-25,watch,'hop',.68)+at(52,43,box('失物箱',green))+at(-79,-10,tag('拾獲地點'),'pop',.87,.95)]
+ case 24:return ['沒看見，就先不猜',blocks+at(0,-37,tag('我沒看到',green),'rise')]
+ case 25:return ['小安被大家指責',blocks+at(0,-16,tag('小安'),'shake')+at(-92,-47,alert,'hop',.85)+at(92,-47,alert,'back',.85,.44)]
+ case 26:return ['風吹倒的？還沒有證據',blocks+at(14,-29,streak,'wind')+at(104,-28,q,'pop',1,1)]
+ case 27:return ['時間已經過了半小時',at(-62,0,pad,'tilt',.92)+at(78,0,clock)+at(-62,3,tag('30 分',gold),'pop',1,.94)]
+ case 28:return ['時間到，平板收好了',at(-77,-13,clock)+at(65,12,pad,'sink',.83)+at(65,47,box('收納',green))]
+ case 29:return ['時鐘還在走呢',at(0,0,pad,'shake',1.38)+at(0,-5,clock,'pop',.94,.31)]
+ case 30:return ['未確認的話傳得更遠',at(-76,-33,tag('老師說？'),'pop')+bits(msg,0,31,'fly',.85,1)+at(93,-30,msg,'hop',.85,.63)]
+ case 31:return ['刪了訊息，別人已有副本',at(-95,0,dot('×',red),'pop',1,1.2)+many(3,h=>at(20+h*29,-52+h*53,msg,'pass',1,h*.3))]
+ case 32:return ['先查公告，再決定怎麼說',at(-73,0,msg,'drag')+at(53,0,paper('公告'),'back')+at(100,29,yes,'pop',1,1.1)]
+ case 33:return ['朋友知道你的真實口味',at(0,17,cake,'rise')+at(-90,-37,tag('很香',green),'pop',1,.62)+at(87,-37,tag('有點甜'),'pop',1,1.22)]
+ case 34:return ['又多了三塊甜蛋糕',many(3,h=>at(-95+h*95,15,cake,'hop',.94,h*.39))]
+ case 35:return ['其他同學還沒說感想',at(0,30,cake)+many(3,h=>at(-85+h*85,-46,q,'drop',1.16,h*.22))]
+ case 36:return ['家裡找不到雨傘',at(-69,0,tag('家裡'),'shake')+at(60,0,umbrella,'tilt')+at(68,4,q,'pop',1,1)]
+ case 37:return ['公車公司有線索可查',at(-81,-1,umbrella,'rise',.86)+at(65,0,box('公車',blue)+o(-42,42,14,14,ink)+o(42,42,14,14,ink),'back')+at(49,-57,tag('聯絡中',green),'pop',.9,.73)]
+ case 38:return ['沒有證據，卻懷疑別人',at(-74,5,umbrella,'shake')+at(63,0,tag('誰拿的？'),'drop')+at(66,53,q,'pop',.8,1)]
+ case 39:return ['九十八下，每一下都算數',at(-60,0,score,'hop')+at(67,9,tag('加油！',green),'pop',1.16,.88)+shine(25,-38)]
+ case 40:return ['紀錄多了兩下',at(-69,0,score)+at(59,0,paper('100',gold),'pass')+at(99,-40,dot('+2',red),'pop',1,1)]
+ case 41:return ['沒核對就填了一百下',at(-72,-19,q,'tilt',1.3)+at(45,0,paper('100'),'back',1,.59)]
+ case 42:return ['緊張的心情沒說出口',at(-64,5,mic,'shake')+at(56,-26,tag('不怕'),'pop')+at(58,31,tag('緊張…',gold),'rise',1,.87)]
+ case 43:return ['隊友臨時接手上臺',at(62,0,mic,'pass')+at(-64,0,tag('換我？'),'tilt',1,.87)]
+ case 44:return ['一起練，開頭說出來了',at(0,23,mic)+at(-79,-47,tag('大家好',green),'pass')+at(79,-47,tag('一起來'),'back',1,.44)]
+ case 45:return ['時間過去，妹妹仍被誤會',at(-70,0,clock)+at(61,0,tag('妹妹？'),'shake',1,.83)]
+ case 46:return ['說出真相，解開誤會',at(0,35,cookie,'pop')+at(-73,-35,tag('是我吃的'),'pass')+at(71,-35,tag('對不起',green),'pop',1,1)]
+ case 47:return ['補了餅乾，誤會還在',at(72,9,cookie,'hop',1.35)+at(-58,-6,tag('是妹妹？'),'tilt',1,.76)]
+ }
+ })()
+ const actors=g(157,168,animal(false,ok),.84)+g(642,169,animal(true,ok),.82)
+ const board=r(234,82,332,195,'#44343124',32)+r(234,75,332,195,'#fff9e9',32)+o(400,238,136,12,'#eadfc8')
+ const title=outlined(r(198,10,404,55,ok?'#c6f6da':'#fff1be',25))+t(400,47,caption,27)
+ film.innerHTML='<svg viewBox="0 0 800 300" role="img" aria-label="'+caption+'" stroke-linecap="round" stroke-linejoin="round">'+worlds(i,ok)[0]
+ +actors+board+'<g transform="translate(400 172)"><clipPath id="artClip"><rect x="-164" y="-95" width="328" height="190" rx="30"/></clipPath><g clip-path="url(#artClip)">'+scene+'</g></g>'+title+'</svg>'+(!quiet?'<button onclick="illustrate()">↻ 重播</button>':'')
+}
+function render(){
+cueGame()
+ if(stage<data.length && state!=='ask')return drawOutcome(stage,choice,state==='win')
+let i=stage,ok=state==='win'||i===data.length,left=ok||state==='retry',words=state==='retry'?rethink[i][choice]:ok?good[i]:say[i]
+let bubble=g(left?291:504,48,outlined(r(-158,-32,316,59,'white',24))+p(left?'M-87 25l-25 25l55-25':'M87 25l25 25l-55-25','white',ink,3)+p('M-92 24h184','none','white',6)+t(0,7,words,27))
+const [place,motionArt]=worlds(i,ok)
+film.innerHTML='<svg viewBox="0 0 800 300" role="img" aria-label="'+words+'" stroke-linecap="round" stroke-linejoin="round">'+place+g(175,163,animal(false,ok))+g(623,166,animal(true,ok),.94)+eventArt(i,ok)+motionArt+fx('enter .4s '+(ok?'.2':state==='retry'?'.15':'1.35')+'s',bubble)+(ok?many(6,j=>g(95+j*121,87+j%2*24,fx('bob 1s 4',spark)))+(!quiet?many(42,j=>g((j*137)%800,0,fx('rain '+(1.6+j%5*.25)+'s '+j%7*.11+'s',r(0,0,9,17,['#ff8d56','#ffc83f','#429fd1','#36bb91'][j%4],2)))):''):'')+'</svg>'+(!quiet?'<button style="'+(left?'right:2%;left:auto':'')+'" onclick="illustrate()">↻ 重播</button>':'')
+}
+
+ return {data,draw(k,j,m){quiet=m;stage=k;choice=j;state=j<0?'ask':j===data[k][10]?'win':'retry';render()}}
+ })(),}
+const $=id=>document.getElementById(id),abc='ABC',mode=$('mode'),subject=$('subject'),modal=$('modal'),teams=['🦁 勇敢獅','🐰 愛心兔','🐘 智慧象','🐼 快樂熊','🦊 誠實狐','🐬 互助豚','🐯 努力虎','🐝 勤勞蜂']
+const questions=[
+'擋住螞蟻的路，會讓我們看漏什麼？|試過一次還搬不動，可以改用什麼方法？|怎麼知道哪一趟要先走？|怎麼把收拾分成三個小步驟？|如果沒人叫你，什麼能提醒你起床？|下課很短，怎樣兼顧值日和玩耍？|怎麼判斷嫩芽現在需要多少水？|吃完飯，怎麼讓下一位用餐的人更方便？|腳痛時，休息和放棄有什麼不同？|開學前還有十天，你會怎麼安排閱讀？|如果穀粒濕了，冬天會遇到什麼困難？|怎麼確認遠足用品沒有漏帶？|你會怎樣向老師確認番茄成熟了？|少收幾粒，累積一週會差多少？|怎麼分工才不會讓組員臨時趕工？|今天放學後，你想先做哪件小事？',
+'朋友催你快走時，你能怎麼回應？|忘記作業後，你能做什麼來補救？|說實話可能輸球，你會怎麼跟隊友說？|怎麼支持朋友，也讓破書得到處理？|多找的錢已經分掉了，還能怎麼補救？|如何讓大家知道每個人的貢獻？|分數可能降低，為什麼還值得核對？|失主現在可能在哪裡找手錶？|沒看到的事情，要怎麼向大家說明？|還想玩時，怎麼遵守時間約定？|怎樣查證消息才不會讓同學白擔心？|怎麼說出真實感受又尊重做蛋糕的人？|弄丟借來的東西，第一步可以找誰？|多寫兩下，對其他參賽者有什麼影響？|說出緊張後，希望隊友怎麼幫你？|怎麼向妹妹道歉才能讓她知道你願意負責？'].map(s=>s.split('|'))
+let drawCount=1,repeat=false;let k=0,i=0,d,j=-1,phase=0,m=0,answers=[],votes=[],rows=[],names=teams.slice(),count=4,team=0,roster=Array.from({length:30},(_,x)=>x+1+'號').join(' '),used=[],voice=false,still=matchMedia('(prefers-reduced-motion:reduce)').matches,seconds=30,end=0,interval,paused=0,toast,round=1,claimed=new Set(),frames={},spin
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>',row=s=>'<div class=row>'+s+'</div>',task=s=>'<div class=task>'+s+'</div>',opts=(arr,x)=>arr.map((a,h)=>'<option value="'+h+'" '+(x===h?'selected':'')+'>'+esc(a)+'</option>').join('')
+const topic=()=>subject.selectedIndex?'誠實':'勤勞',sum=(idx=-1)=>rows.reduce((a,r)=>a+(idx<0||r.team===idx?r.points:0),0)
+function tell(s){clearTimeout(toast);$('notice').textContent=s;toast=setTimeout(()=>$('notice').textContent='',2800)}
+function dialog(h,s){$('heading').textContent=h;$('content').innerHTML=s;if(!modal.open)modal.showModal()}
+function stopReading(){window.speechSynthesis?.cancel()}
+function say(s,force=false){if(!voice&&!force)return;if(!window.speechSynthesis)return tell('此裝置不支援語音朗讀');stopReading();let u=new SpeechSynthesisUtterance(s),v=speechSynthesis.getVoices();u.lang='zh-TW';u.rate=.93;u.voice=v.find(x=>/Yating/i.test(x.name))||v.find(x=>/zh[-_]TW/i.test(x.lang))||null;speechSynthesis.speak(u)}
+function readStory(){say(d[1]+'。'+d[3]+[0,1,2].map(x=>'。'+abc[x]+'。'+d[4+2*x]).join(''),true)}
+function sync(){document.body.classList.toggle('still',still);$('audio').textContent='自動朗讀 '+(voice?'開':'關');$('motion').textContent='動畫 '+(still?'關':'開');$('total').textContent='🌳 '+sum()+' 星'}
+function record(event,detail,points=0,id=-1){rows.push({time:new Date().toLocaleTimeString('zh-TW'),topic:topic(),level:k+1,title:d[1],mode:mode.value,event,detail,team:id,name:id<0?'全班':names[id],points});sync()}
+function credit(event,detail,pts,id=-1){let key=[round,i,k,m,event,id].join('/'),earned=!claimed.has(key);record(event,detail,earned?pts:0,id);claimed.add(key);return earned}
+function illustrate(){library[subject.value].draw(k,j,still)}
+function activate(){
+ m=mode.selectedIndex;i=subject.selectedIndex;document.body.classList.toggle('single',m===1)
+ for(let f of Object.values(frames)){f.hidden=true;f.contentWindow.postMessage('character:pause','*')}
+ if(m===1){let a=subject.value;if(!frames[a]){let f=frames[a]=document.createElement('iframe');f.title=topic()+'個人闖關';f.src=a+'.html';$('games').append(f)}frames[a].hidden=false}
+ $('level').innerHTML=opts(library[subject.value].data.map((a,h)=>'第 '+(h+1)+' 關 · '+a[1]),k);jump(k)}
+function jump(x){stopReading();resetTimer();k=Math.max(0,Math.min(15,x));d=library[subject.value].data[k];$('level').value=k;$('prev').disabled=!k;$('next').disabled=k===15;j=-1;phase=0;answers=[];votes=[];$('title').textContent=d[1];$('story').textContent=d[3];$('prompt').textContent='💬 '+questions[i][k];sync();if(m!==1){illustrate();panel();if(voice)readStory()}}
+mode.onchange=activate;subject.onchange=()=>{location.hash=subject.value;k=0;activate()};$('level').onchange=()=>jump(+$('level').value)
+function choices(fn,sel=-1){return '<div>'+[0,1,2].map(h=>btn('<b>'+abc[h]+'</b>'+d[4+h*2],fn+'('+h+')','pick '+(h===sel?'on':''))).join('')+'</div>'}
+function choose(h){if(m===7&&phase<2){tell('請先完成小組接力，再選答案。');return}answers[phase]=h;if(m===3&&phase<2)phase++;panel()}
+function step(){phase++;panel()}
+function reveal(h){
+ j=h;let win=j===d[10],earned=win?credit('答對',abc[j],1,m===4?team:-1):false
+ if(!win)record('再想想',abc[j],0,m===4?team:-1)
+ illustrate();panel();say((win?(earned?'獲得一顆'+(i?'勇氣':'勤勞')+'星！':'答對了！'):'停一下，再想想。')+d[5+2*j]);if(earned)tell('⭐ '+(m===4?names[team]:'全班')+' ＋1 星');$('film').scrollIntoView({block:'nearest'})}
+function panel(){
+ let html='<h2>'+mode.value+'</h2>',a=answers[phase],go=a==null?'':btn('公布 '+abc[a]+' 的結果 →','reveal('+a+')','primary')
+ if(j>=0){let win=j===d[10];html=(votes.length?chart():'')+'<h2>'+(win?'⭐ 做到了！':'💭 停一下，再想想')+'</h2><small>'+abc[j]+' · '+d[4+2*j]+'</small>'+task(d[5+2*j])+(win?'<p>一起說「'+d[11]+'」</p>':'')+row([0,1,2].map(h=>btn('看 '+abc[h]+' 結果','preview('+h+')',h===j?'on':'')).join(''))+'<hr>'+row(btn('重新討論','jump(k)')+btn(k===15?'看成果':'下一關 →',k===15?'stats()':'advance()','primary'))}
+ else if(m===2)html+=poll()
+ else if(m===6)html+=verse()
+ else if(m===5&&phase<3){let h=(phase+(answers[4]||0))%3;html+='<div class=stage><span class=actor>'+['🧒','🧑','🦉'][h]+'</span><h2>'+['主角','同伴','觀察員'][h]+'</h2>'+['用第一人稱說出你遇到的困難。','回應主角，提出一個做法並演出來。','描述剛才的做法會影響誰。'][h]+'<br>'+questions[i][k]+'</div>'+task('第 '+(phase+1)+' 幕 · 三人輪流上場')+row(btn('交換角色','answers[4]=((answers[4]||0)+1)%3;phase=0;panel()')+btn(phase===2?'一起選結局':'下一幕','step()','primary')+btn('讀任務',"say(document.querySelector('.stage').innerText,true)"))}
+ else{
+ if(m===0)html+='<small>先請學生發表，再選擇一項公布後果。</small>'+row(btn('提示卡','step()')+(phase?btn('收起提示','phase=0;panel()'):''))+(phase?task(phase===1?'想一想「'+d[2]+'」和這個決定有什麼關係？':questions[i][k]+' 試著說出兩種不同的後果。'):'')
+ if(m===3)html+=task(phase<2?['第一位同學先選，再交給同伴。','第二位同學獨立選擇。'][phase]:'第一位選 '+abc[answers[0]]+'，第二位選 '+abc[answers[1]]+'。互相說明理由後，再選共同答案。')
+ if(m===4)html+=row(names.slice(0,count).map((n,h)=>btn(esc(n)+' · '+sum(h),'team='+h+';answers=[];panel()',team===h?'on':'')).join(''))+task(esc(names[team])+' 作答，答對加一星。')
+ if(m===7)html+=task(['第一組找出問題，說出主角的困難。','第二組預測每種選擇的後果。','第三組整理意見，帶全班選出答案。'][phase])+(phase<2?btn('交給下一組','step()','primary'):'')
+ html+=choices('choose',a)+(m===7&&phase<2?'':go)
+ }
+ $('panel').innerHTML=html}
+function advance(){if(m===4)team=(team+1)%count;jump(k+1)}
+function preview(h){j=h;illustrate();panel();say(d[5+2*h])}
+function poll(){return (votes.length?chart():'')+(votes.length<2?'<p>請老師輸入討論'+(votes.length?'後':'前')+'的舉手票數</p>'+[0,1,2].map(h=>'<label class=pick><b>'+abc[h]+'</b><span style="flex:1">'+d[4+h*2]+'</span><input id=v'+h+' type=number min=0 max=999 value=0></label>').join('')+btn('結束投票並顯示比例','submitPoll()','primary'):'')+(votes.length?task('討論後，請老師選擇要公布的結果。')+row([0,1,2].map(h=>btn('公布 '+abc[h],'reveal('+h+')')).join('')):'')}
+function submitPoll(){let a=[0,1,2].map(h=>$('v'+h).valueAsNumber);if(a.some(x=>!Number.isInteger(x)||x<0||x>999)||!a.some(Boolean))return tell('每項請輸入 0 至 999 的整數，至少一票');votes.push(a);record(votes.length===1?'討論前':'討論後','A、B、C 票數 '+a.join(' / '));panel()}
+function chart(){return '<small>🟨 討論前　🟩 討論後</small>'+[0,1,2].map(h=>{let pc=votes.map(a=>Math.round(a[h]*100/a.reduce((x,y)=>x+y))+'%');return '<div>'+abc[h]+'　'+pc.join(' → ')+'　'+d[4+h*2]+'</div><div class=bar>'+pc.map((x,v)=>'<i class="'+(v?'':'before')+'" style="width:'+x+'"></i>').join('')+'</div>'}).join('')}
+function passage(){return i?['口吐真言','永遠堅立','舌說謊話','只存片時']:k<4?['懶惰人哪','你去察看','螞蟻的動作','就可得智慧']:k<9?['螞蟻沒有元帥','沒有官長','沒有君王']:['尚且在夏天','預備食物','在收割時','聚斂糧食']}
+function verse(){let v=passage(),bank=v.map((s,h)=>h).sort((a,b)=>(a*3+k)%7-(b*3+k)%7);if(bank.every((x,h)=>x===h))bank.reverse()
+ return '<small>箴言 '+(i?'12:19':'6:'+(k<4?6:k<9?7:8))+' · 依序點選詞卡，接力完成經文</small>'+task(answers.map(h=>v[h]).join('，')||'請選第一張詞卡')+row(bank.filter(h=>!answers.includes(h)).map(h=>btn(v[h],'word('+h+')')).join(''))+(phase?task('完成！請說說這節經文和「'+d[1]+'」有什麼關係。')+btn('回到故事作答','mode.selectedIndex=0;activate()','primary'):'')+row(btn('聽經文',"say(passage().join('，'),true)")+btn('重新排列','jump(k)'))}
+function word(h){if(h!==answers.length)return tell('再聽一次，想想下一句。');answers.push(h);say(passage()[h]);if(answers.length===passage().length){phase=1;if(credit('經文接力','完成',2))tell('經文接力 ＋2 星')}panel()}
+function resetTimer(){clearInterval(interval);end=paused=0;$('clock').className='';$('clock').textContent='⏳ '+seconds+' 秒'}
+function timerPanel(){dialog('⏳ 思考時間','<label>秒數 <input type=number id=sec min=1 max=3600 value="'+seconds+'"></label>'+row([10,20,30,60].map(x=>btn(x+' 秒',"$('sec').value="+x)).join(''))+'<hr>'+row(btn('開始計時','startTime()','primary')+(end?btn('暫停','paused=Math.max(1,Math.ceil((end-Date.now())/1000));clearInterval(interval);end=0;document.getElementById(\'clock\').textContent=\'暫停 · \'+paused+\' 秒\';modal.close()'):paused?btn('繼續','startTime(paused)'):'')+btn('重設','resetTimer();modal.close()')))}
+function startTime(left){if(!left){if(!$('sec').reportValidity()||!+$('sec').value)return;seconds=+$('sec').value}resetTimer();modal.close();end=Date.now()+1000*(left||seconds);function tick(){let x=Math.ceil((end-Date.now())/1000);$('clock').textContent=x>0?'⏳ '+x+' 秒':'時間到！';if(x<=0){clearInterval(interval);end=0;$('clock').className='done';tell('時間到，請分享你的想法。')}}interval=setInterval(tick,150);tick()}
+function settings(){dialog('老師控制面板','<small>請在投影前設定。以空格或換行分隔座號，略過請假者。重新整理會清空本次課堂。</small><label>抽籤名單<textarea id=people>'+esc(roster)+'</textarea></label><label>組數 <select id=groups onchange="groupFields()">'+opts([2,3,4,5,6,7,8],count-2)+'</select></label><div id=fields></div><hr>'+row(btn('儲存設定','save()','primary')+btn('查看成果','stats()')+btn('新課堂','newClass()'))+'<p class=muted>個人闖關使用遊戲內的朗讀與計分設定。其餘模式共用課堂紀錄。</p>');$('fields').innerHTML=names.map((x,h)=>'<label>第 '+(h+1)+' 組 <input maxlength=16 id=n'+h+' value="'+esc(x)+'"></label>').join('');groupFields()}
+function groupFields(){[...$('fields').children].forEach((e,h)=>e.hidden=h>=+$('groups').value+2)}
+function save(){count=+$('groups').value+2;team=Math.min(team,count-1);names=names.map((x,h)=>$('n'+h).value.trim()||teams[h]);if(roster!==$('people').value){used=[];roster=$('people').value}modal.close();if(m===4)panel()}
+function newClass(){if(confirm('清空課堂紀錄、得星及已抽名單？請先匯出成果。')){rows=[];claimed.clear();used=[];team=0;round++;modal.close();jump(0)}}
+function wheel(){clearTimeout(spin);let pool=[...new Set(roster.split(/[\s,，、]+/).filter(x=>x&&(repeat||!used.includes(x))))],n=pool.length,deg=360/n
+ dialog('🎡 分享轉盤 · 剩 '+n+' 位',n?'<label>抽出 <select id=amount onchange="drawCount=this.selectedIndex+1">'+opts([1,2,3,4,5,6],drawCount-1)+'</select> 位　<input type=checkbox '+(repeat?'checked':'')+' onchange="repeat=this.checked;wheel()"> 允許再次抽中</label><div class=pointer>▼</div><div id=disc class=wheel style="background:conic-gradient('+pool.map((x,h)=>['#ffda77','#9ddbd2','#ffb693','#b9dafa'][h%4]+' '+h*deg+'deg '+(h+1)*deg+'deg').join(',')+')">'+pool.map((x,h)=>'<b style="transform:translate(-50%,-50%) rotate('+(h+.5)*deg+'deg) translateY(-97px) rotate(90deg)">'+esc(n>36?'·':x.slice(0,4))+'</b>').join('')+'</div><div id=draw>'+row(btn('抽一位','roll()','primary')+btn('重抽全部','used=[];wheel()'))+'</div>':'已無可抽座號。'+btn('允許重複','repeat=true;wheel()')+btn('重新抽籤','used=[];wheel()')+btn('設定名單','settings()'))
+ window.roll=()=>{let h=Math.floor(Math.random()*n);$('draw').textContent='抽籤中…';$('disc').style.transform='rotate('+(1440-(h+.5)*deg)+'deg)';spin=setTimeout(()=>{if(!$('draw')||!modal.open)return;let rest=pool.filter((_,a)=>a!==h),chosen=[pool[h]];while(rest.length&&chosen.length<drawCount)chosen.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);used.push(...chosen);$('draw').innerHTML=task(esc(chosen.join('、'))+'，請分享你的想法，也可以找同伴或跳過。<br>'+questions[i][k])+btn('下一位','wheel()');say(chosen.join('、')+'，'+questions[i][k])},still?0:2650)}}
+modal.onclose=()=>clearTimeout(spin)
+const badges=['勇氣','分享','鼓勵','進步','合作']
+function prize(){dialog('🏅 鼓勵與頒獎','<label>得獎者 <select id=winner>'+opts(['全班',...names.slice(0,count)],m===4?team+1:0)+'</select></label><label>個人座號（選填） <input id=seat maxlength=15></label>'+row(badges.map((s,h)=>btn(s+' ＋'+(h===4?3:2),'award('+h+')')).join('')))}
+function award(h){let id=+$('winner').value-1,who=(id<0?'全班':names[id])+' '+$('seat').value,pts=h===4?3:2;record('頒獎',who+' '+badges[h],pts,id);dialog('恭喜你！','<div style="text-align:center"><span class=actor>🏅</span><h2>'+esc(who)+'</h2>'+task(badges[h]+'徽章 ＋'+pts+' 星')+btn('看看品格樹','tree()')+'</div>');say('恭喜'+who+'獲得'+badges[h]+'徽章')}
+function tree(){let x=sum(),steps=[0,10,25,50,75,100,150],a=steps.filter(v=>x>=v).length-1
+ dialog('🌳 全班品格樹 · '+x+' 星','<svg class=tree viewBox="0 0 300 205">'+(a===6?['#fc9987','#ffe484','#87debb'].map((c,h)=>'<path d="M10 165 A140 140 0 0 1 290 165" fill="none" stroke="'+c+'" stroke-width="10" transform="translate(0 '+h*10+')"/>').join(''):'')+'<ellipse cx="150" cy="205" rx="205" ry="45" fill="#90d68d"/><ellipse cx="150" cy="175" rx="14" ry="8" fill="#926344"/><g>'+(a?'<path stroke="#8b5a38" stroke-width="12" d="M150 174v-'+(a===1?30:a===2?66:97)+'"/>'+Array.from({length:a===1?2:a===2?5:11},(_,h)=>'<circle cx="'+(150+Math.cos(h*2.4)*(a===1?14:16+h*5))+'" cy="'+((a===1?136:a===2?103:84)+Math.sin(h*2.4)*(a===1?5:10+h*3))+'" r="'+(a===1?14:30)+'" fill="'+['#3d996b','#5bb970','#86cf63'][h%3]+'"/>').join(''):'')+(a>=4?Array.from({length:9},(_,h)=>'<text x="'+(99+h%3*44)+'" y="'+(64+Math.floor(h/3)*29)+'" font-size="20">'+(a===4?'🌸':h%2?'🍎':'🍊')+'</text>').join(''):'')+'</g></svg>'+task(['小種子','發芽','長葉','茁壯','開花','結果','彩虹果園'][a]+(a<6?' · 再 '+(steps[a+1]-x)+' 星就升級':' · 全班一起完成了！'))+btn('頒發鼓勵徽章','prize()','primary'))}
+function stats(){let wins=rows.filter(x=>x.event==='答對').length,retry=rows.filter(x=>x.event==='再想想').length;dialog('課堂成果 · '+sum()+' 星',task('答對 '+wins+' 次　再想想 '+retry+' 次　紀錄 '+rows.length+' 筆')+row(btn('匯出 CSV','csv()','primary')+btn('品格樹','tree()'))+'<p>'+names.slice(0,count).map((x,h)=>esc(x)+' '+sum(h)+' 星').join('　')+'</p>'+rows.slice().reverse().map(x=>'<hr><small>'+x.time+' · '+x.topic+' '+x.level+' · '+esc(x.name)+'</small><div>'+esc(x.event+' '+x.detail)+'　+'+x.points+'</div>').join(''))}
+function csv(){let str=['時間,主題,關卡,題目,模式,活動,內容,組別編號,組名,星星',...rows.map(r=>Object.values({...r,team:r.team+1}).map(x=>'"'+String(x).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+str],{type:'text/csv;charset=utf-8'}));a.download='品格課堂成果.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+if(location.hash==='#honesty')subject.value='honesty'
 activate()
-</script>
-</body></html>
+</script></html>
