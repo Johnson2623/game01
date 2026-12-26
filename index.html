@@ -5,7 +5,7 @@ footer{padding-top:16px}dialog{color:inherit;width:min(570px,94%);max-height:90d
 .bar{background:#e7eee9;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:17px;background:#47b18e;transform-origin:left;animation:grow .7s ease-out}.bar i.before{background:#e3ae44;height:9px}.wheel{position:relative;width:260px;height:260px;border:7px solid #154b40;border-radius:50%;margin:12px auto 20px;transition:transform 2.6s cubic-bezier(.12,.61,.12,1)}.wheel b{position:absolute;left:50%;top:50%;font-size:15px}.pointer{text-align:center;color:#c34c38;font-size:32px;line-height:20px}.stage{background:linear-gradient(100deg,#983941 10%,#502747 10%,#502747 90%,#983941 90%);color:white;text-align:center;padding:17px 12%;border-radius:18px}.actor{display:inline-block;font-size:48px;animation:arrive .55s ease-out}.tree{width:100%;background:#def4ff;border-radius:18px}.tree g{transform-origin:150px 174px;animation:grow .8s}.tree circle{animation:arrive .8s;transform-box:fill-box;transform-origin:center}#notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;color:white;background:#164c40;border-radius:16px;padding:12px 18px;pointer-events:none}#notice:empty{display:none}
 @keyframes grow{from{transform:scaleX(.1)}}@keyframes arrive{from{opacity:0;transform:translateY(15px) scale(.65)}}.still *{animation:none!important;transition:none!important}
 @media(max-width:900px){article{grid-template-columns:1fr}strong{width:100%}nav{gap:6px}nav>*:not(strong),button,select{font-size:15px;padding:7px}section{padding:14px}p,.pick{font-size:18px}.tools{gap:7px}.pick{padding:9px}h1{font-size:23px}nav select{flex:1}nav .sun{width:auto}}
-</style>
+.seats{margin:7px 0;gap:5px}.seats button,.seats input{padding:6px 9px}.seats input[type=number]{width:74px;text-align:center}.seats button{min-width:38px}@media(max-width:480px){.seats input[type=number]{width:54px;padding:5px 1px}.seats button{padding:6px 4px;min-width:32px}.seats{gap:3px}.wheel{max-width:100%;height:auto;aspect-ratio:1}}</style>
 <header><nav><strong>🌱 品格互動學習樂園 <span>2.0</span></strong>
 <select id=subject aria-label=品格主題><option value=diligence>勤勞品格教育遊戲</option><option value=honesty>誠實品格教育遊戲</option></select>
 <select id=mode aria-label=教學模式><option>老師引導</option><option>個人闖關</option><option>全班投票</option><option>雙人合作</option><option>分組競賽</option><option>角色扮演</option><option>經文挑戰</option><option>全班合作</option></select>
@@ -882,10 +882,34 @@ function timerPanel(){dialog('⏳ 思考時間','<label>秒數 <input type=numbe
 function startTime(left){if(!left){if(!$('sec').reportValidity()||!+$('sec').value)return;seconds=+$('sec').value}resetTimer();modal.close();end=Date.now()+1000*(left||seconds);function tick(){let x=Math.ceil((end-Date.now())/1000);$('clock').textContent=x>0?'⏳ '+x+' 秒':'時間到！';if(x<=0){clearInterval(interval);end=0;$('clock').className='done';tell('時間到，請分享你的想法。')}}interval=setInterval(tick,150);tick()}
 function settings(){dialog('老師控制面板','<small>請在投影前設定。以空格或換行分隔座號，略過請假者。重新整理會清空本次課堂。</small><label>抽籤名單<textarea id=people>'+esc(roster)+'</textarea></label><label>組數 <select id=groups onchange="groupFields()">'+opts([2,3,4,5,6,7,8],count-2)+'</select></label><div id=fields></div><hr>'+row(btn('儲存設定','save()','primary')+btn('查看成果','stats()')+btn('新課堂','newClass()'))+'<p class=muted>個人闖關使用遊戲內的朗讀與計分設定。其餘模式共用課堂紀錄。</p>');$('fields').innerHTML=names.map((x,h)=>'<label>第 '+(h+1)+' 組 <input maxlength=16 id=n'+h+' value="'+esc(x)+'"></label>').join('');groupFields()}
 function groupFields(){[...$('fields').children].forEach((e,h)=>e.hidden=h>=+$('groups').value+2)}
-function save(){count=+$('groups').value+2;team=Math.min(team,count-1);names=names.map((x,h)=>$('n'+h).value.trim()||teams[h]);if(roster!==$('people').value){used=[];roster=$('people').value}modal.close();if(m===4)panel()}
-function newClass(){if(confirm('清空課堂紀錄、得星及已抽名單？請先匯出成果。')){rows=[];claimed.clear();used=[];team=0;round++;modal.close();jump(0)}}
+function save(){count=+$('groups').value+2;team=Math.min(team,count-1);names=names.map((x,h)=>$('n'+h).value.trim()||teams[h]);if(roster!==$('people').value){used=[];roster=$('people').value;customRoster=null;customHistory=[];seatCount=Math.max(1,Math.min(100,new Set(roster.split(/[\s,，、]+/).filter(Boolean)).size))}modal.close();if(m===4)panel()}
+function newClass(){if(confirm('清空課堂紀錄、得星及已抽名單？請先匯出成果。')){rows=[];claimed.clear();used=[];customHistory=[];team=0;round++;modal.close();jump(0)}}
+let seatCount=30,customRoster=roster,customHistory=[]
+function useSeats(value){
+ if(customRoster===null){
+   customRoster=roster
+   customHistory=used
+   used=[]
+ }
+ seatCount=Math.max(1,Math.min(100,Math.round(Number(value)||seatCount)))
+ roster=Array.from({length:seatCount},(_,h)=>(h+1)+'號').join(' ')
+ wheel()
+}
+function restoreRoster(){
+ roster=customRoster
+ used=customHistory
+ customRoster=null
+ wheel()
+}
+function seatPanel(){
+ const custom=customRoster===null
+ const step=delta=>'<button type=button aria-label="'+(delta<0?'減少':'增加')+Math.abs(delta)+'人" '+((delta<0?seatCount===1:seatCount===100)?'disabled':'')+' onclick="useSeats(seatCount+('+delta+'))">'+(delta<0?'－':'＋')+(Math.abs(delta)===5?'5':'')+'</button>'
+ const toggle='<label style="margin:0"><input type=checkbox '+(custom?'':'checked')+' onchange="if(this.checked)useSeats(seatCount);else restoreRoster()"> 自動產生座號</label>'
+ return '<div class="chip">'+row(toggle+(custom?'使用自訂名單':'1～'+seatCount+' 號'))+(custom?'<small>勾選後可調整人數，取消勾選可恢復原名單。</small>':
+ '<form class="row seats" onsubmit="event.preventDefault();useSeats(this.elements.sizeField.value)">'+step(-5)+step(-1)+'<input aria-label="全班人數" name=sizeField type=number min=1 max=100 required value="'+seatCount+'"> 人'+step(1)+step(5)+'<button class=primary>套用</button></form>')+'</div>'
+}
 function wheel(){clearTimeout(spin);let pool=[...new Set(roster.split(/[\s,，、]+/).filter(x=>x&&(repeat||!used.includes(x))))],n=pool.length,deg=360/n
- dialog('🎡 分享轉盤 · 剩 '+n+' 位',n?'<label>抽出 <select id=amount onchange="drawCount=this.selectedIndex+1">'+opts([1,2,3,4,5,6],drawCount-1)+'</select> 位　<input type=checkbox '+(repeat?'checked':'')+' onchange="repeat=this.checked;wheel()"> 允許再次抽中</label><div class=pointer>▼</div><div id=disc class=wheel style="background:conic-gradient('+pool.map((x,h)=>['#ffda77','#9ddbd2','#ffb693','#b9dafa'][h%4]+' '+h*deg+'deg '+(h+1)*deg+'deg').join(',')+')">'+pool.map((x,h)=>'<b style="transform:translate(-50%,-50%) rotate('+(h+.5)*deg+'deg) translateY(-97px) rotate(90deg)">'+esc(n>36?'·':x.slice(0,4))+'</b>').join('')+'</div><div id=draw>'+row(btn('抽一位','roll()','primary')+btn('重抽全部','used=[];wheel()'))+'</div>':'已無可抽座號。'+btn('允許重複','repeat=true;wheel()')+btn('重新抽籤','used=[];wheel()')+btn('設定名單','settings()'))
+ dialog('🎡 分享轉盤 · 剩 '+n+' 位',seatPanel()+(n?'<label>抽出 <select id=amount onchange="drawCount=this.selectedIndex+1">'+opts([1,2,3,4,5,6],drawCount-1)+'</select> 位　<input type=checkbox '+(repeat?'checked':'')+' onchange="repeat=this.checked;wheel()"> 允許再次抽中</label><div class=pointer>▼</div><div id=disc class=wheel style="background:conic-gradient('+pool.map((x,h)=>['#ffda77','#9ddbd2','#ffb693','#b9dafa'][h%4]+' '+h*deg+'deg '+(h+1)*deg+'deg').join(',')+')">'+pool.map((x,h)=>'<b style="transform:translate(-50%,-50%) rotate('+(h+.5)*deg+'deg) translateY(-97px) rotate(90deg)">'+esc(n>36?'·':x.slice(0,4))+'</b>').join('')+'</div><div id=draw>'+row(btn('開始抽籤','roll()','primary')+btn('重抽全部','used=[];wheel()'))+'</div>':'已無可抽座號。'+btn('允許重複','repeat=true;wheel()')+btn('重新抽籤','used=[];wheel()')+btn('設定名單','settings()')))
  window.roll=()=>{let h=Math.floor(Math.random()*n);$('draw').textContent='抽籤中…';$('disc').style.transform='rotate('+(1440-(h+.5)*deg)+'deg)';spin=setTimeout(()=>{if(!$('draw')||!modal.open)return;let rest=pool.filter((_,a)=>a!==h),chosen=[pool[h]];while(rest.length&&chosen.length<drawCount)chosen.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);used.push(...chosen);$('draw').innerHTML=task(esc(chosen.join('、'))+'，請分享你的想法，也可以找同伴或跳過。<br>'+questions[i][k])+btn('下一位','wheel()');say(chosen.join('、')+'，'+questions[i][k])},still?0:2650)}}
 modal.onclose=()=>clearTimeout(spin)
 const badges=['勇氣','分享','鼓勵','進步','合作']
