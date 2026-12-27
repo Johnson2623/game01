@@ -703,7 +703,22 @@ function retire(node,src){
 function resetFx(){
  retire(fxBus);fxBus=ctx.createGain();fxBus.connect(master)
 }
+let quiet5=false;
+if(parent!==window){
+ ;(power.closest('details')||by('deck')).style.display='none'
+ by('loud').min=0
+ const send5=()=>parent.postMessage({solo5:'start'},'*')
+ document.addEventListener('click',send5,true)
+ window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.kind!=='mix5')return
+ quiet5=e.data.mute
+ loud.value=Math.round(e.data.vol*100)
+ if(quiet5)stopRead()
+ })
+ send5()
+}
 function musicSwitch(){
+ if(parent!==window)return
  retire(bed,loop);bed=loop=null;clearTimeout(restore)
  if(!enabled||!musicOn.checked)return
  bed=ctx.createGain();bed.gain.value=0;bed.connect(master)
@@ -727,7 +742,7 @@ function runAudio(on){
 function result(kind){
  let src=ctx.createBufferSource();src.buffer=compose(kind);src.connect(fxBus);src.start()
 }
-function cueGame(preview){
+function cueGame(preview){if(parent!==window)return
  if(!enabled)return
  resetFx();fxBus.gain.value=slider.value/100
  let kind=preview||(stage===data.length?'final':state)
@@ -789,7 +804,7 @@ biblePlay.onclick=readBible
 function stopRead(){
  bibleReading=false;biblePlay.textContent='▶ 聽經文'
 
- readID++;reading=false;clearTimeout(delayID)
+ readID++;reading=false;if(parent!==window)parent.postMessage({solo5:'read',on:false},'*');clearTimeout(delayID)
  player.onended=player.onerror=null;player.pause()
  if(sysVoice){sysVoice.onend=sysVoice.onerror=null;sysVoice=null;speechSynthesis.cancel()}
  marked?.classList.remove('speaking');marked=null
@@ -817,6 +832,8 @@ function narrate(wait=0,list=scriptForScene()){
  if(voiceOverride===null&&!speaker.value&&"speechSynthesis" in window)findVoices()
  stopRead()
  const id=readID
+ if(quiet5)return
+ if(parent!==window)parent.postMessage({solo5:'read',on:true},'*')
  reading=true;duck();again.disabled=false;readNow.textContent='■ 停止'
  by('warning').textContent=''
  let pos=0
@@ -895,7 +912,8 @@ main.innerHTML=d?'<div class="bar">換作是你，會怎麼做？<button onclick
 scrollTo(0,0);pageVoice()}
 function pick(j){
 let d=data[n],ok=j===d[10]
-choice=j;state=ok?"win":"retry";render();story.innerHTML='<p>你的選擇 ・ '+d[4+j*2]+'</p>';if(ok){n++;stars.textContent='⭐ '+(n-first)+' / '+total;track.children[n-first-1].style.background='#ffbb35'}
+if(parent!==window)parent.postMessage({solo5:ok?'win':'retry'},'*')
+ choice=j;state=ok?"win":"retry";render();story.innerHTML='<p>你的選擇 ・ '+d[4+j*2]+'</p>';if(ok){n++;stars.textContent='⭐ '+(n-first)+' / '+total;track.children[n-first-1].style.background='#ffbb35'}
 main.innerHTML='<section><div id=feedbackTitle>'+(ok?'⭐ 獲得一顆勤勞星！':'💭 停一下，再想想')+'</div><p>'+d[5+j*2]+'</p><span id=inPractice>'+['第 6 節 · 仔細察看，從小事學智慧。','第 7 節 · 沒有人催，我也能主動做。','第 8 節 · 把握時間，預備並收好成果。','第 6 到 8 節 · 察看、主動、預備，今天就實踐。'][stage<4?0:stage<9?1:stage<15?2:3]+'</span>'+(ok?'換你說說看<blockquote>「'+d[11]+'」</blockquote>':'')+'</section><button class=go onclick="show()">'+(ok?n===last?'領取徽章':'下一關 →':'再選一次 ↻')+'</button>'
 window.scrollTo(0,Math.max(0,film.offsetTop-52));pageVoice()}
 window.addEventListener('message',e=>{
