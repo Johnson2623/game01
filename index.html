@@ -15,6 +15,25 @@ html{overflow-anchor:none}.caption button,#start3{transform:none!important;trans
 .showTV #modal:not(.ai4){margin:auto 0 auto auto;width:min(520px,94vw);height:100dvh;max-height:100dvh;border-radius:24px 0 0 24px}.showTV #modal[open]:not(.ai4){animation:slide41 .2s ease-out}@keyframes slide41{from{transform:translateX(100%)}}.showTV #notice{bottom:auto;top:9%;font-size:1.3em}.showTV #modal select{max-width:100%}#prep41 .row button{font-size:16px}
 </style><style id=style41>#unit42,.mirror42{--deep:#134e40;--accent:#ffe09a;--mist:#e3f2df;position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 0 20%,var(--mist),transparent 52%),#fffbee;color:var(--deep);font:650 18px/1.45 system-ui,sans-serif;overflow:auto;z-index:38}
 #unit42.blue42,.mirror42.blue42{--deep:#164b68;--accent:#ffdf88;--mist:#d6effa}
+.cover42.hallHome{gap:.55vh;padding:1vh 0;width:min(94%,190vh);font-size:clamp(16px,min(1.6vw,2.62vh),48px)}
+.hallHome .body42{padding:.65em 1em;grid-template-columns:29% 1fr}
+.hallHome .art42{max-height:18vh}
+.hallHome .body42 h2{margin:0;font-size:1em}
+.hallHome .body42 .lines42{font-size:calc(1.14em * var(--scale42,1));line-height:1.48}
+.hallHome .apply42{padding:.35em}
+.cover42.hallHome h1{font-size:1.56em}
+.hallHome .unitStatus:empty{display:none}
+.cover42 .hallTitle{display:flex;align-items:center;gap:1em;margin:0;font-size:1.23em}
+.hallTitle:before,.hallTitle:after{content:"";flex:1;border-top:2px solid #b2cfbd}
+.hallGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vh .8em}
+.hallGrid button{display:flex;align-items:center;gap:.62em;min-height:9.5vh;text-align:left;border:1px solid var(--edge);background:linear-gradient(115deg,var(--wash),white);box-shadow:0 3px var(--edge);padding:.35em .9em;transition:transform .15s}
+.hallGrid button:hover,.hallGrid button:focus-visible{outline:3px solid #176555;transform:translateY(-2px)}
+.hallGrid i{font:normal 2.35em/1.15 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.hallGrid b{font-size:1.14em;line-height:1.22}
+.hallGrid small{display:block;font-size:.78em;font-weight:500;color:#38544e}
+.hallGrid button:after{content:"›";margin-left:auto;font-size:1.45em;color:#396958}
+@media(max-width:900px){.hallGrid button{padding:.4em;gap:.35em}.hallGrid button:after{display:none}}
+@media(max-width:700px){.hallGrid{gap:9px 6px}.hallGrid button{flex-direction:column;justify-content:center;text-align:center;padding:.5em .1em}.hallGrid small{display:none}.hallGrid b{font-size:clamp(13px,4vw,18px)}.hallHome .body42 .art42{max-height:13vh}.hallHome .body42{padding:.6em}.hallHome .body42 .lines42{font-size:calc(1em * var(--scale42,1))}}
 .cover42,.cover42 *{box-sizing:border-box}
 .cover42{width:min(94%,1480px);margin:auto;min-height:100%;padding:2.4vh 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(9px,1.8vh,23px);font-size:clamp(16px,min(1.61vw,3vh),36px)}
 .cover42 h1,.cover42 h2,.cover42 p{margin:0;line-height:1.35}
@@ -135,7 +154,7 @@ html{overflow-anchor:none}.caption button,#start3{transform:none!important;trans
 <header><nav><strong>🌱 品格互動學習樂園 <span>4.2</span><a class="manualLink" href="操作手冊.html" target="_blank" rel="noopener">操作手冊 ↗</a></strong>
 <select id=subject aria-label=品格主題><option value=diligence>勤勞品格教育遊戲</option><option value=honesty>誠實品格教育遊戲</option></select>
 <select id=mode aria-label=教學模式><option>老師引導</option><option>個人闖關</option><option>全班投票</option><option>雙人合作</option><option>分組競賽</option><option>角色扮演</option><option>經文挑戰</option><option>全班合作</option></select>
-<button class=sun onclick="settings()">⚙ 老師面板</button><button onclick="studio()">🎙 語音中心</button><button onclick="hush()">🔇 安靜</button><button id=desk4 onclick="open4()">✦ AI 工作室</button><button id=screen41 onclick="displayPanel()">📺 電視展示</button><button id=bible42 onclick="open42()">📖 主題經文</button></nav></header><div id=sub1 hidden class=caption></div>
+<button class=sun onclick="settings()">⚙ 老師面板</button><button onclick="studio()">🎙 語音中心</button><button onclick="hush()">🔇 安靜</button><button id=desk4 onclick="open4()">✦ AI 工作室</button><button id=screen41 onclick="displayPanel()">📺 電視展示</button><button id=bible42 onclick="open42()">📖 經文與遊戲大廳</button></nav></header><div id=sub1 hidden class=caption></div>
 <dialog id=unit42 aria-label="單元主題經文"></dialog><dialog id=script42 aria-label="經文設定"></dialog><div id=cert42></div><div id=games></div>
 <div hidden id=tv41></div><main><div hidden id=prep41></div><div class="row spread tools"><button class=primary onclick="switchVoice()" id=start3 title="智慧語音主持">▶ 開始主持</button><div class=row><button onclick="jump(k-1)" id=prev>←</button><select id=level aria-label=選擇關卡></select><button id=next onclick="jump(k+1)">→</button></div>
 <div class=row><button id=clock onclick="timerPanel()">⏳ 30 秒</button><button onclick="wheel()">🎡 抽籤</button><button onclick="prize()">🏅 頒獎</button><button onclick="tree()" id=total></button><button onclick="stats()">📊 成果</button></div></div>
@@ -1929,7 +1948,26 @@ function refreshRail42(){
 function top42(){
  return '<div class=top42><b>📖 品格互動學習樂園　4.2</b><div class=row42><select aria-label="選擇經文單元" onchange="switch42(this.value)">'+Object.entries(units42).map(([a,u])=>'<option value="'+a+'" '+(a===subject.value?'selected':'')+'>'+u.title+'品格教育遊戲</option>').join('')+'</select>'+btn('經文設定','control42()')+btn('⛶ 全螢幕','full41()')+'</div></div>'
 }
+function hall42(){
+ const cards=[
+ [3,'🤝','兩人討論，共同決定'],[4,'🏆','各組輪流挑戰拿星星'],[5,'🎭','三人一組，換位思考'],
+ [2,'🙋','投票後再聽聽不同想法'],[7,'🌳','各組接力解決問題'],[8,'🎡','抽一位同學來分享'],
+ [6,'📖','拼出今天的經文'],[1,'🎯','自己選關，練習作答'],[0,'👩‍🏫','跟著老師一起想']]
+ const colors=[['#daf4e8','#96cbb4'],['#fff1be','#e3bf69'],['#efe6ff','#beafe0'],['#dfefff','#9fbfe0'],['#e7f6ce','#b6d290'],['#ffe2d4','#e4ad94']]
+ return '<h2 class=hallTitle>互動遊戲大廳</h2><div class=hallGrid>'+cards.map(([id,icon,hint],z)=>{
+ const [wash,edge]=colors[z%6]
+ return '<button style="--wash:'+wash+';--edge:'+edge+'" onclick="enterHall42('+id+')"><i aria-hidden=true>'+icon+'</i><span><b>'+(id===8?'分享轉盤':mode.options[id].text)+'</b><small>'+hint+'</small></span></button>'
+ }).join('')+'</div>'
+}
+function enterHall42(id){
+ const spin=id===8,target=spin?(m===1?0:m):id
+ if(target===1&&!tv.hidden)leaveTV()
+ if(target!==m){mode.selectedIndex=target;skip42=true;try{activate()}finally{skip42=false}}
+ close42(!spin)
+ if(spin){if(tv.hidden)wheel();else setView41('wheel')}
+}
 function cover42(student=false){
+ const home=part42==='home'&&!student
  let u=unitData(),guide=part42==='guide',memory=part42==='memory',review=part42==='review',r=u.rows[line42],rows=guide?[r]:u.rows
  let label=guide?'逐節導讀':memory?'背誦挑戰':review?'課末複習':'單元主題經文'
  let action=guide?r.lesson:review?u.promise:memory?['先一起讀，再遮住關鍵字。','試著說出缺少的字詞。','看開頭，背出完整經文。','請從經文出處開始背誦。'][mask42]:u.goal
@@ -1937,10 +1975,10 @@ function cover42(student=false){
  memory?row42(['全文','填空','開頭提示','全部遮住'].map((x,h)=>'<button aria-current="'+(mask42===h)+'" onclick="mask42='+h+';change42(false)">'+x+'</button>').join(''),'verseNav42'):
  review?row42('<label>本週任務　<select onchange="week42=+this.value;paint42()">'+opts(u.tasks,week42)+'</select></label>'+btn('列印獎狀','certificate42()','sun')+btn('課堂成果','stats()')):''
  let full=student?'':row42(btn('🔊 朗讀經文','read42('+!guide+')')+btn('一起跟讀','read42('+!guide+',true)')+btn('停止','shutdown()')+(guide?'':btn('逐節導讀',"open42('guide')"))+(memory?'':btn('背誦挑戰',"open42('memory')"))+(review?'':btn('課末複習',"open42('review')"))+btn(review?'返回遊戲':j>=0?'返回本關':'開始挑戰 →','close42(true)','primary'))
- return '<div class=cover42 style="--scale42:'+cfg42.size/40+'">'+(student?'':top42())+'<h1>'+u.title+'品格教育遊戲</h1>'+
+ return '<div class="cover42 '+(home?'hallHome':'')+'" style="--scale42:'+cfg42.size/40+'">'+(student?'':top42())+'<h1>'+u.title+'品格教育遊戲</h1>'+
  '<div class=body42>'+art42(guide?r.id:u.rows[review?u.rows.length-1:0].id)+'<div><h2>'+label+'　'+ref42(rows)+'</h2>'+linesHTML42(rows,memory?mask42:0)+'</div></div>'+
  '<div class=apply42><b>'+(guide?'生活應用':review?'我的決定':memory?'背誦練習':'學習目標')+'</b>'+action+'</div>'+
- (guide?'<div class=memory42>'+r.ask+'</div>':'')+(student?(review?'<div>本週任務　'+u.tasks[week42]+'</div>':''):nav)+full+'<div class=unitStatus></div></div>'
+ (guide?'<div class=memory42>'+r.ask+'</div>':'')+(student?(review?'<div>本週任務　'+u.tasks[week42]+'</div>':''):nav)+full+'<div class=unitStatus></div>'+(home?hall42():'')+'</div>'
 }
 function row42(s,c=''){return '<div class="row42 '+c+'">'+s+'</div>'}
 function paint42(){
