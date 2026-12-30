@@ -1,0 +1,425 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><link rel=icon href="data:,"><meta name=viewport content="width=device-width, initial-scale=1"><title>慢慢說不吵架遊戲</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,820px);background:radial-gradient(#cde5da 1px,transparent 1.6px) 0 0/20px 20px,#effaf2;color:#183e41;font:bold 18px/1.6 system-ui,sans-serif}header,nav,button,.scene{display:flex;align-items:center;gap:12px}header,nav{justify-content:space-between}header{margin:4vh 0 24px}h1,#route[href="#new"]{font-size:clamp(19px,4vw,30px);margin:0;letter-spacing:1px}button{cursor:pointer;color:inherit;font:inherit;background:white;border:2px solid #214749;border-radius:17px;padding:10px 16px;box-shadow:0 4px #214749;text-align:left}button:hover{background:#fff3bd}button:active{transform:translateY(3px);box-shadow:none}header button{font-size:15px;padding:6px 12px}nav{font-size:16px}meter{flex:1}#track{display:flex;gap:6px;flex:1}i{height:11px;border-radius:20px;background:#d0e4dc;flex:1}.scene{margin:18px 0 24px;background:#fff6d9;border:2px solid;border-radius:26px;overflow:hidden;box-shadow:0 5px #214749}.scene div{padding:24px 20px 24px 0;flex:1}svg{width:36%;align-self:flex-end}h2{font-size:29px;margin:4px 0 10px}small{color:#a44421}p{margin:6px 0;font-weight:500}main button{width:100%;margin:13px 0}b{background:#c1eee0;border-radius:10px;padding:3px 12px}button:nth-of-type(2) b{background:#ffdfa9}button:nth-of-type(3) b{background:#dedaff}em{margin-left:auto;font:26px sans-serif}.go{background:#ffce50;justify-content:center}section,dialog{background:white;border:2px solid;border-radius:22px;padding:20px;color:inherit}dialog{max-width:min(90%,450px)}dialog::backdrop{background:#16393588}footer{text-align:center;margin:28px;font-size:14px}a{color:#376960}
+@media(max-width:600px){body{font-size:16px}header{margin:16px 0}header button{padding:5px 8px;font-size:13px}.scene{display:block;position:relative}.scene div{padding:16px}svg{position:absolute;width:105px;right:0;top:0}h2{font-size:21px;margin-bottom:20px}main button{padding:9px}nav{font-size:14px}}
+</style>
+<style>
+body{font-family:"Noto Sans CJK TC",system-ui,sans-serif;background-color:#f0f9f5;width:min(94%,880px)}
+header{margin:18px 0}header button{padding:5px 10px;font-size:14px}header div,.bar{display:flex;align-items:center;gap:9px}
+.scene{display:block;position:static;margin:16px 0;background:white;box-shadow:0 4px #214749}
+.scene div{padding:0}#story{padding:12px 22px 15px}#story p{margin:2px 0}h2{font-size:24px;margin:0}small{background:#ffecd9;padding:3px 10px;border-radius:16px;font-size:14px}
+svg{position:static;width:100%;display:block;overflow:hidden}
+.bar{justify-content:space-between;flex-wrap:wrap}.bar button{width:auto;margin:0;font-size:15px;padding:4px 10px;box-shadow:0 2px;border-radius:12px}
+main button{margin:10px 0;padding:8px 14px}main section{background:#fffbef;padding:13px 18px}blockquote{margin:8px 0;background:#daf5ee;border-radius:12px;padding:9px 15px}footer{margin:20px}
+#film{position:relative;background:#faedd5}#film button{position:absolute;top:4%;left:2%;border:1.5px solid;font-size:14px;box-shadow:0 2px;padding:4px 9px;border-radius:14px;background:#fffc}
+#film text{font-family:inherit;font-weight:900;fill:#253f49}
+@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.88)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes blink{50%{transform:scaleY(.08)}}
+@keyframes throwBall{0%{transform:translate(-172px,-60px) rotate(-210deg)}35%{transform:translate(-97px,-105px) rotate(-90deg)}58%{transform:translate(0,-24px)}74%{transform:translate(-28px,22px)}86%{transform:translate(-45px,-2px)}100%{transform:translate(-64px,22px) rotate(-90deg)}}
+@keyframes crash{to{transform:translate(42px,30px) rotate(74deg)}}
+@keyframes hide{to{opacity:0}}
+@keyframes kick{from{transform:translate(-176px,-35px) rotate(-280deg)}45%{transform:translate(-87px,-83px) rotate(-170deg)}}
+@keyframes flip{from{transform:scaleX(-1)}}
+@keyframes rip{to{transform:translate(18px,31px) rotate(22deg)}}
+@keyframes coin{from{transform:translate(130px,-95px) rotate(270deg)}70%{transform:translate(0,-12px)}}
+@keyframes returnCoin{to{transform:translate(148px,-55px) rotate(360deg)}}
+@keyframes draw{from{stroke-dashoffset:400}}
+@keyframes wave{50%{transform:rotate(-35deg)}}
+@keyframes rain{from{transform:translateY(-310px) rotate(-280deg)}to{transform:translateY(330px) rotate(230deg)}}
+@keyframes breathe{0%,100%{transform:scale(.6)}45%{transform:scale(1)}}
+.fx{transform-box:fill-box;transform-origin:center;animation-fill-mode:both!important}
+.still *{animation:none!important}#film button{z-index:1}.still .gone{display:none}.still .ball{transform:translate(-64px,22px)}.still .torn{transform:translate(18px,31px) rotate(22deg)}.still .returned{transform:translate(148px,-55px)}
+#calm{text-align:center}#calm svg{width:210px;margin:auto}dialog button{margin:12px auto}
+@media(max-width:600px){header{gap:4px;flex-wrap:wrap}header div{gap:5px}header button,#film button{font-size:12px;padding:3px 6px}h1,#route[href="#new"]{font-size:18px}#story{padding:10px 13px}h2{font-size:19px}small{font-size:12px}#film svg{width:120%;margin-left:-10%}.bar{gap:4px}.bar button{font-size:13px}main button{padding:9px 10px;font-size:16px;gap:8px}}
+</style>
+<header><h1>🌟 慢慢說不吵架遊戲</h1><div><button id=motion onclick="toggle()"></button><button onclick="stopRead();guide.showModal()">？玩法</button></div></header>
+<style>
+#deck{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 8px 13px;background:#d9f2e8;border-radius:18px;margin-bottom:17px;font-size:15px}
+#deck button,#deck select{background:white;color:inherit;font:inherit;border:2px solid #214749;border-radius:12px;padding:5px 9px;box-shadow:0 2px #214749;cursor:pointer}
+#deck #power{background:#ffda75}
+#deck button:hover{background:#fff4c8}
+#deck label{display:flex;align-items:center;gap:6px}
+#deck input{width:82px;accent-color:#107767}
+@media(max-width:620px){#deck{font-size:13px;gap:9px 6px}#deck button{padding:5px 7px}#deck input{width:63px}}
+</style>
+<style>
+#reader{padding:11px 14px;border:2px solid #22534c;border-radius:18px;background:#fff8dd;margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 14px;font-size:15px}
+#reader button,#reader select{padding:5px 11px;border-radius:11px;font:inherit;color:inherit;border:2px solid #24534e;background:white;box-shadow:0 2px #24534e}
+#reader #readNow{background:#ffda75}#reader label{display:flex;align-items:center;gap:5px}
+#reader input{accent-color:#126f66;width:78px}#reader input[type=checkbox]{width:17px;height:17px;margin:0}
+#reader button:disabled{opacity:.45;cursor:default}
+#reader [hidden]{display:none}
+.speaking{border-radius:12px;background:#fff2af!important;outline:3px solid #ec9e25;outline-offset:2px}
+#reader select{max-width:180px}
+@media(max-width:610px){#reader{padding:10px 4px;gap:9px 6px;font-size:13px}#reader button,#reader select{padding:5px 7px}#reader input{width:59px}}
+</style>
+<div id=reader><button id=readNow>▶ 朗讀</button><button id=again disabled>↻ 重聽</button><label><input type=checkbox id=follow>自動朗讀</label><label>語速<select id=pace><option value=".85">慢速</option><option value="1" selected>標準</option><option value="1.15">稍快</option></select></label><label>人聲<input id=loud type=range min=1 max=100 value=88></label><label id=voiceChoice hidden>聲線<select id=speaker><option value="">內建中文</option></select></label></div>
+<style>
+#deck{display:grid;grid-template-columns:repeat(4,auto);gap:10px 18px;align-items:center}
+#deck button{justify-content:center}#deck label:first-child{grid-column:span 2}
+#deck label{justify-content:space-between}
+#deck input[type=range]{width:90px}
+@media(max-width:780px){#deck{grid-template-columns:auto auto;gap:9px;font-size:13px}#deck label{justify-content:center}#deck input[type=range]{width:68px}#deck select{padding:5px}#deck label:first-child{grid-column:1/-1}#deck #power,#deck button:last-child{grid-column:auto}}
+</style><div id=deck><label>電玩音效<select id=themes></select></label><button id=power aria-pressed=false>▶ 開音效</button><label><input type=checkbox id=musicOn style="width:17px;height:17px">背景音樂</label><label>配樂音量<input type=range id=mixLevel min=0 max=100 value=32></label><label>音效音量<input id=gainLevel type=range min=0 max=100 value=55></label><button onclick="sample('win')">試聽過關</button><button onclick="sample('retry')">試聽重試</button></div><div id=warning role=status></div>
+<style>
+@keyframes topple{from{transform:translateY(-38px) rotate(38deg)}to{transform:rotate(-8deg)}}
+@keyframes drip{from{transform:translateY(-12px)}to{transform:translateY(90px);opacity:0}}
+@keyframes skip{50%{transform:scaleY(-.65)}}
+#track{gap:3px}#route span{display:inline-block;letter-spacing:1px}#route{display:block;text-align:center;font-size:15px;margin:-4px auto 10px}
+</style><div id=route>雅各書 1:19　你們各人要快快地聽，慢慢地說，慢慢地動怒。</div><style>
+#levels{margin:10px 0 14px;background:#fff;border:2px solid #24534e;border-radius:15px;padding:7px 12px;font-size:16px}
+#levels summary{cursor:pointer}#current{float:right;color:#24695d}
+#choices{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+#choices label{flex:1;min-width:190px}#choices select{display:block;width:100%;font:inherit;color:inherit;border-radius:10px;padding:7px;background:#effaf2;border:1px solid #32706c}
+#levels button{font-size:15px;padding:6px 12px;margin-bottom:6px}
+#levels p{font-size:14px}
+</style><details id=levels><summary><span id=current></span>設定關卡</summary><div id=choices><label>起始關卡<select id=fromStage></select></label><label>結束關卡<select id=toStage></select></label></div><p>選同一關即可單關練習。開始新挑戰會重新計算星星。</p><button class=go id=applyRange></button></details><nav><span id=count></span><div id=track></div><span id=stars></span></nav>
+<article class=scene><div id=film></div><div id=story></div></article>
+<dialog id=calm><h2>跟著小雲朵呼吸</h2><svg viewBox="0 0 200 200"><g class=fx style="animation:breathe 7s ease-in-out"><circle cx="100" cy="100" r="97" fill="#b9efe4"/><path d="M55 132a24 24 0 0 1 0-48a32 32 0 0 1 62-9a22 22 0 0 1 29 11a24 24 0 0 1 0 46Z" fill="white"/><path d="M66 101q6 8 12 0m43 0q6 8 12 0m-39 9q6 7 12 0" fill="none" stroke="#284950" stroke-width="4"/></g></svg><p id=cue aria-live=polite></p><button onclick="calm.close()">回去做選擇</button></dialog>
+<main aria-live=polite></main>
+<footer><a href="peace.html">開啟本單元</a><br>中文合成語音 · Sherpa-ONNX / VITS Fanchen C</footer>
+<dialog id=guide><h2>和小恩一起闖關</h2><p>按「朗讀」聽這一頁。選完答案會立即朗讀結果和說明。勾選「自動朗讀」後，換題時也會朗讀題目和選項。朗讀和電玩音效可以分開控制。</p><p>按「開音效」或選擇電玩音效，勾選「背景音樂」才會播放伴奏。背景音樂與音效可分開調整音量。試聽不會改變分數。</p><p>看動畫、讀故事，想想自己最擔心什麼。慢慢吸氣、吐氣，再選出你會怎麼做。</p><p>每關都可以重試。找到願意聽、好好說的做法，就能收集一顆星。試著大聲說出你會怎麼回答，再往下一關。</p><p>緊張時可以按「深呼吸」，跟著雲朵吸氣和吐氣。兩人一起玩時，一人扮演朋友，一人練習回答，下一關再交換。</p><button class=go onclick="guide.close()">知道了</button></dialog>
+<script src="peace.js"></script><script>
+const data=peaceData
+let first=location.hash==='#new'?6:0,last=data.length,total=last-first
+let n=first,main=document.querySelector('main')
+let choice=0,stage=0,state='ask',quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+function render(){cueGame();film.innerHTML=peacePicture(stage,state==='ask'?-1:choice,quiet)}
+function toggle(){quiet=!quiet;syncMotion();render()}
+function syncMotion(){document.body.classList.toggle('still',quiet);motion.textContent=quiet?'▶ 開動畫':'Ⅱ 關動畫'}
+let timer,finish
+function breathe(){
+clearTimeout(timer);clearTimeout(finish);stopRead();calm.showModal();if(enabled){resetFx();if(bed)ease(bed,.1*mixLevel.value/100,.2)}
+cue.textContent='慢慢吸氣……';if(follow.checked)narrate(0,[[0,'#cue',cue.textContent]])
+timer=setTimeout(()=>{cue.textContent='輕輕吐氣……';if(follow.checked)narrate(0,[[1,'#cue',cue.textContent]])},3150)
+finish=setTimeout(()=>{cue.textContent='你們各人要快快地聽。';if(follow.checked)narrate(0,[['v0','#cue',cue.textContent]])},7000)}
+syncMotion()
+
+const by=id=>document.getElementById(id)
+calm.onclose=()=>{stopRead();if(bed)ease(bed,mixLevel.value/100,.25);clearTimeout(timer);clearTimeout(finish)}
+// Key, tempo, lead, accompaniment, harmony, two melodic phrases, reward, retry.
+const sets=[
+['像素跳跳島',60,118,0,3,'15644151','1.35.653 2.5.32.. 6.81.356 5...3... 4.68.654 3.5..3.1 2.357.52 1.......','1358a','532'],
+['水晶迷宮',62,86,2,4,'16453251','8..5..3. 6...8.5. 4..6..a. 9...7... 5..3..2. 4...6.9. 7..9..5. 8.......','358ac','975'],
+['泡泡潛艇',58,100,5,1,'14251541','3..5.6.5 4.6..8.. 9..6.4.2 5...2... 3..1.3.5 7.9..5.. 6..4.2.3 1.......','15368','643'],
+['精靈森林',60,88,6,3,'41624151','6...5.4. 3..5..8. 6...3.1. 2..4..6. 8...6.4. 5..3..1. 2.3.5.7. 8.......','568ac','865'],
+['星際航行',59,104,7,0,'63146351','6.3.68.a 7..5.3.. 8.5.3.5. 6...4... 3.6.8a.c a..7.5.. 9.7.5.2. 3...1...','1589c','a75'],
+['糖果工坊',63,112,1,4,'11452151','335.3.1. 5..6.5.. 446.8.6. 7...5... 224.6.4. 3..5.8.. 9.7.5.2. 1.......','33568','542'],
+['彩虹賽道',62,126,0,1,'14516451','5.5.3568 6.4.6..8 7.5.279. 8...5... 6.6.568a 8.6.4..6 5.7.9.7. 8.......','558ac','952'],
+['天空王國',58,80,4,2,'13644251','1.3.5..8 7...5.3. 6.8.a..6 8...4... 6.4.8..6 9...6.4. 5.7.9..7 8.......','138ac','864'],
+['尋寶小隊',60,108,3,5,'16254151','1..3.5.3 6..8.6.. 2..4.6.4 5...7... 4..6.8.6 5..3.1.. 2.5..7.9 8.......','13568','653'],
+['月光解謎',61,76,4,7,'64152451','a...8.6. 4..6..8. 5...3.1. 2..5..7. 6...4.2. 8..6..4. 5..2..7. 8.......','3589a','853']
+]
+// attack, decay, harmonic strength and frequency ratios
+const timbres=[
+ [.018,.28,[1,2,3,5],[1,.18,.24,.07]],
+ [.012,.32,[1,3.98,6.1],[1,.24,.055]],
+ [.022,1.6,[1,2.007,3.01,4.19],[1,.36,.14,.05]],
+ [.014,.69,[1,2,3,4],[1,.47,.2,.08]],
+ [.042,1.45,[1,1.003,2,3.01],[1,.26,.23,.12]],
+ [.027,.44,[1,2.01],[1,.26]],
+ [.085,1.22,[1,2,3],[1,.14,.07]],
+ [.075,1.55,[1,1.005,2.002,3],[1,.38,.22,.08]]
+]
+const themes=by('themes'),power=by('power'),slider=by('gainLevel'),musicOn=by('musicOn'),mixLevel=by('mixLevel')
+sets.forEach(([name],i)=>themes.add(new Option((i+1)+' · '+name,i)))
+let ctx,master,bed,loop,fxBus,enabled=false,cache=new Map(),musicCache=null,restore
+const rate=24000
+function pitch(root,i){
+ const offsets=[0,2,4,5,7,9,11]
+ return 440*2**((root+offsets[(i+70)%7]+12*Math.floor(i/7)-69)/12)
+}
+function voice(k,f){
+ let key=k+'_'+f
+ if(cache.has(key))return cache.get(key)
+ let [a,d,ratios,weights]=timbres[k],length=Math.ceil(rate*d),v=new Float32Array(length)
+ for(let j=0;j<length;j++){
+  const t=j/rate,u=t/d
+  let phase=2*Math.PI*f*t
+  if(k===5)phase-=Math.sin(0.5*Math.PI*Math.min(1,t/.099))*3.1
+  if(k===6)phase+=.22*Math.sin(t*32)*Math.min(1,t*4)
+  let s=0
+  for(let h=0;h<ratios.length;h++)if(f*ratios[h]<7200)s+=weights[h]*Math.sin(phase*ratios[h])*Math.exp(-u*h*4)
+  const env=Math.sin(1.570796*Math.min(t/a,1))**2*Math.exp(-(k>=6?2.2:4)*u)*Math.min(1,(d-t)/.095)
+  v[j]=s*env
+ }
+ cache.set(key,v);return v
+}
+function compose(kind){
+ let [name,root,bpm,lead,back,chords,melody,win,retry]=sets[+themes.value]
+ const bg=kind==='music',final=kind==='final',good=kind!=='retry',step=30/bpm
+ const N=Math.round(rate*(bg?64*step:final?3.4:2.18))
+ let buf=ctx.createBuffer(2,N,rate),L=buf.getChannelData(0),R=buf.getChannelData(1)
+ function add(time,deg,k,vol,pan=0,len=2){
+  let v=voice(k,pitch(root,deg)),start=Math.round(time*rate),end=Math.min(v.length,Math.round(rate*len))
+  let l=Math.sqrt(1-pan),r=Math.sqrt(1+pan)
+  for(let j=0;j<end;j++){
+   let m=start+j;if(!bg&&m>=N)break
+   m%=N
+   let x=vol*v[j]*Math.min(1,(end-j)/1200)
+   L[m]+=x*l;R[m]+=x*r
+  }
+ }
+ if(bg){
+  const notes=melody.replaceAll(' ','')
+  const pulse=[[0,3,5],[0,4],[0,3,6],[0,2,5],[0,4,6],[0,3,6],[0,2,4,7],[0,4],[0,3,5,7],[0,5]][+themes.value]
+  for(let b=0;b<8;b++){
+   let base=+chords[b]-1;if(base>3)base-=7
+   let time=step*b*8
+   pulse.forEach((s,j)=>add(time+s*step,base+[0,4,2,4][j],back,.043,j%2?-.48:.4,step*3))
+   if(b%2===0||b===7)add(time+.045,base+2,7,.024,-.2)
+   for(let j=0;j<8;j++){
+    const ch=notes[8*b+j];if(ch==='.')continue
+    let i=parseInt(ch,16)-1
+    const swing=[2,5,8].includes(+themes.value)&&j%2?.13:0
+    add(time+(j+swing)*step,i,lead,j%2?.073:.092,.09,notes[8*b+j+1]==='.'?step*3:step*1.42)
+   }
+  }
+ }else{
+  const seq=good?win:retry,gap=good?.11+(120-bpm)*.001:.232
+  Array.from(seq).forEach((x,j)=>{
+   let i=parseInt(x,16)-1,t=.023+j*gap+(j===seq.length-1?.075:0)
+   add(t,i,good?lead:4,good?.16:.12,(j/(seq.length-1)-.5)*.54)
+   if(j===seq.length-1){add(t+.028,good?4:0,back,.071,-.23);if(good)add(t+.07,7,2,.069,.24)}
+  })
+  if(final)[0,2,4,7,9,11,14].forEach((x,j)=>add(1+j*.134,x,2,.105,Math.sin(j)*.6))
+ }
+ let peak=0,sum=0
+ for(let j=0;j<N;j++){
+  const l=L[j],r=R[j]
+  for(let delay of [1393,2579,4463]){
+   let m=j+delay;if(!bg&&m>=N)continue
+   L[m%N]+=r*.082;R[m%N]+=l*.082
+  }
+  if(!bg){let fade=Math.min(1,(N-j)/3000);L[j]*=fade;R[j]*=fade}
+  sum+=L[j]*L[j]+R[j]*R[j];peak=Math.max(peak,Math.abs(L[j]),Math.abs(R[j]))
+ }
+ if(!Number.isFinite(peak)||!peak)throw Error(name)
+ const scale=Math.min((bg?.31:.42)/peak,(bg?.038:.049)/Math.sqrt(sum/(2*N)))
+ for(let j=0;j<N;j++){L[j]*=scale;R[j]*=scale}
+ return buf
+}
+function ease(node,value,s=.05){let t=ctx.currentTime;node.gain.cancelScheduledValues(t);node.gain.setTargetAtTime(value,t,s)}
+function retire(node,src){
+ if(!node)return
+ ease(node,0,.025)
+ if(src)src.stop(ctx.currentTime+.18)
+ setTimeout(()=>node.disconnect(),250)
+}
+function resetFx(){
+ retire(fxBus);fxBus=ctx.createGain();fxBus.connect(master)
+}
+let quiet5=false;
+if(parent!==window){
+ ;(power.closest('details')||by('deck')).style.display='none'
+ by('loud').min=0
+ const send5=()=>parent.postMessage({solo5:'start'},'*')
+ document.addEventListener('click',send5,true)
+ window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.kind!=='mix5')return
+ quiet5=e.data.mute
+ loud.value=Math.round(e.data.vol*100)
+ if(quiet5)stopRead()
+ })
+ send5()
+}
+function musicSwitch(){
+ if(parent!==window)return
+ retire(bed,loop);bed=loop=null;clearTimeout(restore)
+ if(!enabled||!musicOn.checked)return
+ bed=ctx.createGain();bed.gain.value=0;bed.connect(master)
+ if(musicCache?.id!==themes.value)musicCache={id:themes.value,buf:compose('music')}
+ loop=ctx.createBufferSource();loop.buffer=musicCache.buf;loop.loop=true;loop.connect(bed);loop.start()
+ ease(bed,mixLevel.value/100,.26)
+}
+function runAudio(on){
+ try{
+ if(!on){
+ enabled=false;musicSwitch();retire(master);master=fxBus=null
+ }else{
+ ctx??=new (window.AudioContext||window.webkitAudioContext)()
+ ctx.resume()
+ if(!master){master=ctx.createGain();master.gain.value=reading?.115:1;master.connect(ctx.destination)}
+ enabled=true;resetFx();musicSwitch()
+ }
+ power.textContent=enabled?'Ⅱ 關音效':'▶ 開音效';power.setAttribute('aria-pressed',enabled)
+ }catch(e){by('warning').textContent='無法播放，請使用支援網頁音效的瀏覽器。';console.error(e)}
+}
+function result(kind){
+ let src=ctx.createBufferSource();src.buffer=compose(kind);src.connect(fxBus);src.start()
+}
+function cueGame(preview){if(parent!==window)return
+ if(!enabled)return
+ resetFx();fxBus.gain.value=slider.value/100
+ let kind=preview||(stage===data.length?'final':state)
+ if(bed){
+  clearTimeout(restore);ease(bed,mixLevel.value/100*(kind==='ask'?.63:.2))
+  restore=setTimeout(()=>{if(bed&&!calm.open)ease(bed,mixLevel.value/100,.26)},kind==='final'?2600:1580)
+ }
+ if(kind!=='ask'){result(kind);return}
+ const [_,root,,lead,back]=sets[+themes.value]
+ const scenes=[
+ [[1.26,4],[1.37,9],[1.53,7]],[[.32,2],[.78,4]],[[.04,0],[1.34,7]],[[.48,5],[1.15,2]],
+ [[.8,7],[.89,11],[1.16,9]],[[.24,0],[.76,2],[1.32,4]],[[.68,9],[.89,7]],[[.48,7],[.65,11]],
+ [[.72,5],[.91,4],[1.1,2]],[[.48,4],[.71,7]],[[.19,2],[.71,9]],[[.25,0],[.53,4],[.81,7]],
+ [[.28,7],[.7,11],[1.2,9]],[[.4,2],[1.31,5]],[[1.48,7]],[[.23,4],[.95,2]]]
+ const start=ctx.currentTime
+ for(let [a,note] of scenes[stage]){
+  let v=voice([4,7,12].includes(stage)?2:back,pitch(root,note)),b=ctx.createBuffer(1,v.length,rate)
+  b.copyToChannel(v,0);let src=ctx.createBufferSource(),gain=ctx.createGain();gain.gain.value=.094
+  src.buffer=b;src.connect(gain);gain.connect(fxBus);src.start(start+a)
+ }
+}
+power.onclick=()=>{runAudio(!enabled);if(enabled)render()}
+themes.onchange=()=>{cache.clear();runAudio(true);render()}
+musicOn.onchange=()=>enabled?musicSwitch():runAudio(true)
+mixLevel.oninput=()=>{if(bed)ease(bed,mixLevel.value/100)}
+slider.oninput=()=>{if(fxBus)ease(fxBus,slider.value/100)}
+function sample(kind){stopRead();if(!enabled)runAudio(true);cueGame(kind)}
+document.addEventListener('visibilitychange',()=>{if(ctx&&enabled){if(document.hidden)ctx.suspend();else ctx.resume()}})
+const bank=peaceBank
+const player=new Audio(),readNow=by('readNow'),again=by('again'),pace=by('pace'),loud=by('loud'),follow=by('follow'),speaker=by('speaker')
+let readID=0,reading=false,delayID,marked,sysVoice,localVoices=[]
+const defaultVoiceName='Microsoft Yating - Chinese (Traditional, Taiwan)'
+let voiceOverride=null
+function findVoices(){
+ const matches=v=>v.name.trim().toLowerCase()===defaultVoiceName.toLowerCase()
+ localVoices=speechSynthesis.getVoices().filter(v=>matches(v)||(v.localService&&/^zh[-_](?:Hant[-_])?TW/i.test(v.lang)))
+ const preferred=localVoices.find(matches)||localVoices.find(v=>/^Microsoft Yating\b/i.test(v.name))
+ speaker.length=1
+ localVoices.forEach(v=>speaker.add(new Option(v.name,v.voiceURI)))
+ const desired=voiceOverride??preferred?.voiceURI
+ speaker.value=localVoices.some(v=>v.voiceURI===desired)?desired:''
+ by('voiceChoice').hidden=!localVoices.length
+}
+if('speechSynthesis' in window){findVoices();speechSynthesis.addEventListener('voiceschanged',findVoices)}
+function duck(){
+ if(!enabled||!master)return
+ let time=ctx.currentTime
+ master.gain.cancelScheduledValues(time)
+ master.gain.setTargetAtTime((reading?.115:1),time,reading?.035:.28)
+}
+function stopRead(){
+ readID++;reading=false;if(parent!==window)parent.postMessage({solo5:'read',on:false},'*');clearTimeout(delayID)
+ player.onended=player.onerror=null;player.pause()
+ if(sysVoice){sysVoice.onend=sysVoice.onerror=null;sysVoice=null;speechSynthesis.cancel()}
+ marked?.classList.remove('speaking');marked=null
+ readNow.textContent='▶ 朗讀';duck()
+}
+function scriptForScene(){
+ const d=data[stage]
+ if(!d)return [['final','#story','你完成挑戰了！你想在哪裡練習先聽再說呢？']]
+
+ const part=(j,sel)=>[stage+'_'+j,sel,d[j]]
+ if(state==='ask'){
+ let list=[part(3,'#story p'),[2,'main .bar','換作是你，會怎麼做？']]
+ for(let i=0;i<3;i++){
+ let sel='main>button:nth-of-type('+(i+1)+')'
+ list.push(['tag'+i,sel,'第'+'一二三'[i]+'個選項。'],part(4+2*i,sel))
+ }
+ return list
+ }
+ const won=state==='win'
+ const list=[[won?'tag4':'tag3','#feedbackTitle',won?'獲得一顆勇氣星！':'停一下，再想想。'],part(5+choice*2,'main section p')]
+ if(won)list.push([3,'blockquote','換你說說看。'],part(11,'blockquote'))
+ return list
+}
+function narrate(wait=0,list=scriptForScene()){
+ if(voiceOverride===null&&!speaker.value&&"speechSynthesis" in window)findVoices()
+ stopRead()
+ const id=readID
+ if(quiet5)return
+ if(parent!==window)parent.postMessage({solo5:'read',on:true},'*')
+ reading=true;duck();again.disabled=false;readNow.textContent='■ 停止'
+ by('warning').textContent=''
+ let pos=0
+ function next(){
+ if(id!==readID)return
+ if(pos>=list.length){stopRead();return}
+ let [key,sel,txt]=list[pos++]
+ marked?.classList.remove('speaking')
+ marked=document.querySelector(sel);marked?.classList.add('speaking')
+ if(marked&&marked.getBoundingClientRect().bottom>innerHeight)marked.scrollIntoView({block:'nearest'})
+ function advance(){
+ if(id!==readID)return
+ sysVoice=null
+ delayID=setTimeout(next,(/^tag[012]$/.test(key)?120:key===3?560:360)/+pace.value)
+ }
+ function fallback(){
+ if(id!==readID)return
+ sysVoice=null
+ player.src='data:audio/mpeg;base64,'+bank[key]
+ player.preservesPitch=true;player.volume=+loud.value/100;player.playbackRate=+pace.value
+ player.onended=advance
+ player.onerror=fail
+ player.play().catch(fail)
+ }
+ function fail(){if(id===readID){stopRead();by('warning').textContent='請按「朗讀」重新播放。'}}
+ const v=localVoices.find(v=>v.voiceURI===speaker.value)
+ if(!v){fallback();return}
+ sysVoice=new SpeechSynthesisUtterance(txt);sysVoice.lang='zh-TW';sysVoice.voice=v
+ sysVoice.volume=loud.value/100;sysVoice.rate=.92*pace.value;sysVoice.onend=advance;sysVoice.onerror=fallback
+ speechSynthesis.speak(sysVoice)
+ }
+ if(wait)delayID=setTimeout(next,wait);else next()
+}
+function pageVoice(){
+ stopRead();again.disabled=true
+ if(state==='win'||state==='retry'){narrate();return}
+ if(follow.checked)narrate(enabled?(stage===16?1550:1650):0)
+}
+readNow.onclick=()=>reading?stopRead():narrate()
+again.onclick=()=>narrate()
+follow.onchange=()=>follow.checked?narrate():stopRead()
+pace.onchange=()=>{player.playbackRate=+pace.value;if(sysVoice)narrate()}
+loud.oninput=()=>player.volume=loud.value/100
+speaker.onchange=()=>{voiceOverride=speaker.value;narrate()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRead()})
+
+window.addEventListener('hashchange',()=>location.reload())
+const low=by('fromStage'),high=by('toStage'),apply=by('applyRange')
+data.forEach((row,i)=>{for(let menu of [low,high])menu.add(new Option('第 '+(i+1)+' 關 · '+row[1],i+1))})
+function syncBounds(e){
+ if(+low.value>+high.value){if(e?.target===low)high.value=low.value;else low.value=high.value}
+ apply.textContent='開始挑戰（共 '+(+high.value-low.value+1)+' 關）'
+}
+low.onchange=high.onchange=syncBounds
+function rangeUI(){
+ low.value=first+1;high.value=last;syncBounds()
+ by('current').textContent=total===1?'第 '+last+' 關':'第 '+(first+1)+'～'+last+' 關'
+}
+rangeUI()
+by('levels').ontoggle=()=>{if(!by('levels').open)rangeUI()}
+apply.onclick=()=>{
+ first=+low.value-1;last=+high.value;total=last-first;n=first
+ by('levels').open=false;rangeUI();show()
+}
+const originalRoute=by('route').innerHTML
+function show(){
+by('route').style.display='block'
+stage=n===last?data.length:n;state="ask";render()
+let d=data[stage]
+count.textContent=d?'第 '+(n+1)+' 關 · '+(n-first+1)+' / '+total:'全部完成'
+track.innerHTML=data.slice(first,last).map((_,j)=>'<i style="background:'+(j<n-first?'#ffbb35':j===n-first?'#2baa92':'')+'"></i>').join('')
+stars.textContent='⭐ '+(n-first)+' / '+total
+
+story.innerHTML=d?'<div class="bar"><h2>'+d[1]+'</h2><small>♡ '+d[2]+'</small></div><p>'+d[3]+'</p>':'<small>'+total+' 顆勇氣星</small><h2>傾聽小高手！</h2><p>你完成了 '+total+' 次練習。'+(total===10||total===16?'你想在哪裡練習先聽再說呢？':'你想在哪裡練習先聽再說呢？')+'</p>'
+main.innerHTML=d?'<div class="bar">換作是你，會怎麼做？<button onclick="breathe()">☁ 深呼吸</button></div>'+[0,1,2].map(j=>'<button onclick="pick('+j+')"><b>'+'ABC'[j]+'</b>'+d[4+j*2]+'<em>›</em></button>').join(''):'<section>送給自己的勇氣句<p>「我聽見你說＿＿。我感到＿＿。我們可以＿＿嗎？」</p></section><button class=go onclick="n=first;show()">再玩一次 ↻</button>'
+scrollTo(0,0);pageVoice()}
+function pick(j){
+let d=data[n],ok=j===d[10]
+if(parent!==window)parent.postMessage({solo5:ok?'win':'retry'},'*')
+ choice=j;state=ok?"win":"retry";render();story.innerHTML='<p>你的選擇 ・ '+d[4+j*2]+'</p>';if(ok){n++;stars.textContent='⭐ '+(n-first)+' / '+total;track.children[n-first-1].style.background='#ffbb35'}
+main.innerHTML='<section><div id=feedbackTitle>'+(ok?'⭐ 獲得一顆勇氣星！':'💭 停一下，再想想')+'</div><p>'+d[5+j*2]+'</p>'+(ok?'換你說說看<blockquote>「'+d[11]+'」</blockquote>':'')+'</section><button class=go onclick="show()">'+(ok?n===last?'領取徽章':'下一關 →':'再選一次 ↻')+'</button>'
+window.scrollTo(0,0);pageVoice()}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data!=='character:pause')return
+ stopRead()
+ if(calm.open)calm.close()
+ if(guide.open)guide.close()
+ if(enabled)runAudio(false)
+ if(ctx&&ctx.state==='running')ctx.suspend()
+})
+show()
+</script></html>
